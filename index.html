@@ -121,7 +121,7 @@
   .pw-label{ flex:none; font-size:12px; font-weight:900; letter-spacing:.22em; color:var(--muted); writing-mode:horizontal-tb; }
   .pw-slots{ flex:1; display:flex; gap:clamp(3px,.6vw,7px); }
   .pw-slot{
-    flex:1; max-width:56px; height:clamp(34px,6vh,54px); display:grid; place-items:center;
+    flex:1; max-width:56px; height:clamp(24px,5.4vh,54px); display:grid; place-items:center;
     border-radius:11px; border:2px dashed #3a4470; background:rgba(0,0,0,.3);
     font-size:clamp(17px,2.4vw,27px); font-weight:900; color:#525d8c;
   }
@@ -140,20 +140,20 @@
   .play{ flex:1; min-height:0; display:flex; flex-direction:column; gap:clamp(8px,1.6vh,16px); position:relative; }
   .quiz{ flex:1; min-height:0; display:flex; flex-direction:column; gap:clamp(8px,1.6vh,16px); }
   .question{
-    flex:none; min-height:2.9em; display:flex; align-items:center;
-    font-size:clamp(19px,2.35vw,30px); font-weight:900; line-height:1.45; letter-spacing:.02em;
+    flex:0 1 auto; min-height:0; display:flex; align-items:center;
+    font-size:clamp(16px,min(2.35vw,4.4vh),30px); font-weight:900; line-height:1.45; letter-spacing:.02em;
   }
   .question .q-tag{
     flex:none; align-self:flex-start; margin-right:10px; margin-top:.28em;
     background:var(--team); color:#fff; font-size:.52em; font-weight:900; letter-spacing:.1em;
     padding:3px 10px; border-radius:999px;
   }
-  .options{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:clamp(8px,1.4vh,14px); }
+  .options{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.4vh,14px); }
   .opt{
     border-radius:18px; border:2.5px solid color-mix(in srgb, var(--team) 55%, #2b3560);
     background:linear-gradient(180deg,#1d2650,#141b3a); color:var(--ink);
-    font-size:clamp(16px,1.9vw,24px); font-weight:700; line-height:1.35;
-    padding:10px 14px; min-height:52px; transition:transform .08s, background .15s, border-color .15s, opacity .2s;
+    font-size:clamp(14px,min(1.9vw,3.4vh),24px); font-weight:700; line-height:1.35;
+    padding:8px 14px; min-height:0; overflow:hidden; transition:transform .08s, background .15s, border-color .15s, opacity .2s;
     touch-action:manipulation; user-select:none;
   }
   .opt:hover:not(:disabled){ border-color:var(--team); background:linear-gradient(180deg,#263162,#182146); }
@@ -192,12 +192,12 @@
     flex:1; min-height:0; display:grid; grid-template-columns:.85fr 1.4fr;
     gap:clamp(10px,2.2vw,26px);
   }
-  .match-col{ display:grid; grid-template-rows:repeat(4,1fr); gap:clamp(7px,1.3vh,13px); min-height:0; }
+  .match-col{ display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); gap:clamp(7px,1.3vh,13px); min-height:0; }
   .match-card{
     border-radius:16px; border:2.5px solid color-mix(in srgb, var(--team) 55%, #2b3560);
     background:linear-gradient(180deg,#1d2650,#141b3a); color:var(--ink);
     font-size:clamp(14px,1.55vw,21px); font-weight:700; line-height:1.32;
-    padding:8px 13px; min-height:44px; text-align:center;
+    padding:6px 13px; min-height:0; overflow:hidden; text-align:center;
     transition:transform .08s, background .15s, border-color .15s, opacity .2s, box-shadow .15s;
     touch-action:manipulation; user-select:none;
   }
@@ -226,11 +226,11 @@
   .door-title{ display:flex; align-items:center; gap:10px; font-size:clamp(18px,2.2vw,27px); font-weight:900; }
   .door-title svg{ color:var(--gold); font-size:1.25em; }
   .door-title small{ color:var(--muted); font-size:.58em; font-weight:700; letter-spacing:.03em; }
-  .cards{ flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:1fr 1fr; gap:clamp(7px,1.2vh,12px); }
+  .cards{ flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(7px,1.2vh,12px); }
   .card{
     border-radius:16px; border:2.5px solid var(--gold-deep);
     background:linear-gradient(180deg,#fff7dd,#ffe9a8); color:#4a3200;
-    font-size:clamp(24px,3.4vw,42px); font-weight:900; min-height:52px;
+    font-size:clamp(22px,min(3.4vw,5.5vh),42px); font-weight:900; min-height:0; overflow:hidden;
     box-shadow:0 5px 0 var(--gold-deep); transition:transform .08s, opacity .2s;
     touch-action:manipulation; user-select:none;
   }
@@ -263,7 +263,7 @@
     padding:6px 14px 6px 8px; position:relative;
   }
   .fighter .avatar{
-    flex:none; width:clamp(52px,8vh,72px); height:clamp(52px,8vh,72px);
+    flex:none; width:clamp(40px,8vh,72px); height:clamp(40px,8vh,72px);
     border-radius:14px; display:grid; place-items:center; overflow:hidden;
     background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--team) 38%, #1a2249), #10162f 78%);
     border:2.5px solid var(--team);
@@ -571,10 +571,11 @@
     .match-progress{ font-size:12px; padding:2px 9px; border-width:1.5px; }
     .match-board{ gap:8px; grid-template-columns:.82fr 1.38fr; }
     .match-col{ gap:6px; }
-    .match-card{ font-size:13px; padding:4px 6px; border-radius:11px; border-width:2px; line-height:1.28; min-height:0; }
-    .match-card.left{ font-size:15px; }
+    .match-card{ font-size:clamp(11px,1.9vh,13px); padding:2px 5px; border-radius:11px; border-width:2px; line-height:1.25; min-height:0; }
+    .match-card.left{ font-size:14px; }
     .panel.in-match .keys-row{ display:none; }
-    .panel.in-match .fighter .avatar{ width:30px; height:30px; }
+    .panel.in-match .pw-row{ display:none; }
+    .panel.in-match .fighter .avatar{ width:28px; height:28px; }
   }
   @media (max-height:520px) and (orientation:landscape){
     .match{ gap:6px; }
@@ -586,6 +587,69 @@
   }
   @media (prefers-reduced-motion: reduce){
     .key.current svg, .trophy{ animation:none; }
+  }
+
+  /* ---------- fit guarantee: 4 options always visible, no clipping ---------- */
+  @media (max-width:760px) and (orientation:portrait){
+    #topbar{ min-height:34px; padding:4px 10px 0; }
+    .icon-btn{ min-height:32px; }
+    #game{ gap:7px; padding:5px 8px 6px; }
+    .panel{ gap:3px; padding:6px 10px; }
+    .team-badge{ font-size:13.5px; padding:2px 11px 2px 7px; }
+    .level .lv-num{ font-size:15px; }
+    .fighter{ padding:3px 9px 3px 4px; }
+    .fighter .avatar{ width:32px; height:32px; }
+    .fighter .f-name{ font-size:13.5px; }
+    .hp-bar{ height:9px; }
+    .hp-num{ font-size:12.5px; min-width:54px; }
+    .stats{ gap:6px; }
+    .stat{ padding:0 9px 1px; }
+    .stat .s-label{ font-size:10px; }
+    .stat .s-val{ font-size:15px; }
+    .key svg{ font-size:13px; }
+    .key{ padding-bottom:4px; }
+    .key .k-num{ font-size:8.5px; }
+    .keys-row .lock svg{ font-size:15px; }
+    .pw-slot{ height:21px; font-size:13.5px; }
+    .play,.quiz,.match,.door{ gap:6px; }
+    .question{ font-size:clamp(13.5px,2.4vh,17px); min-height:0; line-height:1.32; }
+    .options{ gap:6px; }
+    .opt{ font-size:clamp(12.5px,2.1vh,15px); padding:3px 6px; min-height:0; }
+    .card{ min-height:0; font-size:20px; }
+    .door-btns button{ min-height:34px; }
+    .door-title{ font-size:15px; }
+  }
+  /* very short portrait (browser bars eating height): drop decorative key row */
+  @media (max-width:760px) and (orientation:portrait) and (max-height:680px){
+    .keys-row{ display:none; }
+    .fighter .avatar{ width:28px; height:28px; }
+    .pw-slot{ height:18px; font-size:12.5px; }
+    .question{ font-size:clamp(13px,2.3vh,15.5px); }
+  }
+  /* short landscape / classroom screens: compact fixed rows, options keep the rest */
+  @media (max-height:700px) and (orientation:landscape){
+    #topbar{ min-height:36px; padding-top:3px; }
+    .icon-btn{ min-height:34px; }
+    #game{ padding:5px 10px 8px; gap:10px; }
+    .panel{ gap:5px; padding:8px 14px; }
+    .team-badge{ font-size:16px; padding:3px 14px 3px 8px; }
+    .level .lv-num{ font-size:19px; }
+    .fighter{ padding:3px 12px 3px 5px; }
+    .fighter .avatar{ width:40px; height:40px; }
+    .fighter .f-name{ font-size:16px; }
+    .hp-bar{ height:11px; }
+    .stat{ padding:1px 12px 3px; }
+    .stat .s-val{ font-size:19px; }
+    .key svg{ font-size:18px; }
+    .key{ padding-bottom:6px; }
+    .keys-row .lock svg{ font-size:20px; }
+    .pw-slot{ height:28px; font-size:17px; }
+    .play,.quiz,.match,.door{ gap:8px; }
+    .question{ font-size:clamp(16px,3.6vh,24px); min-height:0; line-height:1.35; }
+    .opt{ font-size:clamp(14px,2.9vh,20px); padding:5px 10px; min-height:0; }
+    .match-card{ min-height:0; }
+    .card{ min-height:0; }
+    .door-btns button{ min-height:38px; }
   }
 </style>
 </head>
