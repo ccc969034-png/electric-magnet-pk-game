@@ -170,6 +170,55 @@
   .panel.locked .lockbar i{ animation:drain 1s linear forwards; }
   @keyframes drain{ from{ transform:scaleX(1);} to{ transform:scaleX(0);} }
 
+  /* match stage */
+  .match{ flex:1; min-height:0; display:none; flex-direction:column; gap:clamp(8px,1.6vh,15px); }
+  .panel.in-match .quiz{ display:none; }
+  .panel.in-match .match{ display:flex; }
+  .panel.in-door .match{ display:none; }
+  .match-head{ flex:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .match-tag{
+    flex:none; background:linear-gradient(180deg,#ffe082,var(--gold)); color:#241a00;
+    font-size:13px; font-weight:900; letter-spacing:.08em; padding:4px 12px; border-radius:999px;
+    box-shadow:0 3px 10px rgba(255,201,60,.4);
+  }
+  .match-title{ font-size:clamp(17px,2.1vw,25px); font-weight:900; letter-spacing:.03em; }
+  .match-hint{ color:var(--muted); font-size:clamp(12.5px,1.4vw,15px); font-weight:700; }
+  .match-progress{
+    margin-left:auto; flex:none; font-weight:900; font-size:clamp(13px,1.6vw,17px);
+    color:var(--gold); border:2px solid var(--gold-deep); border-radius:999px; padding:3px 14px;
+    background:rgba(255,201,60,.10); font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .match-board{
+    flex:1; min-height:0; display:grid; grid-template-columns:.85fr 1.4fr;
+    gap:clamp(10px,2.2vw,26px);
+  }
+  .match-col{ display:grid; grid-template-rows:repeat(4,1fr); gap:clamp(7px,1.3vh,13px); min-height:0; }
+  .match-card{
+    border-radius:16px; border:2.5px solid color-mix(in srgb, var(--team) 55%, #2b3560);
+    background:linear-gradient(180deg,#1d2650,#141b3a); color:var(--ink);
+    font-size:clamp(14px,1.55vw,21px); font-weight:700; line-height:1.32;
+    padding:8px 13px; min-height:44px; text-align:center;
+    transition:transform .08s, background .15s, border-color .15s, opacity .2s, box-shadow .15s;
+    touch-action:manipulation; user-select:none;
+  }
+  .match-card.left{ font-size:clamp(16px,1.95vw,27px); font-weight:900; letter-spacing:.02em; }
+  .match-card:hover:not(:disabled){ border-color:var(--team); background:linear-gradient(180deg,#263162,#182146); }
+  .match-card:active:not(:disabled){ transform:scale(.965); }
+  .match-card.selected, .match-card.selected:hover:not(:disabled){
+    border-color:var(--gold); color:#241a00; font-weight:900;
+    background:linear-gradient(180deg,#ffe082,var(--gold));
+    box-shadow:0 0 0 2px var(--gold), 0 0 24px rgba(255,201,60,.55); transform:scale(1.035);
+  }
+  .match-card.matched{
+    background:linear-gradient(180deg,#2ee59d,#12b76a); border-color:#7dffc9;
+    color:#04331d; font-weight:900; cursor:default; opacity:.94;
+  }
+  .match-card.wrong{
+    background:linear-gradient(180deg,#ff5d5d,#d92d20); border-color:#ffb3ab; color:#fff;
+    animation:shake .45s ease;
+  }
+  .match-card:disabled{ cursor:default; }
+
   /* door phase */
   .door{ flex:1; min-height:0; display:none; flex-direction:column; gap:clamp(8px,1.6vh,15px); }
   .panel.in-door .quiz{ display:none; }
@@ -513,6 +562,28 @@
     .char-card svg{ width:58px; height:58px; }
     .rules{ display:none; }
   }
+  @media (max-width:760px) and (orientation:portrait){
+    .match{ gap:6px; }
+    .match-head{ gap:6px; flex-wrap:nowrap; }
+    .match-tag{ font-size:11px; padding:2px 8px; }
+    .match-title{ font-size:14.5px; white-space:nowrap; }
+    .match-hint{ display:none; }
+    .match-progress{ font-size:12px; padding:2px 9px; border-width:1.5px; }
+    .match-board{ gap:8px; grid-template-columns:.82fr 1.38fr; }
+    .match-col{ gap:6px; }
+    .match-card{ font-size:13px; padding:4px 6px; border-radius:11px; border-width:2px; line-height:1.28; min-height:0; }
+    .match-card.left{ font-size:15px; }
+    .panel.in-match .keys-row{ display:none; }
+    .panel.in-match .fighter .avatar{ width:30px; height:30px; }
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    .match{ gap:6px; }
+    .match-hint{ display:none; }
+    .match-title{ font-size:17px; }
+    .match-card{ font-size:14px; padding:4px 9px; min-height:34px; }
+    .match-card.left{ font-size:17px; }
+    .panel.in-match .keys-row{ display:none; }
+  }
   @media (prefers-reduced-motion: reduce){
     .key.current svg, .trophy{ animation:none; }
   }
@@ -662,11 +733,11 @@
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
-        <div><b>答對就攻擊</b><span>答對一題發動招式打對手 -12 HP，連續答對 3 題起每題再 +6 傷害；答錯自己被電 -5 HP 並鎖定 1 秒。</span></div>
+        <div><b>答對就攻擊</b><span>選擇題答對發動招式打對手 -12 HP，連續答對 3 題起每題再 +6 傷害；配對成功一組打對手 -3 HP。選擇題答錯自己被電 -5 HP、配錯自己 -3 HP。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>集鑰匙，解密碼</b><span>兩組同時闖關 10 題、互不等待；答對得 100 分、一把金鑰匙、解鎖一個密碼字。</span></div>
+        <div><b>集鑰匙，解密碼</b><span>兩組同時闖 10 關、互不等待：第 3、6、9 關是配對題（4 組配對），其餘是選擇題。過關得 100 分、一把金鑰匙、解鎖一個密碼字。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
@@ -720,6 +791,39 @@
     ["增加電池數量（電流變大）時，電磁鐵的磁力通常會怎樣？","增強","減弱","消失","磁極互換"],
     ["自製指北針時，把磁化過的鐵針放在水面漂浮，靜止後鐵針會指向哪個方向？","南北方向","東西方向","指向太陽","隨機方向"],
     ["下列哪一個是電磁鐵在生活中的應用？","喇叭（揚聲器）","蠟燭","放大鏡","溫度計"]
+  ];
+
+  var MATCH_BANK = [
+    { title:"用品與原理", pairs:[
+      ["電鈴","電磁鐵吸引鐵片發出聲音"],
+      ["電磁起重機","控制磁性有無吸放廢鐵"],
+      ["指北針","受地磁影響指向南北"],
+      ["馬達","電流通過線圈產生磁力轉動"]
+    ]},
+    { title:"名詞與說明", pairs:[
+      ["鐵芯","增強電磁鐵的磁力"],
+      ["漆包線","纏繞成線圈的電線"],
+      ["N極","磁針指向北方的一端"],
+      ["S極","磁針指向南方的一端"]
+    ]},
+    { title:"做法與結果", pairs:[
+      ["切斷電源","電磁鐵磁性消失"],
+      ["改變電流方向","電磁鐵磁極互換"],
+      ["增加電池數量","電磁鐵磁力增強"],
+      ["同極靠近","互相排斥"]
+    ]},
+    { title:"物品與磁力", pairs:[
+      ["鐵釘","可以被磁鐵吸引"],
+      ["迴紋針","可以被電磁鐵吸起"],
+      ["木尺","不受磁力影響"],
+      ["塑膠尺","不是鐵製品，磁鐵吸不起來"]
+    ]},
+    { title:"觀念配對", pairs:[
+      ["地球","本身具有磁性"],
+      ["異極靠近","互相吸引"],
+      ["通電的電線","使附近指北針偏轉"],
+      ["刮除漆包線兩端的漆","讓電流順利通過"]
+    ]}
   ];
 
   function shuffle(arr){
@@ -785,7 +889,8 @@
     hit:     function(){ beep(140, .22, "square", 0, .13); beep(90, .3, "square", .04, .11); },
     shock:   function(){ beep(1560, .1, "sawtooth", 0, .07); beep(1240, .1, "sawtooth", .07, .07); beep(1560, .12, "sawtooth", .14, .06); },
     ko:      function(){ [392,330,262,196].forEach(function(f,i){ beep(f, .34, "triangle", i*.2, .16); }); },
-    pick:    function(){ beep(784, .12, "triangle", 0); beep(1175, .18, "triangle", .07); }
+    pick:    function(){ beep(784, .12, "triangle", 0); beep(1175, .18, "triangle", .07); },
+    tap:     function(){ beep(659, .08, "triangle", 0, .1); }
   };
 
   /* ---------- panels ---------- */
@@ -851,6 +956,9 @@
     quiz.appendChild(question); quiz.appendChild(options);
     play.appendChild(quiz);
 
+    var match = el("div", "match");
+    play.appendChild(match);
+
     var door = el("div", "door");
     door.appendChild(el("div", "door-title",
       icon("unlock") + "輸入密碼，開門！" +
@@ -876,10 +984,10 @@
 
     gameEl.appendChild(p);
     side.el = {
-      panel:p, level:level, lvNum:$(".lv-num", level),
+      panel:p, level:level, lvLabel:$(".lv-label", level), lvNum:$(".lv-num", level),
       timeVal:$(".s-val", timeStat), scoreStat:scoreStat, scoreVal:$(".s-val", scoreStat),
       keyEls:keyEls, lock:lock, pwLabel:pwLabel, slotEls:slotEls,
-      question:question, options:options, cards:cards,
+      question:question, options:options, match:match, cards:cards,
       backBtn:backBtn, clearBtn:clearBtn, hintBtn:hintBtn, toast:toast,
       fighter:fighter, avatar:avatar, fChar:$(".f-char", fInfo), fMove:$(".f-move", fInfo),
       hpBar:$(".hp-bar", fInfo), hpFill:$(".hp-bar i", fInfo), hpNum:$(".hp-num", fInfo),
@@ -899,7 +1007,8 @@
   function setupGame(){
     gameGen++;
     $("#fxLayer").innerHTML = "";
-    var drawn = shuffle(BANK.map(function(_, i){ return i; })).slice(0, 10);
+    var drawnMc = shuffle(BANK.map(function(_, i){ return i; })).slice(0, 7);
+    var drawnMatch = shuffle(MATCH_BANK.map(function(_, i){ return i; })).slice(0, 3);
     sides.forEach(function(side){
       side.phase = "quiz";            // quiz -> door -> done
       side.level = 0;                 // 已答對題數 0..10
@@ -911,12 +1020,26 @@
       side.char = picks[side.id] || CHARACTERS[side.id === "red" ? 0 : 1];
       side.hp = MAX_HP;
       side.combo = 0;
-      side.questions = shuffle(drawn).map(function(bi){
+      var mcStages = shuffle(drawnMc).map(function(bi){
         var q = BANK[bi];
-        return { text:q[0], correct:q[1], options:shuffle([q[1], q[2], q[3], q[4]]) };
+        return { type:"mc", text:q[0], correct:q[1], options:shuffle([q[1], q[2], q[3], q[4]]) };
       });
+      var matchStages = shuffle(drawnMatch).map(function(mi){
+        var g = MATCH_BANK[mi];
+        return {
+          type:"match", title:g.title, pairs:g.pairs,
+          leftOrder:[0, 1, 2, 3], rightOrder:shuffle([0, 1, 2, 3]),
+          matched:[false, false, false, false], matchedCount:0, selectedLeft:null
+        };
+      });
+      side.stages = [];
+      var mcI = 0, matchI = 0;
+      for (var st = 0; st < 10; st++){
+        if (st === 2 || st === 5 || st === 8) side.stages.push(matchStages[matchI++]);
+        else side.stages.push(mcStages[mcI++]);
+      }
       side.cards = shuffle(PASSWORD.split("").map(function(ch, i){ return { ch:ch, idx:i }; }));
-      side.el.panel.classList.remove("in-door", "locked", "winner-flash");
+      side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash");
       side.el.fighter.classList.remove("hit", "shocked", "ko");
       side.el.koBadge.classList.remove("show");
       side.el.lock.classList.remove("open");
@@ -933,7 +1056,7 @@
   function renderAll(side){
     renderFighter(side);
     renderLevel(side); renderScore(side); renderKeys(side); renderPassword(side);
-    renderQuestion(side); renderCards(side);
+    renderStage(side); renderCards(side);
   }
   function renderFighter(side){
     side.el.avatar.innerHTML = charSVG(side.char.id);
@@ -958,12 +1081,15 @@
     }
   }
   function renderLevel(side){
-    if (side.phase === "door"){
+    if (side.phase === "door" || side.phase === "done"){
       side.el.level.classList.add("door");
+      side.el.lvLabel.textContent = "LEVEL";
       side.el.lvNum.textContent = "開門階段";
     } else {
       side.el.level.classList.remove("door");
       var cur = Math.min(side.level + 1, 10);
+      var stage = side.stages && side.stages[side.level];
+      side.el.lvLabel.textContent = stage && stage.type === "match" ? "配對題" : "選擇題";
       side.el.lvNum.innerHTML = cur + " <small>/ 10</small>";
     }
   }
@@ -1004,11 +1130,22 @@
       }
     });
   }
+  function renderStage(side){
+    var stage = side.stages[side.level];
+    if (!stage) return;
+    if (stage.type === "match"){
+      side.el.panel.classList.add("in-match");
+      renderMatch(side, stage);
+    } else {
+      side.el.panel.classList.remove("in-match");
+      renderQuestion(side);
+    }
+  }
   function renderQuestion(side){
-    var q = side.questions[side.level];
-    if (!q) return;
+    var q = side.stages[side.level];
+    if (!q || q.type !== "mc") return;
     side.el.question.innerHTML = "";
-    side.el.question.appendChild(el("span", "q-tag", "第 " + (side.level + 1) + " 題"));
+    side.el.question.appendChild(el("span", "q-tag", "第 " + (side.level + 1) + " 關・選擇題"));
     side.el.question.appendChild(document.createTextNode(q.text));
     side.el.options.innerHTML = "";
     q.options.forEach(function(optText){
@@ -1018,6 +1155,125 @@
       b.addEventListener("click", function(){ answer(side, b, optText); });
       side.el.options.appendChild(b);
     });
+  }
+  function renderMatch(side, stage){
+    var box = side.el.match;
+    box.innerHTML = "";
+    var head = el("div", "match-head");
+    head.appendChild(el("span", "match-tag", "第 " + (side.level + 1) + " 關・配對題"));
+    head.appendChild(el("span", "match-title", stage.title));
+    head.appendChild(el("span", "match-hint", "先點左邊詞卡，再點右邊說明"));
+    var progress = el("span", "match-progress", "已配對 " + stage.matchedCount + " / 4");
+    head.appendChild(progress);
+    box.appendChild(head);
+    side.el.matchProgress = progress;
+
+    var board = el("div", "match-board");
+    var leftCol = el("div", "match-col");
+    var rightCol = el("div", "match-col");
+    stage.leftBtns = {};
+    stage.rightBtns = {};
+    stage.leftOrder.forEach(function(pairIdx){
+      var b = el("button", "match-card left");
+      b.type = "button";
+      b.textContent = stage.pairs[pairIdx][0];
+      b.setAttribute("aria-label", "左邊詞卡：" + stage.pairs[pairIdx][0]);
+      b.setAttribute("aria-pressed", "false");
+      if (stage.matched[pairIdx]){
+        b.classList.add("matched"); b.disabled = true;
+        b.textContent = "✓ " + stage.pairs[pairIdx][0];
+      }
+      b.addEventListener("click", function(){ tapMatchLeft(side, stage, pairIdx); });
+      stage.leftBtns[pairIdx] = b;
+      leftCol.appendChild(b);
+    });
+    stage.rightOrder.forEach(function(pairIdx){
+      var b = el("button", "match-card right");
+      b.type = "button";
+      b.textContent = stage.pairs[pairIdx][1];
+      b.setAttribute("aria-label", "右邊說明卡：" + stage.pairs[pairIdx][1]);
+      if (stage.matched[pairIdx]){
+        b.classList.add("matched"); b.disabled = true;
+        b.textContent = "✓ " + stage.pairs[pairIdx][1];
+      }
+      b.addEventListener("click", function(){ tapMatchRight(side, stage, pairIdx); });
+      stage.rightBtns[pairIdx] = b;
+      rightCol.appendChild(b);
+    });
+    board.appendChild(leftCol);
+    board.appendChild(rightCol);
+    box.appendChild(board);
+  }
+  function syncMatchSelection(side, stage){
+    Object.keys(stage.leftBtns).forEach(function(k){
+      var on = stage.selectedLeft === Number(k);
+      stage.leftBtns[k].classList.toggle("selected", on);
+      stage.leftBtns[k].setAttribute("aria-pressed", String(on));
+    });
+  }
+  function tapMatchLeft(side, stage, pairIdx){
+    if (!running || gameOver || side.locked || side.phase !== "quiz") return;
+    if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
+    stage.selectedLeft = stage.selectedLeft === pairIdx ? null : pairIdx;
+    syncMatchSelection(side, stage);
+    sfx.tap();
+  }
+  function tapMatchRight(side, stage, pairIdx){
+    if (!running || gameOver || side.locked || side.phase !== "quiz") return;
+    if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
+    if (stage.selectedLeft === null){
+      showToast(side, "先點左邊的詞卡！", 1200);
+      return;
+    }
+    var leftIdx = stage.selectedLeft;
+    var leftBtn = stage.leftBtns[leftIdx];
+    var rightBtn = stage.rightBtns[pairIdx];
+    if (leftIdx === pairIdx){
+      stage.matched[pairIdx] = true;
+      stage.matchedCount += 1;
+      stage.selectedLeft = null;
+      syncMatchSelection(side, stage);
+      [leftBtn, rightBtn].forEach(function(b, i){
+        b.classList.add("matched");
+        b.disabled = true;
+        b.textContent = "✓ " + stage.pairs[pairIdx][i];
+      });
+      if (side.el.matchProgress){
+        side.el.matchProgress.textContent = "已配對 " + stage.matchedCount + " / 4";
+      }
+      side.score += 25;
+      renderScore(side, true);
+      sfx.card();
+      attack(side, 3, true);
+      if (stage.matchedCount >= 4) completeMatchStage(side);
+    } else {
+      stage.selectedLeft = null;
+      syncMatchSelection(side, stage);
+      side.locked = true;
+      leftBtn.classList.add("wrong");
+      rightBtn.classList.add("wrong");
+      sfx.wrong();
+      selfDamage(side, 3);
+      setTimeout(function(){
+        leftBtn.classList.remove("wrong");
+        rightBtn.classList.remove("wrong");
+        side.locked = false;
+      }, 480);
+    }
+  }
+  function completeMatchStage(side){
+    side.locked = true;
+    var justIdx = side.level;
+    side.level += 1;
+    renderKeys(side, justIdx);
+    renderPassword(side, justIdx);
+    showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
+    setTimeout(function(){
+      side.locked = false;
+      if (gameOver) return;
+      if (side.level >= 10) enterDoor(side);
+      else { renderLevel(side); renderKeys(side); renderStage(side); }
+    }, 560);
   }
   function renderCards(side){
     side.el.cards.innerHTML = "";
@@ -1144,7 +1400,8 @@
   /* ---------- quiz flow ---------- */
   function answer(side, btn, optText){
     if (!running || gameOver || side.locked || side.phase !== "quiz") return;
-    var q = side.questions[side.level];
+    var q = side.stages[side.level];
+    if (!q || q.type !== "mc") return;
     if (optText === q.correct){
       side.locked = true;
       btn.classList.add("correct");
@@ -1163,7 +1420,7 @@
         side.locked = false;
         if (gameOver) return;
         if (side.level >= 10) enterDoor(side);
-        else { renderLevel(side); renderKeys(side); renderQuestion(side); }
+        else { renderLevel(side); renderKeys(side); renderStage(side); }
       }, 300);
     } else {
       side.locked = true;
@@ -1183,6 +1440,7 @@
 
   function enterDoor(side){
     side.phase = "door";
+    side.el.panel.classList.remove("in-match");
     side.el.panel.classList.add("in-door");
     side.el.lock.classList.add("open");
     side.el.lock.innerHTML = icon("unlock");
@@ -1251,7 +1509,9 @@
     if (side.hp <= 0) return "被擊倒 KO";
     if (side.phase === "done") return "成功開門";
     if (side.phase === "door") return "密碼拼了 " + side.entered.length + " / 10 字";
-    return "闖到第 " + Math.min(side.level + 1, 10) + " 關（答對 " + side.level + " 題）";
+    var stage = side.stages[side.level];
+    var typeText = stage && stage.type === "match" ? "配對題" : "選擇題";
+    return "闖到第 " + Math.min(side.level + 1, 10) + " 關・" + typeText + "（已過 " + side.level + " 關）";
   }
 
   function koFinish(loser){
@@ -1274,6 +1534,7 @@
       s.el.panel.classList.remove("locked");
       syncDoorBtns(s);
       Array.prototype.forEach.call(s.el.options.children, function(b){ b.disabled = true; });
+      Array.prototype.forEach.call(s.el.match.querySelectorAll("button"), function(b){ b.disabled = true; });
     });
     side.el.panel.classList.add("winner-flash");
     if (method === "door") sfx.victory();
