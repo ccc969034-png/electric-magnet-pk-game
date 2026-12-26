@@ -248,7 +248,7 @@
   .door-btns .hint-btn{ border-color:var(--gold-deep); color:var(--gold); }
 
   .toast{
-    position:absolute; left:50%; bottom:14px; transform:translate(-50%,16px); z-index:5;
+    position:absolute; left:50%; bottom:14px; transform:translate(-50%,16px); z-index:7;
     background:#fff; color:#141b3a; font-weight:900; font-size:clamp(15px,1.8vw,20px);
     padding:9px 20px; border-radius:999px; box-shadow:0 10px 26px rgba(0,0,0,.5);
     opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; white-space:nowrap; max-width:94%;
@@ -313,6 +313,155 @@
   }
   .ko-badge.show{ animation:koPop .55s cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes koPop{ to{ opacity:1; transform:translate(-50%,-50%) scale(1) rotate(-8deg); } }
+
+
+  /* ---------- action bar: energy + ult + items ---------- */
+  .action-bar{ flex:none; display:flex; align-items:center; gap:8px; min-height:40px; }
+  .energy-box{
+    flex:none; display:flex; align-items:center; gap:6px;
+    background:rgba(0,0,0,.32); border:1.5px solid var(--line); border-radius:12px; padding:6px 9px;
+  }
+  .energy-box .e-label{ font-size:11px; font-weight:900; letter-spacing:.14em; color:var(--muted); display:flex; align-items:center; gap:2px; }
+  .energy-box .e-label svg{ color:var(--gold); font-size:14px; }
+  .energy-pips{ display:flex; gap:4px; }
+  .pip{
+    width:19px; height:14px; border-radius:4px; overflow:hidden; position:relative;
+    background:rgba(255,255,255,.10); border:1.5px solid rgba(255,255,255,.25);
+    transform:skewX(-14deg);
+  }
+  .pip i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#f59e0b,#ffc93c,#ffe082); transition:width .3s ease; }
+  .pip.full{ border-color:var(--gold); box-shadow:0 0 8px rgba(255,201,60,.8); }
+  .ult-btn{
+    flex:none; min-height:40px; padding:6px 16px; border-radius:12px;
+    border:2px solid var(--line); background:rgba(255,255,255,.06); color:var(--muted);
+    font-size:16px; font-weight:900; letter-spacing:.06em; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:7px; touch-action:manipulation; user-select:none;
+    transition:transform .08s, background .2s, color .2s, box-shadow .2s;
+  }
+  .ult-btn .ult-name{ color:inherit; font-size:.82em; font-weight:700; }
+  .ult-btn:disabled{ cursor:default; opacity:.75; }
+  .ult-btn.ready{
+    color:#241a00; border-color:#ffe082;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep));
+    box-shadow:0 0 0 2px rgba(255,201,60,.55), 0 0 26px rgba(255,201,60,.85);
+    animation:ultGlow .55s ease-in-out infinite alternate;
+    cursor:pointer; opacity:1;
+  }
+  .ult-btn.ready:active{ transform:scale(.94); }
+  @keyframes ultGlow{ from{ box-shadow:0 0 0 2px rgba(255,201,60,.45), 0 0 16px rgba(255,201,60,.65); filter:brightness(1); } to{ box-shadow:0 0 0 3px rgba(255,201,60,.85), 0 0 38px rgba(255,201,60,1); filter:brightness(1.22); } }
+  .items{ flex:1; min-width:0; display:flex; gap:7px; }
+  .item-btn, .item-empty{
+    flex:1; min-width:0; min-height:40px; border-radius:12px; padding:5px 8px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-size:15px; font-weight:900; letter-spacing:.05em; white-space:nowrap;
+  }
+  .item-btn{
+    border:2px solid color-mix(in srgb, var(--team) 65%, #2b3560);
+    background:linear-gradient(180deg,#263162,#182146); color:var(--ink);
+    touch-action:manipulation; user-select:none; transition:transform .08s, border-color .15s;
+  }
+  .item-btn svg{ font-size:19px; color:var(--gold); }
+  .item-btn:hover:not(:disabled){ border-color:var(--gold); }
+  .item-btn:active:not(:disabled){ transform:scale(.95); }
+  .item-btn:disabled{ opacity:.45; cursor:default; }
+  @keyframes itemIn{ 0%{ transform:scale(.6) rotate(-4deg); } 60%{ transform:scale(1.12) rotate(2deg); } }
+  .item-empty{
+    border:2px dashed #333d68; color:#525d8c; font-size:12.5px; font-weight:700; background:rgba(0,0,0,.18);
+  }
+  /* status badges on avatar */
+  .status-badge{
+    position:absolute; z-index:3; width:24px; height:24px; border-radius:50%;
+    display:none; place-items:center; font-size:14px; font-weight:900; pointer-events:none;
+  }
+  .status-badge.on{ display:grid; animation:itemIn .3s ease; }
+  .shield-badge{ top:2px; right:2px; background:#0e4d64; color:#7deeff; border:2px solid #37e6ff; box-shadow:0 0 12px rgba(55,230,255,.85); }
+  .double-badge{ bottom:2px; right:2px; background:#5c2d00; color:#ffd83d; border:2px solid var(--gold); box-shadow:0 0 12px rgba(255,201,60,.85); font-size:12px; }
+  .fighter.shielded .avatar{ border-color:#37e6ff; box-shadow:0 0 0 3px rgba(55,230,255,.45), 0 0 22px rgba(55,230,255,.8); }
+  /* combo flame aura */
+  .fighter .avatar::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; z-index:2; pointer-events:none;
+    opacity:0; transition:opacity .25s;
+    background:radial-gradient(circle, transparent 52%, rgba(255,120,0,.55) 78%, rgba(255,45,0,.9) 100%);
+  }
+  .fighter.fire-1 .avatar{ border-color:#ff8a00; box-shadow:0 0 14px rgba(255,120,0,.85), 0 0 30px rgba(255,60,0,.45); }
+  .fighter.fire-1 .avatar::before{ opacity:.75; animation:flameFlicker .38s ease-in-out infinite alternate; }
+  .fighter.fire-2 .avatar{ border-color:#ffb300; box-shadow:0 0 20px rgba(255,140,0,.95), 0 0 46px rgba(255,60,0,.65); }
+  .fighter.fire-2 .avatar::before{ opacity:.95; animation:flameFlicker .3s ease-in-out infinite alternate; }
+  .fighter.fire-3 .avatar{ border-color:#ffe082; box-shadow:0 0 26px rgba(255,170,0,1), 0 0 64px rgba(255,45,0,.85); }
+  .fighter.fire-3 .avatar::before{ opacity:1; animation:flameFlicker .22s ease-in-out infinite alternate; }
+  @keyframes flameFlicker{ from{ filter:brightness(.85) saturate(1); } to{ filter:brightness(1.35) saturate(1.5); } }
+  .combo.fire{ background:linear-gradient(180deg,#ffb300,#ff5d00); color:#fff; box-shadow:0 0 18px rgba(255,110,0,.85); }
+  /* peek flash */
+  .peek-flash{ animation:peekPulse .5s ease 3 !important; border-color:var(--gold) !important; box-shadow:0 0 0 3px var(--gold), 0 0 26px rgba(255,201,60,.9) !important; }
+  @keyframes peekPulse{ 50%{ filter:brightness(1.65); transform:scale(1.05); } }
+  .shuffle-pop{ animation:shufflePop .45s ease; }
+  @keyframes shufflePop{ 30%{ transform:scale(.96) rotate(-1deg); filter:brightness(1.6); } }
+  /* freeze overlay */
+  .freeze-overlay{
+    position:absolute; inset:0; z-index:6; display:none; place-items:center; text-align:center;
+    pointer-events:none; border-radius:inherit;
+    background:linear-gradient(180deg, rgba(125,220,255,.30), rgba(40,110,220,.38));
+    box-shadow:inset 0 0 0 4px rgba(165,235,255,.75), inset 0 0 70px rgba(125,220,255,.55);
+    backdrop-filter:blur(1.5px) saturate(.75);
+  }
+  .freeze-overlay.show{ display:grid; }
+  .freeze-overlay .fz-inner{ color:#eaf9ff; text-shadow:0 3px 14px rgba(0,60,120,.9); }
+  .freeze-overlay svg{ font-size:clamp(44px,7vw,72px); color:#c9f2ff; filter:drop-shadow(0 0 18px rgba(125,220,255,.95)); animation:flameFlicker .6s ease-in-out infinite alternate; }
+  .freeze-overlay .fz-label{ font-size:clamp(22px,3.4vw,34px); font-weight:900; letter-spacing:.16em; }
+  .freeze-overlay .fz-count{ font-size:clamp(30px,4.6vw,48px); font-weight:900; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .panel.frozen .play, .panel.frozen .action-bar{ filter:saturate(.45) brightness(.85); }
+  /* ult fullscreen fx */
+  #ultFx{ position:fixed; inset:0; z-index:46; pointer-events:none; overflow:hidden; }
+  .ult-fx{ position:absolute; inset:0; }
+  .ult-banner{
+    position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+    font-size:clamp(34px,7.5vw,84px); font-weight:900; letter-spacing:.06em; white-space:nowrap;
+    color:#fff; -webkit-text-stroke:2px rgba(0,0,0,.35);
+    text-shadow:0 0 44px var(--fx), 0 6px 0 rgba(0,0,0,.4);
+    animation:ultBanner 1.2s cubic-bezier(.2,1.5,.4,1) forwards;
+  }
+  @keyframes ultBanner{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(2.2) rotate(-4deg); }
+    22%{ opacity:1; transform:translate(-50%,-50%) scale(1) rotate(-2deg); }
+    78%{ opacity:1; }
+    100%{ opacity:0; transform:translate(-50%,-58%) scale(1.06) rotate(-2deg); }
+  }
+  .ult-ring{
+    position:absolute; left:50%; top:50%; border-radius:50%;
+    border:6px dashed var(--fx); opacity:.85;
+    box-shadow:0 0 34px var(--fx), inset 0 0 34px var(--fx);
+    animation:ringSpin 1.2s linear forwards;
+  }
+  @keyframes ringSpin{
+    0%{ transform:translate(-50%,-50%) rotate(0deg) scale(.25); opacity:0; }
+    25%{ opacity:.9; }
+    100%{ transform:translate(-50%,-50%) rotate(300deg) scale(1.5); opacity:0; }
+  }
+  .ult-bigicon{
+    position:absolute; left:50%; top:50%; width:min(46vmin,340px); height:min(46vmin,340px);
+    transform:translate(-50%,-50%); filter:drop-shadow(0 0 44px var(--fx));
+    animation:ultIconSpin 1.2s ease forwards;
+  }
+  @keyframes ultIconSpin{
+    0%{ opacity:0; transform:translate(-50%,-50%) rotate(-160deg) scale(.3); }
+    35%{ opacity:1; }
+    100%{ opacity:0; transform:translate(-50%,-50%) rotate(220deg) scale(1.35); }
+  }
+  .ult-flash{ position:absolute; inset:0; background:#fff8d6; animation:ultFlash 1.2s ease forwards; }
+  @keyframes ultFlash{ 0%,18%,42%{ opacity:.75; } 10%,30%,60%,100%{ opacity:0; } }
+  .ult-bolt{ position:absolute; top:-4%; height:72%; color:#ffd83d; filter:drop-shadow(0 0 22px #ffd83d) drop-shadow(0 0 46px #f59e0b); animation:boltStrike 1.2s ease forwards; }
+  @keyframes boltStrike{ 0%{ opacity:0; transform:translateY(-30px) scaleY(.6); } 16%,34%,58%{ opacity:1; transform:none; } 25%,46%{ opacity:.25; } 100%{ opacity:0; } }
+  .ult-beam{
+    position:absolute; height:34px; border-radius:99px; transform-origin:0 50%;
+    background:linear-gradient(90deg, transparent, var(--fx) 18%, #fff 50%, var(--fx) 82%, transparent);
+    box-shadow:0 0 34px var(--fx), 0 0 80px var(--fx);
+    animation:beamPulse 1.2s ease forwards;
+  }
+  @keyframes beamPulse{ 0%{ opacity:0; scale:1 .2; } 20%{ opacity:1; scale:1 1.5; } 45%{ scale:1 .8; } 70%{ opacity:1; scale:1 1.25; } 100%{ opacity:0; scale:1 .3; } }
+  @media (prefers-reduced-motion: reduce){
+    .ult-btn.ready, .fighter .avatar::before, .freeze-overlay svg{ animation:none; }
+    .ult-ring, .ult-bigicon, .ult-bolt, .ult-beam, .ult-flash{ display:none; }
+  }
 
   /* ---------- attack fx layer ---------- */
   #fxLayer{ position:fixed; inset:0; z-index:45; pointer-events:none; overflow:hidden; }
@@ -651,6 +800,53 @@
     .card{ min-height:0; }
     .door-btns button{ min-height:38px; }
   }
+
+  /* ---------- combo pack compact sizing ---------- */
+  @media (max-width:760px) and (orientation:portrait){
+    .action-bar{ min-height:31px; gap:5px; }
+    .energy-box{ padding:4px 6px; gap:4px; border-radius:10px; }
+    .energy-box .e-label span{ display:none; }
+    .energy-pips{ gap:3px; }
+    .pip{ width:11px; height:11px; border-width:1px; }
+    .ult-btn{ min-height:31px; padding:4px 10px; font-size:13.5px; border-radius:10px; }
+    .ult-btn .ult-name{ display:none; }
+    .items{ gap:5px; }
+    .item-btn, .item-empty{ min-height:31px; font-size:12.5px; padding:3px 4px; gap:4px; border-radius:10px; }
+    .item-btn svg{ font-size:16px; }
+    .item-empty{ font-size:11px; }
+    .status-badge{ width:19px; height:19px; font-size:11px; }
+    .toast{ font-size:13.5px; padding:7px 14px; bottom:8px; }
+    .double-badge{ font-size:10px; }
+  }
+  @media (max-height:700px) and (orientation:landscape){
+    .action-bar{ min-height:33px; gap:6px; }
+    .energy-box{ padding:4px 7px; }
+    .pip{ width:15px; height:12px; }
+    .ult-btn{ min-height:33px; padding:4px 12px; font-size:14.5px; }
+    .item-btn, .item-empty{ min-height:33px; font-size:13.5px; }
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    .keys-row{ display:none; }
+    .action-bar{ min-height:30px; }
+    .ult-btn, .item-btn, .item-empty{ min-height:30px; }
+    .ult-btn .ult-name{ display:none; }
+  }
+
+  /* start screen stays fully visible with ult descriptions */
+  #startScreen .char-card svg{ width:clamp(50px,7vh,66px); height:clamp(50px,7vh,66px); }
+  #startScreen .char-card{ padding:8px 8px 7px; }
+  #startScreen .char-card .c-move{ line-height:1.3; }
+  #startScreen .pick-wrap{ margin-bottom:10px; }
+  #startScreen .rule{ padding:9px 13px; gap:4px; }
+  #startScreen .rule svg{ font-size:22px; }
+  #startScreen .rule span{ font-size:13px; line-height:1.45; }
+  #startScreen .start-hint{ margin-bottom:9px; }
+  #startScreen .big-btn{ min-height:54px; padding:12px 52px; font-size:26px; }
+  @media (max-width:760px) and (orientation:portrait){
+    .c-ult-desc{ display:none; }
+    #startScreen .char-card svg{ width:44px; height:44px; }
+    #startScreen .big-btn{ min-height:50px; padding:11px 46px; font-size:22px; }
+  }
 </style>
 </head>
 <body>
@@ -688,6 +884,21 @@
     </symbol>
     <symbol id="i-mute" viewBox="0 0 24 24">
       <path fill="currentColor" d="M4 9.5v5h3.6L13 19.2a.8.8 0 0 0 1.3-.62V5.42A.8.8 0 0 0 13 4.8L7.6 9.5H4Zm13.1-.6 2.3-2.3a1 1 0 1 1 1.4 1.4l-2.3 2.3 2.3 2.3a1 1 0 1 1-1.4 1.4l-2.3-2.3-2.3 2.3a1 1 0 1 1-1.4-1.4l2.3-2.3-2.3-2.3a1 1 0 1 1 1.4-1.4l2.3 2.3Z"/>
+    </symbol>
+
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-3 3m3-3 3 3M12 22l-3-3m3 3 3-3M4 6l4.2.6M4 6l.6 4.2M20 18l-4.2-.6m4.2.6-.6-4.2M20 6l-4.2.6M20 6l-.6 4.2M4 18l4.2-.6M4 18l.6-4.2"/>
+      </g>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2 20 5v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3Zm-1.2 13.6 5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3Z"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 5C6 5 2.4 9.3 1 12c1.4 2.7 5 7 11 7s9.6-4.3 11-7c-1.4-2.7-5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2s1 3.2-1.2 5.6C9 9.5 7.5 11 7.5 13.5a4.5 4.5 0 0 0 9 0c0-1.8-.8-3-1.7-4.2-.3 1-.9 1.7-1.8 2.1.3-3.2-.3-6.7-1-9.4ZM12 22a7 7 0 0 1-7-7c0-2.5 1.2-4.6 2.6-6.4C9.2 6.6 10.5 5 11 2.6c2.9 1.9 4.4 4.7 4.6 7.6.7-.5 1.3-1.2 1.8-2.1 1.6 1.9 2.6 4.2 2.6 6.9a7 7 0 0 1-8 7Z"/>
     </symbol>
     <!-- 磁鐵俠：紅白 U 形磁鐵 -->
     <symbol id="char-magnet" viewBox="0 0 120 120">
@@ -797,15 +1008,15 @@
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
-        <div><b>答對就攻擊</b><span>選擇題答對發動招式打對手 -12 HP，連續答對 3 題起每題再 +6 傷害；配對成功一組打對手 -3 HP。選擇題答錯自己被電 -5 HP、配錯自己 -3 HP。</span></div>
+        <div><b>答對就攻擊・連擊火焰</b><span>選擇題答對打對手 -12 HP，連續答對 2 題起角色冒火、光球變大，3 連擊起每題再 +6 傷害；配對成功一組 -3 HP。答錯自己被電、火焰熄滅。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>集鑰匙，解密碼</b><span>兩組同時闖 10 關、互不等待：第 3、6、9 關是配對題（4 組配對），其餘是選擇題。過關得 100 分、一把金鑰匙、解鎖一個密碼字。</span></div>
+        <div><b>集能量放絕招・抽道具</b><span>答對集 1 格能量（配對一關共 1 格），集滿 5 格按「絕招」放角色大招。開局與過完第 5 關各抽 1 張道具：冰凍、護盾、雙倍傷害、偷看，點了就用。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
-        <div><b>兩種獲勝方式</b><span>把對手 HP 180 打到歸零 KO，或是拼出 10 字密碼先開門，都能獲勝！</span></div>
+        <div><b>兩種獲勝方式</b><span>闖 10 關（第 3、6、9 關配對題）集鑰匙解密碼：把對手 HP 180 打到歸零 KO，或拼出 10 字密碼先開門，都能獲勝！護盾能擋下一次攻擊，連絕招也擋得住。</span></div>
       </div>
     </div>
     <p class="start-hint" id="startHint">紅組和藍組都選好角色後，就能開始 PK（兩組可以選同一隻）</p>
@@ -828,6 +1039,7 @@
 </div>
 <canvas id="confetti" hidden></canvas>
 <div id="fxLayer" aria-hidden="true"></div>
+<div id="ultFx" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -914,10 +1126,16 @@
 
   var MAX_HP = 180; // 180：答對10題最低總傷害120+密碼40=160，開門獲勝才可行；連擊打滿仍可在密碼階段KO
   var CHARACTERS = [
-    { id:"magnet",  name:"磁鐵俠",       move:"磁力衝擊波", fx:"#ff4d6e", kind:"orb"  },
-    { id:"mouse",   name:"閃電鼠",       move:"十萬伏特",   fx:"#ffd83d", kind:"bolt" },
-    { id:"compass", name:"指北針船長",   move:"磁針飛鏢",   fx:"#2ee6c8", kind:"dart" },
-    { id:"robot",   name:"電磁鐵機器人", move:"電磁砲",     fx:"#b18cff", kind:"cannon" }
+    { id:"magnet",  name:"磁鐵俠",       move:"磁力衝擊波", ult:"磁力風暴", ultDesc:"對手 -30 HP",               fx:"#ff4d6e", kind:"orb"  },
+    { id:"mouse",   name:"閃電鼠",       move:"十萬伏特",   ult:"雷霆萬鈞", ultDesc:"對手 -22 HP＋冰凍 2 秒",     fx:"#ffd83d", kind:"bolt" },
+    { id:"compass", name:"指北針船長",   move:"磁針飛鏢",   ult:"磁場混亂", ultDesc:"對手 -10 HP＋選項洗牌鎖定 3 秒", fx:"#2ee6c8", kind:"dart" },
+    { id:"robot",   name:"電磁鐵機器人", move:"電磁砲",     ult:"電磁砲",   ultDesc:"對手 -26 HP＋自己獲得護盾",   fx:"#b18cff", kind:"cannon" }
+  ];
+  var ITEMS = [
+    { id:"freeze", name:"冰凍",     full:"冰凍（對手 3 秒不能作答）", icon:"snow"   },
+    { id:"shield", name:"護盾",     full:"護盾（擋下一次攻擊傷害）", icon:"shield" },
+    { id:"double", name:"雙倍",     full:"雙倍傷害（下一次攻擊 ×2）", icon:"flame"  },
+    { id:"peek",   name:"偷看",     full:"偷看（正確答案閃爍提示）", icon:"eye"    }
   ];
   function charSVG(id){ return '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#char-' + id + '"/></svg>'; }
   var picks = { red:null, blue:null };
@@ -942,7 +1160,11 @@
     osc.start(t0); osc.stop(t0 + dur + 0.02);
   }
   var sfx = {
-    correct: function(){ beep(659, .13, "sine", 0); beep(988, .2, "sine", .09); },
+    correct: function(combo){
+      var m = 1 + Math.min(combo || 0, 8) * 0.07;
+      beep(659 * m, .13, "sine", 0); beep(988 * m, .2, "sine", .09);
+      if ((combo || 0) >= 3) beep(1319 * m, .22, "triangle", .16, .1);
+    },
     wrong:   function(){ beep(165, .24, "sawtooth", 0, .1); beep(130, .28, "sawtooth", .05, .09); },
     card:    function(){ beep(587, .11, "triangle", 0); beep(880, .16, "triangle", .07); },
     door:    function(){ [523,659,784,1047].forEach(function(f,i){ beep(f, .22, "triangle", i*.1); }); },
@@ -954,7 +1176,13 @@
     shock:   function(){ beep(1560, .1, "sawtooth", 0, .07); beep(1240, .1, "sawtooth", .07, .07); beep(1560, .12, "sawtooth", .14, .06); },
     ko:      function(){ [392,330,262,196].forEach(function(f,i){ beep(f, .34, "triangle", i*.2, .16); }); },
     pick:    function(){ beep(784, .12, "triangle", 0); beep(1175, .18, "triangle", .07); },
-    tap:     function(){ beep(659, .08, "triangle", 0, .1); }
+    tap:     function(){ beep(659, .08, "triangle", 0, .1); },
+    charge:  function(){ [784,988,1175,1568].forEach(function(f,i){ beep(f, .16, "triangle", i*.07, .13); }); },
+    ult:     function(){ beep(196, .5, "sawtooth", 0, .12); beep(392, .45, "sawtooth", .1, .1); beep(784, .5, "triangle", .22, .14); beep(1568, .55, "triangle", .34, .12); },
+    freeze:  function(){ [1568,1319,1047,784].forEach(function(f,i){ beep(f, .2, "sine", i*.09, .11); }); },
+    block:   function(){ beep(1175, .16, "triangle", 0, .13); beep(1568, .24, "triangle", .08, .12); },
+    item:    function(){ beep(880, .12, "triangle", 0, .12); beep(1319, .2, "triangle", .08, .12); },
+    peek:    function(){ beep(1047, .14, "sine", 0, .11); beep(1047, .14, "sine", .2, .11); }
   };
 
   /* ---------- panels ---------- */
@@ -983,8 +1211,28 @@
       '<span class="hp-bar"><i></i></span>' +
       '<span class="hp-num">' + MAX_HP + ' <small>/ ' + MAX_HP + '</small></span></div>');
     var combo = el("span", "combo", "");
+    var shieldBadge = el("span", "status-badge shield-badge", icon("shield"));
+    shieldBadge.title = "護盾：擋下一次攻擊";
+    var doubleBadge = el("span", "status-badge double-badge", "×2");
+    doubleBadge.title = "雙倍傷害：下一次攻擊 ×2";
     fighter.appendChild(avatar); fighter.appendChild(fInfo); fighter.appendChild(combo);
     p.appendChild(fighter);
+
+    var actionBar = el("div", "action-bar");
+    var energyBox = el("div", "energy-box",
+      '<span class="e-label">' + icon("bolt") + "<span>能量</span></span>");
+    var pips = el("span", "energy-pips");
+    var pipEls = [], pipFills = [];
+    for (var pi = 0; pi < 5; pi++){
+      var pip = el("span", "pip", "<i></i>");
+      pips.appendChild(pip); pipEls.push(pip); pipFills.push(pip.firstChild);
+    }
+    energyBox.appendChild(pips);
+    var ultBtn = el("button", "ult-btn", icon("bolt") + "絕招" + '<span class="ult-name"></span>');
+    ultBtn.type = "button";
+    var itemsBox = el("div", "items");
+    actionBar.appendChild(energyBox); actionBar.appendChild(ultBtn); actionBar.appendChild(itemsBox);
+    p.appendChild(actionBar);
 
     var stats = el("div", "stats");
     var timeStat = el("div", "stat time", '<span class="s-label">TIME</span><span class="s-val">0:00.0</span>');
@@ -1045,6 +1293,10 @@
     var toast = el("div", "toast");
     toast.setAttribute("role", "status");
     p.appendChild(toast);
+    var freezeOverlay = el("div", "freeze-overlay",
+      '<div class="fz-inner">' + icon("snow") +
+      '<div class="fz-label">冰凍中</div><div class="fz-count">3</div></div>');
+    p.appendChild(freezeOverlay);
 
     gameEl.appendChild(p);
     side.el = {
@@ -1055,8 +1307,13 @@
       backBtn:backBtn, clearBtn:clearBtn, hintBtn:hintBtn, toast:toast,
       fighter:fighter, avatar:avatar, fChar:$(".f-char", fInfo), fMove:$(".f-move", fInfo),
       hpBar:$(".hp-bar", fInfo), hpFill:$(".hp-bar i", fInfo), hpNum:$(".hp-num", fInfo),
-      combo:combo, koBadge:koBadge
+      combo:combo, koBadge:koBadge,
+      pipEls:pipEls, pipFills:pipFills, ultBtn:ultBtn, ultName:$(".ult-name", ultBtn),
+      itemsBox:itemsBox, shieldBadge:shieldBadge, doubleBadge:doubleBadge,
+      freezeOverlay:freezeOverlay, freezeLabel:$(".fz-label", freezeOverlay),
+      freezeCount:$(".fz-count", freezeOverlay)
     };
+    ultBtn.addEventListener("click", function(){ castUlt(side); });
 
     backBtn.addEventListener("click", function(){ undoCard(side); });
     clearBtn.addEventListener("click", function(){ clearCards(side); });
@@ -1071,6 +1328,7 @@
   function setupGame(){
     gameGen++;
     $("#fxLayer").innerHTML = "";
+    $("#ultFx").innerHTML = "";
     var drawnMc = shuffle(BANK.map(function(_, i){ return i; })).slice(0, 7);
     var drawnMatch = shuffle(MATCH_BANK.map(function(_, i){ return i; })).slice(0, 3);
     sides.forEach(function(side){
@@ -1084,6 +1342,15 @@
       side.char = picks[side.id] || CHARACTERS[side.id === "red" ? 0 : 1];
       side.hp = MAX_HP;
       side.combo = 0;
+      side.energy = 0;
+      side.items = [];
+      side.shield = false;
+      side.doubleNext = false;
+      side.freezeUntil = 0;
+      if (side.freezeTimer){ clearInterval(side.freezeTimer); side.freezeTimer = null; }
+      side.el.freezeOverlay.classList.remove("show");
+      side.el.panel.classList.remove("frozen");
+      drawItem(side);
       var mcStages = shuffle(drawnMc).map(function(bi){
         var q = BANK[bi];
         return { type:"mc", text:q[0], correct:q[1], options:shuffle([q[1], q[2], q[3], q[4]]) };
@@ -1104,7 +1371,7 @@
       }
       side.cards = shuffle(PASSWORD.split("").map(function(ch, i){ return { ch:ch, idx:i }; }));
       side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash");
-      side.el.fighter.classList.remove("hit", "shocked", "ko");
+      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3");
       side.el.koBadge.classList.remove("show");
       side.el.lock.classList.remove("open");
       side.el.lock.innerHTML = icon("lock");
@@ -1120,13 +1387,81 @@
   function renderAll(side){
     renderFighter(side);
     renderLevel(side); renderScore(side); renderKeys(side); renderPassword(side);
-    renderStage(side); renderCards(side);
+    renderStage(side); renderCards(side); renderAction(side);
   }
   function renderFighter(side){
     side.el.avatar.innerHTML = charSVG(side.char.id);
+    side.el.avatar.appendChild(side.el.shieldBadge);
+    side.el.avatar.appendChild(side.el.doubleBadge);
     side.el.fChar.textContent = side.char.name;
     side.el.fMove.textContent = "招式：" + side.char.move;
-    renderHP(side); renderCombo(side);
+    renderHP(side); renderCombo(side); renderStatus(side);
+  }
+  function renderStatus(side){
+    side.el.shieldBadge.classList.toggle("on", !!side.shield);
+    side.el.doubleBadge.classList.toggle("on", !!side.doubleNext);
+    side.el.fighter.classList.toggle("shielded", !!side.shield);
+  }
+  function isFrozen(side){ return performance.now() < (side.freezeUntil || 0); }
+  function renderAction(side){
+    var energy = side.energy || 0;
+    side.el.pipFills.forEach(function(fill, i){
+      var v = Math.max(0, Math.min(1, energy - i));
+      fill.style.width = (v * 100) + "%";
+      side.el.pipEls[i].classList.toggle("full", v >= 1);
+    });
+    var ready = energy >= 5;
+    side.el.ultBtn.classList.toggle("ready", ready && running && !gameOver);
+    side.el.ultBtn.disabled = !ready || !running || gameOver || isFrozen(side);
+    side.el.ultName.textContent = side.char ? side.char.ult : "";
+    side.el.ultBtn.setAttribute("aria-label",
+      side.name + "絕招" + (side.char ? "「" + side.char.ult + "」" + side.char.ultDesc : "") +
+      "，能量 " + Math.floor(energy) + " / 5");
+    side.el.ultBtn.title = ready ? "絕招就緒：" + side.char.ult + "（" + side.char.ultDesc + "）"
+                                 : "集滿 5 格能量放絕招" + (side.char ? "「" + side.char.ult + "」" : "");
+    var box = side.el.itemsBox;
+    box.innerHTML = "";
+    (side.items || []).forEach(function(item, idx){
+      var b = el("button", "item-btn", icon(item.icon) + item.name);
+      b.type = "button";
+      b.title = item.full;
+      b.setAttribute("aria-label", side.name + "使用道具：" + item.full);
+      b.disabled = !running || gameOver || isFrozen(side);
+      b.addEventListener("click", function(){ useItem(side, idx); });
+      box.appendChild(b);
+    });
+    for (var e = (side.items || []).length; e < 2; e++){
+      box.appendChild(el("span", "item-empty", "道具格"));
+    }
+  }
+  function gainEnergy(side, amt){
+    var before = side.energy || 0;
+    side.energy = Math.min(5, before + amt);
+    renderAction(side);
+    if (before < 5 && side.energy >= 5){
+      sfx.charge();
+      var gen = gameGen;
+      setTimeout(function(){
+        if (gen === gameGen && running && !gameOver)
+          showToast(side, "能量集滿！按「絕招」放<b>「" + side.char.ult + "」</b>", 2400);
+      }, 1750);
+    }
+  }
+  function drawItem(side, announce){
+    if (!side.items) side.items = [];
+    if (side.items.length >= 2) return null;
+    var item = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+    side.items.push(item);
+    renderAction(side);
+    if (announce){
+      sfx.item();
+      var gen = gameGen;
+      setTimeout(function(){
+        if (gen === gameGen && running && !gameOver)
+          showToast(side, "獲得道具：<b>" + item.full + "</b>", 2600);
+      }, 450);
+    }
+    return item;
   }
   function renderHP(side){
     var pct = Math.max(0, side.hp) / MAX_HP * 100;
@@ -1136,12 +1471,16 @@
   }
   function renderCombo(side){
     var c = side.el.combo;
+    var f = side.el.fighter;
+    f.classList.toggle("fire-1", side.combo >= 2);
+    f.classList.toggle("fire-2", side.combo >= 4);
+    f.classList.toggle("fire-3", side.combo >= 6);
     if (side.combo >= 2){
-      c.textContent = "連擊 x" + side.combo + (side.combo >= 3 ? "（傷害+6）" : "");
-      c.classList.add("show");
+      c.innerHTML = icon("flame") + " 連擊 x" + side.combo + (side.combo >= 3 ? "（傷害+6）" : "");
+      c.classList.add("show", "fire");
       c.classList.toggle("bonus", side.combo >= 3);
     } else {
-      c.classList.remove("show", "bonus");
+      c.classList.remove("show", "bonus", "fire");
     }
   }
   function renderLevel(side){
@@ -1241,6 +1580,7 @@
       var b = el("button", "match-card left");
       b.type = "button";
       b.textContent = stage.pairs[pairIdx][0];
+      b.dataset.pair = pairIdx;
       b.setAttribute("aria-label", "左邊詞卡：" + stage.pairs[pairIdx][0]);
       b.setAttribute("aria-pressed", "false");
       if (stage.matched[pairIdx]){
@@ -1255,6 +1595,7 @@
       var b = el("button", "match-card right");
       b.type = "button";
       b.textContent = stage.pairs[pairIdx][1];
+      b.dataset.pair = pairIdx;
       b.setAttribute("aria-label", "右邊說明卡：" + stage.pairs[pairIdx][1]);
       if (stage.matched[pairIdx]){
         b.classList.add("matched"); b.disabled = true;
@@ -1276,14 +1617,14 @@
     });
   }
   function tapMatchLeft(side, stage, pairIdx){
-    if (!running || gameOver || side.locked || side.phase !== "quiz") return;
+    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     stage.selectedLeft = stage.selectedLeft === pairIdx ? null : pairIdx;
     syncMatchSelection(side, stage);
     sfx.tap();
   }
   function tapMatchRight(side, stage, pairIdx){
-    if (!running || gameOver || side.locked || side.phase !== "quiz") return;
+    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     if (stage.selectedLeft === null){
       showToast(side, "先點左邊的詞卡！", 1200);
@@ -1308,6 +1649,7 @@
       side.score += 25;
       renderScore(side, true);
       sfx.card();
+      gainEnergy(side, 0.25);
       attack(side, 3, true);
       if (stage.matchedCount >= 4) completeMatchStage(side);
     } else {
@@ -1403,6 +1745,20 @@
   }
   function applyDamage(target, dmg, fxColor, isSelf){
     if (gameOver) return;
+    if (!isSelf && dmg > 0 && target.shield){
+      target.shield = false;
+      renderStatus(target);
+      var c = centerOf(target.el.avatar);
+      var burst = el("div", "burst");
+      burst.style.left = c.x + "px"; burst.style.top = c.y + "px";
+      burst.style.setProperty("--fx", "#37e6ff");
+      $("#fxLayer").appendChild(burst);
+      setTimeout(function(){ burst.remove(); }, 500);
+      floatText(c.x, c.y - 40, "護盾擋下！", "", "#7deeff", "clamp(22px,3.2vw,36px)");
+      showToast(target, "護盾擋下了這次攻擊！", 1800);
+      sfx.block();
+      return;
+    }
     target.hp = Math.max(0, target.hp - dmg);
     renderHP(target);
     hitFx(target, dmg, fxColor, isSelf);
@@ -1411,6 +1767,13 @@
   }
   function attack(attacker, dmg, small, instant){
     var defender = opponent(attacker);
+    if (attacker.doubleNext && dmg > 0){
+      attacker.doubleNext = false;
+      renderStatus(attacker);
+      dmg = dmg * 2;
+      var ac = centerOf(attacker.el.avatar);
+      floatText(ac.x, ac.y - 86, "雙倍傷害 ×2！", "", "#ffd83d", "clamp(20px,3vw,34px)");
+    }
     var gen = gameGen;
     var from = centerOf(attacker.el.avatar);
     var to = centerOf(defender.el.avatar);
@@ -1422,20 +1785,27 @@
       else setTimeout(function(){ if (gen === gameGen) applyDamage(defender, dmg, attacker.char.fx, false); }, 60);
       return;
     }
-    var proj = el("div", "projectile" + (small ? " small" : attacker.char.kind === "cannon" ? " big" : ""));
+    var comboBoost = Math.min(attacker.combo || 0, 8);
+    var proj = el("div", "projectile" + (small && comboBoost < 4 ? " small" : (attacker.char.kind === "cannon" || comboBoost >= 4) ? " big" : ""));
     proj.style.setProperty("--fx", attacker.char.fx);
     if (attacker.char.kind === "bolt"){
       proj.innerHTML = '<svg viewBox="0 0 24 24" style="color:' + attacker.char.fx + '"><use href="#i-bolt"/></svg>';
+      var boltSize = (small ? 38 : 56) + comboBoost * 5;
+      proj.querySelector("svg").style.width = boltSize + "px";
+      proj.querySelector("svg").style.height = boltSize + "px";
     } else if (attacker.char.kind === "dart"){
       var ang = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
       proj.innerHTML = '<svg viewBox="0 0 60 24" style="transform:rotate(' + ang + 'deg)">' +
         '<polygon points="58,12 26,4 34,12 26,20" fill="#ff4d5e"/>' +
         '<polygon points="34,12 8,5 16,12 8,19" fill="#2ee6c8"/>' +
         '<circle cx="34" cy="12" r="4" fill="#ffc93c"/></svg>';
-      proj.querySelector("svg").style.width = (small ? 46 : 66) + "px";
-      proj.querySelector("svg").style.height = (small ? 20 : 28) + "px";
+      proj.querySelector("svg").style.width = ((small ? 46 : 66) + comboBoost * 6) + "px";
+      proj.querySelector("svg").style.height = ((small ? 20 : 28) + comboBoost * 2.5) + "px";
     } else {
       proj.innerHTML = '<div class="orb"></div>';
+      var orbSize = (small ? 30 : attacker.char.kind === "cannon" ? 62 : 44) + comboBoost * 4;
+      proj.querySelector(".orb").style.width = orbSize + "px";
+      proj.querySelector(".orb").style.height = orbSize + "px";
     }
     $("#fxLayer").appendChild(proj);
     var vertical = Math.abs(to.y - from.y) > Math.abs(to.x - from.x);
@@ -1461,9 +1831,204 @@
     applyDamage(side, dmg, "#ffd83d", true);
   }
 
+
+  /* ---------- freeze / items / ult ---------- */
+  function freezeSide(side, seconds, label){
+    if (gameOver) return;
+    var until = performance.now() + seconds * 1000;
+    if (until <= (side.freezeUntil || 0)) return;
+    side.freezeUntil = until;
+    side.el.freezeLabel.textContent = label || "冰凍中";
+    side.el.freezeOverlay.classList.add("show");
+    side.el.panel.classList.add("frozen");
+    renderAction(side);
+    var gen = gameGen;
+    if (side.freezeTimer) clearInterval(side.freezeTimer);
+    function tick(){
+      if (gen !== gameGen){ clearInterval(side.freezeTimer); side.freezeTimer = null; return; }
+      var remain = side.freezeUntil - performance.now();
+      if (remain <= 0){
+        clearInterval(side.freezeTimer); side.freezeTimer = null;
+        side.freezeUntil = 0;
+        side.el.freezeOverlay.classList.remove("show");
+        side.el.panel.classList.remove("frozen");
+        renderAction(side);
+        if (running && !gameOver) showToast(side, "解凍！可以作答了", 1100);
+      } else {
+        side.el.freezeCount.textContent = Math.ceil(remain / 1000);
+      }
+    }
+    side.el.freezeCount.textContent = seconds;
+    side.freezeTimer = setInterval(tick, 100);
+    tick();
+  }
+  function flashPeek(elm){
+    if (!elm) return;
+    elm.classList.remove("peek-flash"); void elm.offsetWidth;
+    elm.classList.add("peek-flash");
+    setTimeout(function(){ elm.classList.remove("peek-flash"); }, 1550);
+  }
+  function doPeek(side){
+    sfx.peek();
+    if (side.phase === "door"){
+      var pos = side.entered.length;
+      if (pos >= 10) return;
+      var btn = null;
+      side.cards.forEach(function(card, i){ if (card.idx === pos) btn = side.cardBtns[i]; });
+      flashPeek(btn);
+      showToast(side, "偷看：下一個字是 <b>「" + PASSWORD[pos] + "」</b>", 2400);
+      return;
+    }
+    var stage = side.stages[side.level];
+    if (!stage) return;
+    if (stage.type === "match"){
+      for (var i = 0; i < 4; i++){
+        if (!stage.matched[i]){
+          flashPeek(stage.leftBtns[i]);
+          flashPeek(stage.rightBtns[i]);
+          showToast(side, "偷看配對：<b>" + stage.pairs[i][0] + "</b> 配這一張！", 2400);
+          return;
+        }
+      }
+    } else {
+      Array.prototype.forEach.call(side.el.options.children, function(b){
+        if (b.textContent === stage.correct) flashPeek(b);
+      });
+      showToast(side, "偷看：正確答案閃爍中！", 2000);
+    }
+  }
+  function useItem(side, idx){
+    if (!running || gameOver || isFrozen(side)) return;
+    var item = (side.items || [])[idx];
+    if (!item) return;
+    if (item.id === "shield" && side.shield){ showToast(side, "已經有護盾了，先留著！", 1600); return; }
+    if (item.id === "double" && side.doubleNext){ showToast(side, "雙倍傷害已啟動，先攻擊一次！", 1600); return; }
+    if (item.id === "peek" && side.locked){ showToast(side, "等一下下再偷看！", 1200); return; }
+    side.items.splice(idx, 1);
+    renderAction(side);
+    var opp = opponent(side);
+    if (item.id === "freeze"){
+      sfx.freeze();
+      freezeSide(opp, 3, "冰凍中");
+      showToast(side, "冰凍對手 3 秒！", 1800);
+    } else if (item.id === "shield"){
+      side.shield = true;
+      renderStatus(side);
+      sfx.block();
+      showToast(side, "護盾啟動：擋下一次攻擊！", 2000);
+    } else if (item.id === "double"){
+      side.doubleNext = true;
+      renderStatus(side);
+      sfx.item();
+      showToast(side, "雙倍傷害：下一次攻擊 ×2！", 2000);
+    } else if (item.id === "peek"){
+      doPeek(side);
+    }
+  }
+  function shuffleOpponent(opp){
+    var stage = opp.stages && opp.stages[opp.level];
+    if (opp.phase !== "quiz" || !stage) return;
+    if (stage.type === "mc"){
+      var btns = Array.prototype.slice.call(opp.el.options.children);
+      shuffle(btns).forEach(function(b){ opp.el.options.appendChild(b); });
+      stage.options = Array.prototype.map.call(opp.el.options.children, function(b){ return b.textContent; });
+      opp.el.options.classList.remove("shuffle-pop"); void opp.el.options.offsetWidth;
+      opp.el.options.classList.add("shuffle-pop");
+      setTimeout(function(){ opp.el.options.classList.remove("shuffle-pop"); }, 480);
+    } else if (stage.type === "match"){
+      var cols = opp.el.match.querySelectorAll(".match-col");
+      if (cols.length < 2) return;
+      var rightCol = cols[1];
+      var all = Array.prototype.slice.call(rightCol.children);
+      var unmatched = all.filter(function(b){ return !stage.matched[Number(b.dataset.pair)]; });
+      var shuffled = shuffle(unmatched);
+      var ui = 0;
+      var order = all.map(function(b){
+        return stage.matched[Number(b.dataset.pair)] ? b : shuffled[ui++];
+      });
+      order.forEach(function(b){ rightCol.appendChild(b); });
+      stage.rightOrder = order.map(function(b){ return Number(b.dataset.pair); });
+      rightCol.classList.remove("shuffle-pop"); void rightCol.offsetWidth;
+      rightCol.classList.add("shuffle-pop");
+      setTimeout(function(){ rightCol.classList.remove("shuffle-pop"); }, 480);
+    }
+  }
+  function ultFx(side){
+    var fx = el("div", "ult-fx");
+    fx.style.setProperty("--fx", side.char.fx);
+    var id = side.char.id;
+    if (id === "magnet" || id === "compass"){
+      [240, 380, 520].forEach(function(size){
+        var ring = el("div", "ult-ring");
+        ring.style.width = size + "px"; ring.style.height = size + "px";
+        fx.appendChild(ring);
+      });
+      var big = el("div", "ult-bigicon", charSVG(id));
+      fx.appendChild(big);
+    } else if (id === "mouse"){
+      fx.appendChild(el("div", "ult-flash"));
+      [8, 26, 46, 66, 84].forEach(function(left, i){
+        var bolt = el("div", "ult-bolt", icon("bolt"));
+        bolt.style.left = left + "%";
+        bolt.style.fontSize = (120 + (i % 3) * 60) + "px";
+        bolt.querySelector("svg").style.width = "1em";
+        bolt.querySelector("svg").style.height = "3.2em";
+        fx.appendChild(bolt);
+      });
+    } else if (id === "robot"){
+      var from = centerOf(side.el.avatar);
+      var to = centerOf(opponent(side).el.avatar);
+      var dx = to.x - from.x, dy = to.y - from.y;
+      var beam = el("div", "ult-beam");
+      beam.style.left = from.x + "px";
+      beam.style.top = (from.y - 17) + "px";
+      beam.style.width = Math.sqrt(dx * dx + dy * dy) + "px";
+      beam.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+      fx.appendChild(beam);
+      var big2 = el("div", "ult-bigicon", charSVG(id));
+      big2.style.left = from.x + "px"; big2.style.top = from.y + "px";
+      big2.style.width = "150px"; big2.style.height = "150px";
+      fx.appendChild(big2);
+    }
+    fx.appendChild(el("div", "ult-banner", side.char.name + "・" + side.char.ult + "！"));
+    $("#ultFx").appendChild(fx);
+    setTimeout(function(){ fx.remove(); }, 1250);
+  }
+  function castUlt(side){
+    if (!running || gameOver || isFrozen(side)) return;
+    if ((side.energy || 0) < 5) return;
+    if (side.locked){ showToast(side, "鎖定中不能放絕招！", 1200); return; }
+    side.energy = 0;
+    renderAction(side);
+    sfx.ult();
+    ultFx(side);
+    var opp = opponent(side);
+    var gen = gameGen;
+    setTimeout(function(){
+      if (gen !== gameGen || gameOver) return;
+      var id = side.char.id;
+      if (id === "magnet"){
+        applyDamage(opp, 30, side.char.fx, false);
+      } else if (id === "mouse"){
+        freezeSide(opp, 2, "雷霆冰凍");
+        applyDamage(opp, 22, side.char.fx, false);
+      } else if (id === "compass"){
+        shuffleOpponent(opp);
+        freezeSide(opp, 3, "磁場混亂");
+        applyDamage(opp, 10, side.char.fx, false);
+        if (!gameOver) showToast(opp, "磁場混亂！選項被洗牌了！", 2200);
+      } else if (id === "robot"){
+        side.shield = true;
+        renderStatus(side);
+        applyDamage(opp, 26, side.char.fx, false);
+        if (!gameOver) showToast(side, "電磁砲命中，自己獲得護盾！", 2200);
+      }
+    }, 560);
+  }
+
   /* ---------- quiz flow ---------- */
   function answer(side, btn, optText){
-    if (!running || gameOver || side.locked || side.phase !== "quiz") return;
+    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
     if (optText === q.correct){
@@ -1475,7 +2040,9 @@
       side.score += 100;
       side.combo += 1;
       renderCombo(side);
-      sfx.correct();
+      sfx.correct(side.combo);
+      gainEnergy(side, 1);
+      if (side.level === 5) drawItem(side, true);
       attack(side, side.combo >= 3 ? 18 : 12, false);
       renderScore(side, true);
       renderKeys(side, justIdx);
@@ -1516,7 +2083,7 @@
 
   /* ---------- door flow ---------- */
   function tapCard(side, card, btn){
-    if (!running || gameOver || side.phase !== "door") return;
+    if (!running || gameOver || isFrozen(side) || side.phase !== "door") return;
     var pos = side.cards.indexOf(card);
     if (side.entered.indexOf(pos) !== -1) return;
     var need = PASSWORD[side.entered.length];
@@ -1538,17 +2105,17 @@
     }
   }
   function undoCard(side){
-    if (!running || gameOver || side.phase !== "door" || !side.entered.length) return;
+    if (!running || gameOver || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
     side.entered.pop();
     renderPassword(side); syncDoorBtns(side);
   }
   function clearCards(side){
-    if (!running || gameOver || side.phase !== "door" || !side.entered.length) return;
+    if (!running || gameOver || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
     side.entered = [];
     renderPassword(side); syncDoorBtns(side);
   }
   function useHint(side){
-    if (!running || gameOver || side.phase !== "door") return;
+    if (!running || gameOver || isFrozen(side) || side.phase !== "door") return;
     var pos = side.entered.length;
     if (pos >= 10) return;
     if (side.hintFor !== pos){
@@ -1595,7 +2162,11 @@
     stopTimer();
     sides.forEach(function(s){
       s.el.timeVal.textContent = fmtTime(frozenMs);
-      s.el.panel.classList.remove("locked");
+      s.el.panel.classList.remove("locked", "frozen");
+      s.el.freezeOverlay.classList.remove("show");
+      s.freezeUntil = 0;
+      if (s.freezeTimer){ clearInterval(s.freezeTimer); s.freezeTimer = null; }
+      renderAction(s);
       syncDoorBtns(s);
       Array.prototype.forEach.call(s.el.options.children, function(b){ b.disabled = true; });
       Array.prototype.forEach.call(s.el.match.querySelectorAll("button"), function(b){ b.disabled = true; });
@@ -1696,7 +2267,8 @@
       var b = el("button", "char-card",
         '<span class="check">✓</span>' + charSVG(ch.id) +
         '<span class="c-name">' + ch.name + '</span>' +
-        '<span class="c-move">招式：' + ch.move + '</span>');
+        '<span class="c-move">招式：' + ch.move + '</span>' +
+        '<span class="c-move">絕招：' + ch.ult + '<span class="c-ult-desc">（' + ch.ultDesc + '）</span></span>');
       b.type = "button";
       b.setAttribute("aria-label", (sideId === "red" ? "紅組" : "藍組") + "選擇" + ch.name);
       b.addEventListener("click", function(){
@@ -1708,6 +2280,7 @@
         var side = sides[sideId === "red" ? 0 : 1];
         side.char = ch;
         renderFighter(side);
+        renderAction(side);
         sfx.pick();
         updateStartBtn();
       });
@@ -1755,7 +2328,12 @@
         raceStart = performance.now();
         startTimer();
         sfx.go();
-        sides.forEach(function(side){ showToast(side, "開始！", 900); });
+        sides.forEach(function(side){
+          renderAction(side);
+          showToast(side, side.items.length
+            ? "開始！道具：<b>" + side.items[0].full + "</b>"
+            : "開始！", 1600);
+        });
       }
     }
     tick();
