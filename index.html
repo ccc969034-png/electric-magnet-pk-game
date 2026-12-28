@@ -161,13 +161,31 @@
   .opt:disabled{ cursor:default; }
   .opt.correct{ background:linear-gradient(180deg,#2ee59d,#12b76a); border-color:#7dffc9; color:#04331d; font-weight:900; }
   .opt.wrong{ background:linear-gradient(180deg,#ff5d5d,#d92d20); border-color:#ffb3ab; color:#fff; animation:shake .45s ease; }
-  .opt.tried{ opacity:.45; }
+  .opt.tried{ opacity:.42; filter:grayscale(.85); }
   @keyframes shake{ 15%{transform:translateX(-9px);} 35%{transform:translateX(8px);} 55%{transform:translateX(-6px);} 75%{transform:translateX(4px);} }
-  .panel.locked .options{ opacity:.55; }
+  /* wrong-answer penalty lock: options greyed out for 3s, countdown banner shows */
+  .panel.locked .opt{ opacity:.6; filter:grayscale(.75); }
+  .panel.locked .opt.correct, .panel.locked .opt.wrong{ opacity:1; filter:none; }
+  .lock-banner{
+    flex:none; display:none; align-items:center; gap:10px;
+    padding:7px 12px; border-radius:14px; border:2px solid #ff8a94;
+    background:linear-gradient(180deg, rgba(200,30,58,.94), rgba(122,10,32,.94));
+    color:#fff; box-shadow:0 8px 22px rgba(200,30,58,.38);
+  }
+  .lock-banner.show{ display:flex; animation:shake .35s ease; }
+  .lock-banner svg{ font-size:24px; color:#ffd83d; }
+  .lock-text{ flex:1; min-width:0; line-height:1.28; }
+  .lock-text b{ display:block; font-size:clamp(14px,1.7vw,18px); letter-spacing:.04em; }
+  .lock-text span{ display:block; font-size:clamp(12px,1.35vw,14.5px); font-weight:700; color:#ffd9de; }
+  .lock-count{
+    flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    background:#fff; color:#c81e3a; font-size:22px; font-weight:900; font-variant-numeric:tabular-nums;
+    box-shadow:0 0 0 3px rgba(255,255,255,.35);
+  }
   .lockbar{ position:absolute; left:0; right:0; bottom:-2px; height:5px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; opacity:0; }
   .panel.locked .lockbar{ opacity:1; }
   .lockbar i{ display:block; height:100%; width:100%; background:var(--red); transform-origin:left; }
-  .panel.locked .lockbar i{ animation:drain 1s linear forwards; }
+  .panel.locked .lockbar i{ animation:drain 3s linear forwards; }
   @keyframes drain{ from{ transform:scaleX(1);} to{ transform:scaleX(0);} }
 
   /* match stage */
@@ -735,7 +753,7 @@
     .panel.in-match .keys-row{ display:none; }
   }
   @media (prefers-reduced-motion: reduce){
-    .key.current svg, .trophy{ animation:none; }
+    .key.current svg, .trophy, .lock-banner.show{ animation:none; }
   }
 
   /* ---------- fit guarantee: 4 options always visible, no clipping ---------- */
@@ -761,6 +779,11 @@
     .keys-row .lock svg{ font-size:15px; }
     .pw-slot{ height:21px; font-size:13.5px; }
     .play,.quiz,.match,.door{ gap:6px; }
+    .lock-banner{ padding:4px 8px; gap:7px; border-radius:11px; }
+    .lock-banner svg{ font-size:19px; }
+    .lock-text b{ font-size:13px; }
+    .lock-text span{ font-size:11px; line-height:1.25; }
+    .lock-count{ width:29px; height:29px; font-size:17px; }
     .question{ font-size:clamp(13.5px,2.4vh,17px); min-height:0; line-height:1.32; }
     .options{ gap:6px; }
     .opt{ font-size:clamp(12.5px,2.1vh,15px); padding:3px 6px; min-height:0; }
@@ -794,6 +817,8 @@
     .keys-row .lock svg{ font-size:20px; }
     .pw-slot{ height:28px; font-size:17px; }
     .play,.quiz,.match,.door{ gap:8px; }
+    .lock-banner{ padding:4px 10px; }
+    .lock-count{ width:31px; height:31px; font-size:18px; }
     .question{ font-size:clamp(16px,3.6vh,24px); min-height:0; line-height:1.35; }
     .opt{ font-size:clamp(14px,2.9vh,20px); padding:5px 10px; min-height:0; }
     .match-card{ min-height:0; }
@@ -994,7 +1019,7 @@
 <div class="overlay" id="startScreen">
   <div class="sheet">
     <h1 class="title">電與磁雙人 PK 闖關</h1>
-    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 選好角色，答對就攻擊對手！</p>
+    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 答對就攻擊，答錯扣血又鎖定！</p>
     <div class="pick-wrap">
       <div class="pick-side red" id="pick-red">
         <div class="pick-head"><span class="vs-chip r">紅組</span><span class="hint">點選你的角色</span><span class="picked-name"></span></div>
@@ -1008,7 +1033,7 @@
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
-        <div><b>答對就攻擊・連擊火焰</b><span>選擇題答對打對手 -12 HP，連續答對 2 題起角色冒火、光球變大，3 連擊起每題再 +6 傷害；配對成功一組 -3 HP。答錯自己被電、火焰熄滅。</span></div>
+        <div><b>答對攻擊・答錯扣血鎖定</b><span>選擇題答對打對手 -12 HP，連續答對冒火、3 連擊起 -18；配對一組 -3 HP。答錯自己 -10 HP 並鎖定 3 秒，對方趁鎖定答對就搶走攻擊、你的這題作廢換新題；每題最多答 2 次，2 次都錯也換新題，亂點沒用！</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
@@ -1237,6 +1262,9 @@
   }
 
   var MAX_HP = 180; // 180：答對10題最低總傷害120+密碼40=160，開門獲勝才可行；連擊打滿仍可在密碼階段KO
+  var WRONG_DAMAGE = 10;    // 選擇題答錯自己扣的 HP
+  var WRONG_LOCK_MS = 3000; // 答錯鎖定作答的時間
+  var MAX_ATTEMPTS = 2;     // 每題選擇題最多作答次數，2 次都錯換新題
   var CHARACTERS = [
     { id:"magnet",  name:"磁鐵俠",       move:"磁力衝擊波", ult:"磁力風暴", ultDesc:"對手 -30 HP",               fx:"#ff4d6e", kind:"orb"  },
     { id:"mouse",   name:"閃電鼠",       move:"十萬伏特",   ult:"雷霆萬鈞", ultDesc:"對手 -22 HP＋冰凍 2 秒",     fx:"#ffd83d", kind:"bolt" },
@@ -1621,8 +1649,14 @@
     var play = el("div", "play");
     var quiz = el("div", "quiz");
     var question = el("div", "question");
+    var lockBanner = el("div", "lock-banner",
+      icon("lock") +
+      '<div class="lock-text"><b>答錯 -' + WRONG_DAMAGE + ' HP・鎖定中</b>' +
+      '<span class="lock-msg"></span></div>' +
+      '<span class="lock-count">3</span>');
+    lockBanner.setAttribute("role", "status");
     var options = el("div", "options");
-    quiz.appendChild(question); quiz.appendChild(options);
+    quiz.appendChild(question); quiz.appendChild(lockBanner); quiz.appendChild(options);
     play.appendChild(quiz);
 
     var match = el("div", "match");
@@ -1642,7 +1676,8 @@
     door.appendChild(doorBtns);
     play.appendChild(door);
 
-    play.appendChild(el("div", "lockbar", "<i></i>"));
+    var lockbar = el("div", "lockbar", "<i></i>");
+    play.appendChild(lockbar);
     p.appendChild(play);
 
     var koBadge = el("div", "ko-badge", "KO");
@@ -1661,6 +1696,7 @@
       timeVal:$(".s-val", timeStat), scoreStat:scoreStat, scoreVal:$(".s-val", scoreStat),
       keyEls:keyEls, lock:lock, pwLabel:pwLabel, slotEls:slotEls,
       question:question, options:options, match:match, cards:cards,
+      lockBanner:lockBanner, lockMsg:$(".lock-msg", lockBanner), lockCount:$(".lock-count", lockBanner),
       backBtn:backBtn, clearBtn:clearBtn, hintBtn:hintBtn, toast:toast,
       fighter:fighter, avatar:avatar, fChar:$(".f-char", fInfo), fMove:$(".f-move", fInfo),
       hpBar:$(".hp-bar", fInfo), hpFill:$(".hp-bar i", fInfo), hpNum:$(".hp-num", fInfo),
@@ -1689,6 +1725,36 @@
     if (pool.length < count){ pool = []; for (i = 0; i < total; i++) pool.push(i); }
     return shuffle(pool).slice(0, count);
   }
+  function makeMcStage(bi){
+    var q = BANK[bi];
+    return {
+      type:"mc", bi:bi, text:q[0], correct:q[1],
+      options:shuffle([q[1], q[2], q[3], q[4]]),
+      attempts:0, tried:[]
+    };
+  }
+  /* 換新題：抽一題兩邊都還沒出現過的選擇題，取代目前這題（關卡不前進、不給鑰匙） */
+  function replaceQuestion(side){
+    var stage = side.stages && side.stages[side.level];
+    if (!stage || stage.type !== "mc") return null;
+    var excluded = {};
+    sides.forEach(function(s){
+      (s.usedMc || []).forEach(function(bi){ excluded[bi] = true; });
+      (s.stages || []).forEach(function(st){ if (st && st.bi != null) excluded[st.bi] = true; });
+    });
+    var pool = [];
+    for (var i = 0; i < BANK.length; i++) if (!excluded[i]) pool.push(i);
+    if (!pool.length){
+      for (var j = 0; j < BANK.length; j++) if (j !== stage.bi) pool.push(j);
+    }
+    var bi = pool[Math.floor(Math.random() * pool.length)];
+    if (!side.usedMc) side.usedMc = [];
+    side.usedMc.push(bi);
+    var fresh = makeMcStage(bi);
+    side.stages[side.level] = fresh;
+    renderQuestion(side);
+    return fresh;
+  }
   function setupGame(){
     gameGen++;
     $("#fxLayer").innerHTML = "";
@@ -1712,14 +1778,16 @@
       side.shield = false;
       side.doubleNext = false;
       side.freezeUntil = 0;
+      side.penaltyUntil = 0;
+      side.penaltyStealable = false;
+      if (side.penaltyTimer){ clearInterval(side.penaltyTimer); side.penaltyTimer = null; }
+      side.el.lockBanner.classList.remove("show");
+      side.usedMc = drawnMc.slice();
       if (side.freezeTimer){ clearInterval(side.freezeTimer); side.freezeTimer = null; }
       side.el.freezeOverlay.classList.remove("show");
       side.el.panel.classList.remove("frozen");
       drawItem(side);
-      var mcStages = shuffle(drawnMc).map(function(bi){
-        var q = BANK[bi];
-        return { type:"mc", text:q[0], correct:q[1], options:shuffle([q[1], q[2], q[3], q[4]]) };
-      });
+      var mcStages = shuffle(drawnMc).map(function(bi){ return makeMcStage(bi); });
       var matchStages = shuffle(drawnMatch).map(function(mi){
         var g = MATCH_BANK[mi];
         return {
@@ -1909,17 +1977,33 @@
       renderQuestion(side);
     }
   }
+  function questionTagText(side, q){
+    return "第 " + (side.level + 1) + " 關・" +
+      (q && q.attempts === 1 ? "剩 1 次機會" : "選擇題");
+  }
+  function syncQuestionTag(side){
+    var tag = $(".q-tag", side.el.question);
+    if (tag) tag.textContent = questionTagText(side, side.stages[side.level]);
+  }
   function renderQuestion(side){
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
     side.el.question.innerHTML = "";
-    side.el.question.appendChild(el("span", "q-tag", "第 " + (side.level + 1) + " 關・選擇題"));
+    side.el.question.appendChild(el("span", "q-tag", questionTagText(side, q)));
     side.el.question.appendChild(document.createTextNode(q.text));
     side.el.options.innerHTML = "";
+    var penaltyLocked = performance.now() < (side.penaltyUntil || 0);
     q.options.forEach(function(optText){
       var b = el("button", "opt");
       b.type = "button";
       b.textContent = optText;
+      if ((q.tried || []).indexOf(optText) !== -1){
+        b.classList.add("tried");
+        b.disabled = true;
+        b.setAttribute("aria-label", optText + "（已選過，答錯）");
+      } else if (penaltyLocked || gameOver){
+        b.disabled = true;
+      }
       b.addEventListener("click", function(){ answer(side, b, optText); });
       side.el.options.appendChild(b);
     });
@@ -2396,11 +2480,87 @@
     }, 560);
   }
 
+  /* ---------- wrong-answer penalty lock / steal ---------- */
+  function isPenaltyLocked(side){ return performance.now() < (side.penaltyUntil || 0); }
+  function setOptionsEnabled(side){
+    var q = side.stages && side.stages[side.level];
+    Array.prototype.forEach.call(side.el.options.children, function(b){
+      var tried = q && q.type === "mc" && (q.tried || []).indexOf(b.textContent) !== -1;
+      b.disabled = !!tried || gameOver || isPenaltyLocked(side);
+    });
+  }
+  function startPenaltyLock(side, stealable, message){
+    side.locked = true;
+    side.penaltyUntil = performance.now() + WRONG_LOCK_MS;
+    side.penaltyStealable = !!stealable;
+    side.el.panel.classList.add("locked");
+    side.el.lockMsg.textContent = message;
+    side.el.lockCount.textContent = Math.ceil(WRONG_LOCK_MS / 1000);
+    side.el.lockBanner.classList.remove("show");
+    void side.el.lockBanner.offsetWidth;
+    side.el.lockBanner.classList.add("show");
+    setOptionsEnabled(side);
+    if (side.penaltyTimer) clearInterval(side.penaltyTimer);
+    var gen = gameGen;
+    side.penaltyTimer = setInterval(function(){
+      if (gen !== gameGen){
+        clearInterval(side.penaltyTimer); side.penaltyTimer = null; return;
+      }
+      var remain = side.penaltyUntil - performance.now();
+      if (remain <= 0) endPenaltyLock(side);
+      else side.el.lockCount.textContent = Math.ceil(remain / 1000);
+    }, 80);
+  }
+  function endPenaltyLock(side){
+    if (side.penaltyTimer){ clearInterval(side.penaltyTimer); side.penaltyTimer = null; }
+    side.penaltyUntil = 0;
+    side.penaltyStealable = false;
+    side.locked = false;
+    side.el.panel.classList.remove("locked");
+    side.el.lockBanner.classList.remove("show");
+    Array.prototype.forEach.call(side.el.options.children, function(b){
+      b.classList.remove("wrong");
+    });
+    setOptionsEnabled(side);
+    syncQuestionTag(side);
+    if (running && !gameOver && !isFrozen(side)){
+      var q = side.stages[side.level];
+      showToast(side, q && q.type === "mc" && q.attempts === 1
+        ? "解鎖！這題還剩 <b>1 次機會</b>，想清楚再答"
+        : "解鎖！可以作答了", 1500);
+    }
+  }
+  function clearPenaltyLock(side){
+    if (side.penaltyTimer){ clearInterval(side.penaltyTimer); side.penaltyTimer = null; }
+    side.penaltyUntil = 0;
+    side.penaltyStealable = false;
+    side.el.panel.classList.remove("locked");
+    side.el.lockBanner.classList.remove("show");
+  }
+  /* 對方在鎖定期間答對選擇題：搶走攻擊，答錯方這題作廢、立刻換新題（鎖定照常跑完） */
+  function tryStealAttack(attacker){
+    var victim = opponent(attacker);
+    if (!isPenaltyLocked(victim) || !victim.penaltyStealable) return false;
+    if (victim.phase !== "quiz") return false;
+    var stage = victim.stages && victim.stages[victim.level];
+    if (!stage || stage.type !== "mc") return false;
+    victim.penaltyStealable = false;
+    replaceQuestion(victim);
+    victim.el.lockMsg.textContent = "已被對方搶攻！這題作廢換新題，鎖定結束才能答";
+    var c = centerOf(victim.el.avatar);
+    floatText(c.x, c.y - 88, "搶攻成功！", "", "#ffd83d", "clamp(22px,3.4vw,38px)");
+    showToast(victim, "被搶攻！這題作廢，換新題", 2400);
+    showToast(attacker, "搶攻成功！對方這題作廢換新題", 2200);
+    return true;
+  }
+
   /* ---------- quiz flow ---------- */
   function answer(side, btn, optText){
     if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
+    if ((q.attempts || 0) >= MAX_ATTEMPTS) return;
+    if ((q.tried || []).indexOf(optText) !== -1) return;
     if (optText === q.correct){
       side.locked = true;
       btn.classList.add("correct");
@@ -2416,28 +2576,51 @@
       gainEnergy(side, 1);
       if (side.level === 5) drawItem(side, true);
       attack(side, side.combo >= 3 ? 18 : 12, false);
+      /* 對方正被鎖定時答對＝搶走這次攻擊，對方這題作廢換新題 */
+      tryStealAttack(side);
       renderScore(side, true);
       renderKeys(side, justIdx);
       renderPassword(side, justIdx);
+      var gen = gameGen;
       setTimeout(function(){
+        if (gen !== gameGen) return;
         side.locked = false;
         if (gameOver) return;
         if (side.level >= 10) enterDoor(side);
         else { renderLevel(side); renderKeys(side); renderStage(side); }
       }, 300);
     } else {
-      side.locked = true;
+      q.attempts = (q.attempts || 0) + 1;
+      if (!q.tried) q.tried = [];
+      q.tried.push(optText);
       side.combo = 0;
       renderCombo(side);
       btn.classList.add("wrong", "tried");
-      side.el.panel.classList.add("locked");
+      btn.disabled = true;
+      btn.setAttribute("aria-label", optText + "（已選過，答錯）");
+      var exhausted = q.attempts >= MAX_ATTEMPTS;
+      if (exhausted){
+        /* 2 次都錯：秀出正解，稍等一下直接換新題（鎖定照常跑完） */
+        Array.prototype.forEach.call(side.el.options.children, function(b){
+          if (b.textContent === q.correct) b.classList.add("correct");
+        });
+      }
+      syncQuestionTag(side);
       sfx.wrong(side);
-      selfDamage(side, 5);
-      setTimeout(function(){
-        btn.classList.remove("wrong");
-        side.el.panel.classList.remove("locked");
-        side.locked = false;
-      }, 1000);
+      startPenaltyLock(side, !exhausted, exhausted
+        ? "2 次都錯！正解是綠色那個，馬上換新題"
+        : "鎖定 3 秒不能答・對方答對就搶攻換題・還剩 1 次機會");
+      selfDamage(side, WRONG_DAMAGE);
+      if (exhausted && !gameOver){
+        var gen2 = gameGen;
+        setTimeout(function(){
+          if (gen2 !== gameGen || gameOver) return;
+          if (side.phase !== "quiz" || side.stages[side.level] !== q) return;
+          replaceQuestion(side);
+          if (isPenaltyLocked(side))
+            side.el.lockMsg.textContent = "2 次都錯，已換新題・鎖定結束才能答";
+        }, 1100);
+      }
     }
   }
 
@@ -2534,7 +2717,9 @@
     stopTimer();
     sides.forEach(function(s){
       s.el.timeVal.textContent = fmtTime(frozenMs);
-      s.el.panel.classList.remove("locked", "frozen");
+      s.el.panel.classList.remove("frozen");
+      clearPenaltyLock(s);
+      s.locked = false;
       s.el.freezeOverlay.classList.remove("show");
       s.freezeUntil = 0;
       if (s.freezeTimer){ clearInterval(s.freezeTimer); s.freezeTimer = null; }
