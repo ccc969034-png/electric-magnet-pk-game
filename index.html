@@ -983,8 +983,8 @@
   </div>
   <div class="spacer"></div>
   <button class="icon-btn" id="restartBtn" type="button" aria-label="重新開始">重新開始</button>
-  <button class="icon-btn" id="muteBtn" type="button" aria-label="靜音切換" aria-pressed="false">
-    <svg class="ic" aria-hidden="true"><use href="#i-sound" id="muteUse"/></svg>
+  <button class="icon-btn" id="muteBtn" type="button" aria-label="音效開關" aria-pressed="false" title="音效開／關">
+    <svg class="ic" aria-hidden="true"><use href="#i-sound" id="muteUse"/></svg><span id="muteLabel">音效開</span>
   </button>
 </header>
 
@@ -1252,50 +1252,295 @@
   function charSVG(id){ return '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#char-' + id + '"/></svg>'; }
   var picks = { red:null, blue:null };
 
-  /* ---------- sound (WebAudio) ---------- */
-  var audioCtx = null, muted = false;
+  /* ---------- sound (WebAudio, all synthesized — no audio files) ---------- */
+  var audioCtx = null, masterGain = null, noiseBuf = null, muted = false;
   function ensureAudio(){
     if (!audioCtx){
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (!AC) return;
+      audioCtx = new AC();
+      var comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 8;
+      comp.attack.value = 0.003; comp.release.value = 0.18;
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.95;
+      masterGain.connect(comp); comp.connect(audioCtx.destination);
+      noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended"){
+      var pr = audioCtx.resume();
+      if (pr && pr.catch) pr.catch(function(){});
+    }
   }
-  function beep(freq, dur, type, delay, vol){
+  /* red = left ear + slightly lower pitch, blue = right ear + slightly higher */
+  function sideId(side){ return typeof side === "string" ? side : (side && side.id); }
+  function panOf(side){ var id = sideId(side); return id === "red" ? -0.55 : id === "blue" ? 0.55 : 0; }
+  function pitchOf(side){ var id = sideId(side); return id === "red" ? 0.94 : id === "blue" ? 1.06 : 1; }
+  function out(pan){
+    if (audioCtx.createStereoPanner){
+      var p = audioCtx.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, pan || 0));
+      p.connect(masterGain);
+      return p;
+    }
+    return masterGain;
+  }
+  function tone(freq, dur, type, delay, vol, pan, slideTo){
     if (muted || !audioCtx) return;
     var t0 = audioCtx.currentTime + (delay || 0);
     var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = type || "sine"; osc.frequency.value = freq;
-    g.gain.setValueAtTime(vol || 0.14, t0);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(t0); osc.stop(t0 + dur + 0.02);
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(Math.max(30, freq), t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+    var v = vol == null ? 0.16 : vol;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(out(pan));
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  function noiseHit(dur, delay, vol, pan, freq, q, type, sweepTo){
+    if (muted || !audioCtx || !noiseBuf) return;
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var src = audioCtx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    var f = audioCtx.createBiquadFilter();
+    f.type = type || "bandpass"; f.frequency.setValueAtTime(freq || 1200, t0); f.Q.value = q || 0.9;
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(Math.max(40, sweepTo), t0 + dur);
+    var g = audioCtx.createGain();
+    var v = vol == null ? 0.14 : vol;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(out(pan));
+    src.start(t0, Math.random() * 0.5); src.stop(t0 + dur + 0.03);
+  }
+  function thump(delay, vol, pan, from, to){
+    tone(from || 150, 0.24, "sine", delay, vol, pan, to || 48);
+    noiseHit(0.12, delay, (vol || 0.2) * 0.55, pan, 420, 0.7, "lowpass", 120);
   }
   var sfx = {
-    correct: function(combo){
-      var m = 1 + Math.min(combo || 0, 8) * 0.07;
-      beep(659 * m, .13, "sine", 0); beep(988 * m, .2, "sine", .09);
-      if ((combo || 0) >= 3) beep(1319 * m, .22, "triangle", .16, .1);
+    click: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      noiseHit(0.035, 0, 0.10, pan, 2600, 1.2, "highpass");
+      tone(880 * m, 0.055, "triangle", 0, 0.07, pan, 660 * m);
     },
-    wrong:   function(){ beep(165, .24, "sawtooth", 0, .1); beep(130, .28, "sawtooth", .05, .09); },
-    card:    function(){ beep(587, .11, "triangle", 0); beep(880, .16, "triangle", .07); },
-    door:    function(){ [523,659,784,1047].forEach(function(f,i){ beep(f, .22, "triangle", i*.1); }); },
-    count:   function(){ beep(440, .16, "sine", 0, .16); },
-    go:      function(){ beep(880, .42, "sine", 0, .18); },
-    victory: function(){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ beep(f, .34, "triangle", i*.16, .16); }); },
-    shoot:   function(){ beep(1180, .16, "sawtooth", 0, .05); beep(760, .2, "sawtooth", .06, .05); },
-    hit:     function(){ beep(140, .22, "square", 0, .13); beep(90, .3, "square", .04, .11); },
-    shock:   function(){ beep(1560, .1, "sawtooth", 0, .07); beep(1240, .1, "sawtooth", .07, .07); beep(1560, .12, "sawtooth", .14, .06); },
-    ko:      function(){ [392,330,262,196].forEach(function(f,i){ beep(f, .34, "triangle", i*.2, .16); }); },
-    pick:    function(){ beep(784, .12, "triangle", 0); beep(1175, .18, "triangle", .07); },
-    tap:     function(){ beep(659, .08, "triangle", 0, .1); },
-    charge:  function(){ [784,988,1175,1568].forEach(function(f,i){ beep(f, .16, "triangle", i*.07, .13); }); },
-    ult:     function(){ beep(196, .5, "sawtooth", 0, .12); beep(392, .45, "sawtooth", .1, .1); beep(784, .5, "triangle", .22, .14); beep(1568, .55, "triangle", .34, .12); },
-    freeze:  function(){ [1568,1319,1047,784].forEach(function(f,i){ beep(f, .2, "sine", i*.09, .11); }); },
-    block:   function(){ beep(1175, .16, "triangle", 0, .13); beep(1568, .24, "triangle", .08, .12); },
-    item:    function(){ beep(880, .12, "triangle", 0, .12); beep(1319, .2, "triangle", .08, .12); },
-    peek:    function(){ beep(1047, .14, "sine", 0, .11); beep(1047, .14, "sine", .2, .11); }
+    correct: function(combo, side){
+      var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(combo || 0, 8) * 0.045);
+      tone(659 * m, 0.14, "triangle", 0, 0.20, pan);
+      tone(988 * m, 0.20, "triangle", 0.075, 0.20, pan);
+      tone(1319 * m, 0.26, "sine", 0.15, 0.15, pan);
+      noiseHit(0.16, 0.02, 0.05, pan, 5200, 2.2, "bandpass", 7600);
+    },
+    key: function(side){ /* level clear: key jingle */
+      var pan = panOf(side), m = pitchOf(side);
+      [1568, 2093, 2637].forEach(function(f, i){ tone(f * m, 0.16, "sine", 0.16 + i * 0.07, 0.11, pan); });
+      noiseHit(0.10, 0.16, 0.07, pan, 6400, 3, "bandpass");
+    },
+    wrong: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      tone(196 * m, 0.26, "sawtooth", 0, 0.14, pan, 147 * m);
+      tone(147 * m, 0.32, "sawtooth", 0.09, 0.13, pan, 98 * m);
+      noiseHit(0.18, 0, 0.06, pan, 700, 1, "lowpass", 300);
+    },
+    card: function(side, step){
+      var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(step || 0, 9) * 0.035);
+      noiseHit(0.07, 0, 0.10, pan, 1800, 0.8, "bandpass", 3400);
+      tone(587 * m, 0.12, "triangle", 0.02, 0.16, pan);
+      tone(880 * m, 0.18, "triangle", 0.09, 0.16, pan);
+    },
+    door: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      thump(0, 0.26, pan, 120, 45);
+      noiseHit(0.14, 0.05, 0.12, pan, 900, 2.5, "bandpass", 2400);
+      [523, 659, 784, 1047, 1319].forEach(function(f, i){
+        tone(f * m, 0.30, "triangle", 0.12 + i * 0.10, 0.18, pan);
+      });
+    },
+    count: function(step){
+      var f = [440, 554, 659][Math.min(step || 0, 2)];
+      tone(f, 0.20, "square", 0, 0.10, 0);
+      tone(f * 2, 0.20, "sine", 0, 0.12, 0);
+      noiseHit(0.05, 0, 0.08, 0, 3200, 1.4, "highpass");
+    },
+    go: function(){
+      tone(880, 0.5, "square", 0, 0.09, 0);
+      tone(1320, 0.5, "triangle", 0, 0.18, 0);
+      tone(1760, 0.42, "sine", 0.05, 0.12, 0);
+      noiseHit(0.34, 0, 0.10, 0, 900, 0.7, "bandpass", 3600);
+      thump(0, 0.20, 0, 130, 55);
+    },
+    victory: function(side){
+      var pan = panOf(side) * 0.6, m = pitchOf(side);
+      [523, 659, 784, 1047].forEach(function(f, i){ tone(f * m, 0.34, "triangle", i * 0.15, 0.20, pan); });
+      [784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.46, "triangle", 0.62 + i * 0.15, 0.20, pan); });
+      tone(1047 * m, 0.9, "sine", 1.25, 0.14, pan);
+      tone(1319 * m, 0.9, "sine", 1.25, 0.12, pan);
+      /* crowd cheer: swelling filtered noise + whistle gliss */
+      noiseHit(1.7, 0.1, 0.13, 0, 1100, 0.45, "bandpass", 1900);
+      noiseHit(1.3, 0.55, 0.10, -0.4, 1500, 0.5, "bandpass", 2300);
+      noiseHit(1.3, 0.7, 0.10, 0.4, 1300, 0.5, "bandpass", 2100);
+      tone(1900, 0.5, "sine", 0.35, 0.05, -0.3, 2600);
+      tone(2300, 0.45, "sine", 0.9, 0.045, 0.3, 3000);
+      [0, 0.28, 0.56, 0.92].forEach(function(t){ thump(t, 0.16, pan, 140, 60); });
+    },
+    shoot: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      var kind = side && side.char && side.char.kind;
+      if (kind === "bolt"){
+        noiseHit(0.20, 0, 0.16, pan, 4200, 1.1, "highpass", 1400);
+        tone(1560 * m, 0.18, "sawtooth", 0, 0.07, pan, 520 * m);
+      } else if (kind === "dart"){
+        noiseHit(0.22, 0, 0.13, pan, 900, 2.4, "bandpass", 3200);
+        tone(740 * m, 0.20, "sine", 0, 0.08, pan, 1480 * m);
+      } else if (kind === "cannon"){
+        thump(0, 0.30, pan, 110, 40);
+        noiseHit(0.26, 0, 0.16, pan, 700, 0.7, "lowpass", 180);
+        tone(220 * m, 0.30, "sawtooth", 0.02, 0.09, pan, 440 * m);
+      } else {
+        tone(520 * m, 0.26, "sine", 0, 0.14, pan, 1180 * m);
+        noiseHit(0.24, 0, 0.09, pan, 1200, 1.6, "bandpass", 2800);
+      }
+    },
+    hit: function(side, dmg){
+      var pan = panOf(side);
+      var big = Math.min(1, (dmg || 12) / 30);
+      thump(0, 0.26 + big * 0.22, pan, 160, 44);
+      noiseHit(0.16 + big * 0.12, 0, 0.20 + big * 0.14, pan, 1500, 0.7, "bandpass", 320);
+      tone(320, 0.14, "square", 0.01, 0.10 + big * 0.06, pan, 110);
+      if (big > 0.55) noiseHit(0.4, 0.03, 0.16, pan, 500, 0.6, "lowpass", 110);
+    },
+    shock: function(side){
+      var pan = panOf(side);
+      [0, 0.07, 0.14, 0.22].forEach(function(t, i){
+        noiseHit(0.07, t, 0.15, pan, 4600 - i * 500, 1.2, "highpass");
+        tone(1700 - i * 260, 0.08, "sawtooth", t, 0.07, pan, 900 - i * 140);
+      });
+      thump(0, 0.14, pan, 130, 55);
+    },
+    flame: function(side, combo){
+      var pan = panOf(side), lv = Math.min(3, Math.floor((combo || 2) / 2));
+      noiseHit(0.42, 0, 0.12 + lv * 0.05, pan, 500, 0.8, "bandpass", 2600 + lv * 700);
+      tone(196, 0.4, "sawtooth", 0, 0.06 + lv * 0.02, pan, 392 + lv * 90);
+      if ((combo || 0) >= 3) tone(1175 * pitchOf(side), 0.2, "triangle", 0.1, 0.12, pan);
+    },
+    warn: function(side){ /* low HP alarm */
+      var pan = panOf(side);
+      [0, 0.22].forEach(function(t){
+        tone(988, 0.16, "square", t, 0.09, pan);
+        tone(740, 0.16, "square", t + 0.11, 0.09, pan);
+      });
+    },
+    ko: function(side){
+      var pan = panOf(side);
+      thump(0, 0.42, pan, 170, 36);
+      noiseHit(0.55, 0, 0.24, pan, 900, 0.6, "lowpass", 120);
+      [392, 330, 262, 196].forEach(function(f, i){ tone(f, 0.38, "triangle", 0.12 + i * 0.2, 0.17, pan); });
+      tone(98, 0.8, "sine", 0.9, 0.18, pan, 49);
+    },
+    pick: function(side, idx){
+      var pan = panOf(side), m = pitchOf(side) * (1 + (idx || 0) * 0.06);
+      tone(587 * m, 0.12, "triangle", 0, 0.18, pan);
+      tone(880 * m, 0.16, "triangle", 0.07, 0.18, pan);
+      tone(1175 * m, 0.24, "sine", 0.14, 0.14, pan);
+      noiseHit(0.12, 0.02, 0.05, pan, 4800, 2, "bandpass", 7200);
+    },
+    tap: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      noiseHit(0.04, 0, 0.09, pan, 2200, 1.2, "highpass");
+      tone(740 * m, 0.09, "triangle", 0, 0.13, pan, 988 * m);
+    },
+    charge: function(side){ /* ult ready */
+      var pan = panOf(side), m = pitchOf(side);
+      [784, 988, 1175, 1568].forEach(function(f, i){ tone(f * m, 0.18, "triangle", i * 0.07, 0.16, pan); });
+      tone(2093 * m, 0.34, "sine", 0.3, 0.13, pan);
+      noiseHit(0.36, 0, 0.07, pan, 1600, 2, "bandpass", 5600);
+      [0.42, 0.62].forEach(function(t){ tone(1568 * m, 0.14, "square", t, 0.06, pan); });
+    },
+    ult: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      var id = side && side.char && side.char.id;
+      tone(147 * m, 0.62, "sawtooth", 0, 0.13, pan, 587 * m);
+      noiseHit(0.55, 0, 0.13, pan, 500, 1, "bandpass", 3400);
+      if (id === "mouse"){
+        [0.16, 0.3, 0.46].forEach(function(t){
+          noiseHit(0.22, t, 0.22, pan, 3800, 0.9, "highpass", 900);
+          thump(t, 0.3, pan, 150, 42);
+        });
+      } else if (id === "compass"){
+        tone(440 * m, 0.7, "sine", 0.08, 0.14, pan, 1760 * m);
+        tone(1760 * m, 0.5, "sine", 0.42, 0.10, -pan, 660 * m);
+        noiseHit(0.6, 0.1, 0.10, pan, 2400, 3, "bandpass", 700);
+      } else if (id === "robot"){
+        thump(0.14, 0.4, pan, 105, 36);
+        noiseHit(0.6, 0.14, 0.2, pan, 800, 0.6, "lowpass", 140);
+        tone(196 * m, 0.55, "sawtooth", 0.16, 0.11, pan, 98 * m);
+      } else {
+        tone(98 * m, 0.75, "sine", 0.05, 0.2, pan, 196 * m);
+        [523, 784, 1047].forEach(function(f, i){ tone(f * m, 0.4, "triangle", 0.2 + i * 0.11, 0.15, pan); });
+        noiseHit(0.65, 0.12, 0.12, pan, 300, 1.4, "bandpass", 1800);
+      }
+      tone(1568 * m, 0.5, "triangle", 0.5, 0.13, pan);
+    },
+    freeze: function(side){
+      var pan = panOf(side);
+      [1568, 1319, 1047, 784].forEach(function(f, i){ tone(f, 0.22, "sine", i * 0.08, 0.14, pan); });
+      noiseHit(0.42, 0, 0.12, pan, 5200, 1.6, "highpass", 2400);
+      noiseHit(0.3, 0.18, 0.08, pan, 3400, 2.6, "bandpass");
+    },
+    thaw: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      noiseHit(0.16, 0, 0.1, pan, 3800, 2, "bandpass", 6200);
+      tone(784 * m, 0.16, "triangle", 0.03, 0.14, pan);
+      tone(1175 * m, 0.22, "triangle", 0.11, 0.14, pan);
+    },
+    block: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      tone(1175 * m, 0.18, "triangle", 0, 0.17, pan);
+      tone(1760 * m, 0.3, "sine", 0.06, 0.15, pan);
+      noiseHit(0.2, 0, 0.1, pan, 4600, 2.4, "bandpass", 6800);
+    },
+    shield: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      tone(523 * m, 0.3, "sine", 0, 0.14, pan, 784 * m);
+      tone(1047 * m, 0.36, "triangle", 0.1, 0.14, pan);
+      noiseHit(0.3, 0.02, 0.07, pan, 3000, 2, "bandpass", 5400);
+    },
+    power: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      tone(392 * m, 0.36, "sawtooth", 0, 0.09, pan, 1175 * m);
+      tone(1568 * m, 0.3, "triangle", 0.2, 0.15, pan);
+      noiseHit(0.34, 0, 0.09, pan, 700, 1.2, "bandpass", 3800);
+    },
+    item: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      [880, 1109, 1319].forEach(function(f, i){ tone(f * m, 0.2, "triangle", i * 0.08, 0.16, pan); });
+      noiseHit(0.16, 0.04, 0.06, pan, 5400, 2.2, "bandpass", 7800);
+    },
+    peek: function(side){
+      var pan = panOf(side), m = pitchOf(side);
+      [1047, 1319, 1047].forEach(function(f, i){ tone(f * m, 0.15, "sine", i * 0.16, 0.13, pan); });
+    },
+    shuffle: function(side){
+      var pan = panOf(side);
+      [0, 0.09, 0.18, 0.27].forEach(function(t){
+        noiseHit(0.08, t, 0.11, pan, 1600 + t * 5000, 1.4, "bandpass");
+      });
+      tone(660, 0.34, "sine", 0, 0.09, pan, 990);
+    }
   };
+  /* unlock audio on the very first interaction (browser autoplay rule),
+     and give every enabled button a short tactile click */
+  document.addEventListener("pointerdown", function(ev){
+    ensureAudio();
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn || btn.disabled || btn.id === "muteBtn") return;
+    var host = btn.closest(".panel, .pick-side");
+    var side = host ? (host.classList.contains("blue") ? "blue" : "red") : null;
+    sfx.click(side);
+  }, true);
+  document.addEventListener("keydown", ensureAudio, true);
 
   /* ---------- panels ---------- */
   var gameEl = $("#game");
@@ -1559,7 +1804,7 @@
     side.energy = Math.min(5, before + amt);
     renderAction(side);
     if (before < 5 && side.energy >= 5){
-      sfx.charge();
+      sfx.charge(side);
       var gen = gameGen;
       setTimeout(function(){
         if (gen === gameGen && running && !gameOver)
@@ -1574,7 +1819,7 @@
     side.items.push(item);
     renderAction(side);
     if (announce){
-      sfx.item();
+      sfx.item(side);
       var gen = gameGen;
       setTimeout(function(){
         if (gen === gameGen && running && !gameOver)
@@ -1741,7 +1986,7 @@
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     stage.selectedLeft = stage.selectedLeft === pairIdx ? null : pairIdx;
     syncMatchSelection(side, stage);
-    sfx.tap();
+    sfx.tap(side);
   }
   function tapMatchRight(side, stage, pairIdx){
     if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
@@ -1768,7 +2013,7 @@
       }
       side.score += 25;
       renderScore(side, true);
-      sfx.card();
+      sfx.card(side, stage.matchedCount);
       gainEnergy(side, 0.25);
       attack(side, 3, true);
       if (stage.matchedCount >= 4) completeMatchStage(side);
@@ -1778,7 +2023,7 @@
       side.locked = true;
       leftBtn.classList.add("wrong");
       rightBtn.classList.add("wrong");
-      sfx.wrong();
+      sfx.wrong(side);
       selfDamage(side, 3);
       setTimeout(function(){
         leftBtn.classList.remove("wrong");
@@ -1793,6 +2038,7 @@
     side.level += 1;
     renderKeys(side, justIdx);
     renderPassword(side, justIdx);
+    sfx.key(side);
     showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
     setTimeout(function(){
       side.locked = false;
@@ -1876,13 +2122,16 @@
       setTimeout(function(){ burst.remove(); }, 500);
       floatText(c.x, c.y - 40, "護盾擋下！", "", "#7deeff", "clamp(22px,3.2vw,36px)");
       showToast(target, "護盾擋下了這次攻擊！", 1800);
-      sfx.block();
+      sfx.block(target);
       return;
     }
+    var hpBefore = target.hp;
     target.hp = Math.max(0, target.hp - dmg);
     renderHP(target);
+    if (hpBefore > 45 && target.hp <= 45 && target.hp > 0)
+      setTimeout(function(){ if (!gameOver) sfx.warn(target); }, 320);
     hitFx(target, dmg, fxColor, isSelf);
-    if (isSelf) sfx.shock(); else sfx.hit();
+    if (isSelf) sfx.shock(target); else sfx.hit(target, dmg);
     if (target.hp <= 0) koFinish(target);
   }
   function attack(attacker, dmg, small, instant){
@@ -1897,7 +2146,7 @@
     var gen = gameGen;
     var from = centerOf(attacker.el.avatar);
     var to = centerOf(defender.el.avatar);
-    sfx.shoot();
+    sfx.shoot(attacker);
     floatText(from.x, from.y - 52, attacker.char.move + "！", "", attacker.char.fx, "clamp(19px,2.6vw,30px)");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced){
@@ -1973,7 +2222,7 @@
         side.el.freezeOverlay.classList.remove("show");
         side.el.panel.classList.remove("frozen");
         renderAction(side);
-        if (running && !gameOver) showToast(side, "解凍！可以作答了", 1100);
+        if (running && !gameOver){ sfx.thaw(side); showToast(side, "解凍！可以作答了", 1100); }
       } else {
         side.el.freezeCount.textContent = Math.ceil(remain / 1000);
       }
@@ -1989,7 +2238,7 @@
     setTimeout(function(){ elm.classList.remove("peek-flash"); }, 1550);
   }
   function doPeek(side){
-    sfx.peek();
+    sfx.peek(side);
     if (side.phase === "door"){
       var pos = side.entered.length;
       if (pos >= 10) return;
@@ -2028,24 +2277,25 @@
     renderAction(side);
     var opp = opponent(side);
     if (item.id === "freeze"){
-      sfx.freeze();
+      sfx.freeze(opp);
       freezeSide(opp, 3, "冰凍中");
       showToast(side, "冰凍對手 3 秒！", 1800);
     } else if (item.id === "shield"){
       side.shield = true;
       renderStatus(side);
-      sfx.block();
+      sfx.shield(side);
       showToast(side, "護盾啟動：擋下一次攻擊！", 2000);
     } else if (item.id === "double"){
       side.doubleNext = true;
       renderStatus(side);
-      sfx.item();
+      sfx.power(side);
       showToast(side, "雙倍傷害：下一次攻擊 ×2！", 2000);
     } else if (item.id === "peek"){
       doPeek(side);
     }
   }
   function shuffleOpponent(opp){
+    sfx.shuffle(opp);
     var stage = opp.stages && opp.stages[opp.level];
     if (opp.phase !== "quiz" || !stage) return;
     if (stage.type === "mc"){
@@ -2120,7 +2370,7 @@
     if (side.locked){ showToast(side, "鎖定中不能放絕招！", 1200); return; }
     side.energy = 0;
     renderAction(side);
-    sfx.ult();
+    sfx.ult(side);
     ultFx(side);
     var opp = opponent(side);
     var gen = gameGen;
@@ -2160,7 +2410,9 @@
       side.score += 100;
       side.combo += 1;
       renderCombo(side);
-      sfx.correct(side.combo);
+      sfx.correct(side.combo, side);
+      sfx.key(side);
+      if (side.combo >= 2) sfx.flame(side, side.combo);
       gainEnergy(side, 1);
       if (side.level === 5) drawItem(side, true);
       attack(side, side.combo >= 3 ? 18 : 12, false);
@@ -2179,7 +2431,7 @@
       renderCombo(side);
       btn.classList.add("wrong", "tried");
       side.el.panel.classList.add("locked");
-      sfx.wrong();
+      sfx.wrong(side);
       selfDamage(side, 5);
       setTimeout(function(){
         btn.classList.remove("wrong");
@@ -2197,7 +2449,7 @@
     side.el.lock.innerHTML = icon("unlock");
     side.el.pwLabel.textContent = "輸入";
     renderLevel(side); renderKeys(side); renderPassword(side); renderCards(side);
-    sfx.door();
+    sfx.door(side);
     showToast(side, "10 把鑰匙集滿！拼出密碼開門！", 2600);
   }
 
@@ -2209,7 +2461,7 @@
     var need = PASSWORD[side.entered.length];
     if (card.ch === need){
       side.entered.push(pos);
-      sfx.card();
+      sfx.card(side, side.entered.length);
       renderPassword(side);
       syncDoorBtns(side);
       if (side.entered.length >= 10){
@@ -2220,7 +2472,7 @@
       btn.classList.remove("wrong");
       void btn.offsetWidth;
       btn.classList.add("wrong");
-      sfx.wrong();
+      sfx.wrong(side);
       setTimeout(function(){ btn.classList.remove("wrong"); }, 500);
     }
   }
@@ -2270,7 +2522,7 @@
     loser.el.fighter.classList.add("ko");
     loser.el.koBadge.classList.remove("show"); void loser.el.koBadge.offsetWidth;
     loser.el.koBadge.classList.add("show");
-    sfx.ko();
+    sfx.ko(loser);
     finishGame(opponent(loser), "ko", loser);
   }
   function finishGame(side, method, loser){
@@ -2292,8 +2544,8 @@
       Array.prototype.forEach.call(s.el.match.querySelectorAll("button"), function(b){ b.disabled = true; });
     });
     side.el.panel.classList.add("winner-flash");
-    if (method === "door") sfx.victory();
-    else setTimeout(function(){ sfx.victory(); }, 500);
+    if (method === "door") sfx.victory(side);
+    else setTimeout(function(){ sfx.victory(side); }, 500);
 
     $("#winChar").innerHTML = charSVG(side.char.id);
     var winName = $("#winName");
@@ -2383,7 +2635,7 @@
   function buildPick(sideId){
     var wrap = $("#pick-" + sideId);
     var grid = $(".char-grid", wrap);
-    CHARACTERS.forEach(function(ch){
+    CHARACTERS.forEach(function(ch, ci){
       var b = el("button", "char-card",
         '<span class="check">✓</span>' + charSVG(ch.id) +
         '<span class="c-name">' + ch.name + '</span>' +
@@ -2401,7 +2653,7 @@
         side.char = ch;
         renderFighter(side);
         renderAction(side);
-        sfx.pick();
+        sfx.pick(sideId, ci);
         updateStartBtn();
       });
       grid.appendChild(b);
@@ -2439,7 +2691,7 @@
       if (i < seq.length){
         num.textContent = seq[i];
         num.classList.remove("tick"); void num.offsetWidth; num.classList.add("tick");
-        sfx.count();
+        sfx.count(i);
         i++;
         setTimeout(tick, 750);
       } else {
@@ -2463,10 +2715,12 @@
   $("#againBtn").addEventListener("click", backToSelect);
   $("#restartBtn").addEventListener("click", backToSelect);
   $("#muteBtn").addEventListener("click", function(){
+    ensureAudio();
     muted = !muted;
     $("#muteUse").setAttribute("href", muted ? "#i-mute" : "#i-sound");
+    $("#muteLabel").textContent = muted ? "音效關" : "音效開";
     this.setAttribute("aria-pressed", String(muted));
-    if (!muted){ ensureAudio(); beep(880, .12, "sine", 0); }
+    if (!muted){ sfx.correct(0, null); }
   });
 
   buildPick("red");
