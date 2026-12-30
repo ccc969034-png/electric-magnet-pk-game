@@ -887,18 +887,11 @@
   .bet-hint b{ color:var(--gold); }
 
   /* ---------- character progression ---------- */
-  .char-card.locked{ opacity:.55; filter:grayscale(.8); cursor:not-allowed; }
   .char-card .c-level{
     display:inline-block; margin-top:3px; padding:1px 10px; border-radius:999px;
     background:rgba(255,201,60,.16); border:1.5px solid var(--gold-deep); color:var(--gold);
     font-size:clamp(11px,1.3vw,13px); font-weight:900; letter-spacing:.06em;
   }
-  .char-card .c-lock{
-    position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit;
-    background:rgba(8,11,30,.45); color:#fff; font-weight:900; font-size:clamp(13px,1.6vw,16px);
-    line-height:1.5; padding:8px; text-align:center;
-  }
-  .char-card .c-lock svg{ font-size:30px; color:var(--gold); display:block; margin:0 auto 2px; }
   .progress-row{
     display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
     margin:0 0 10px; color:var(--muted); font-weight:700; font-size:14.5px;
@@ -1141,10 +1134,9 @@
     #startScreen .big-btn{ min-height:50px; padding:11px 46px; font-size:22px; }
   }
 
-  /* ---------- start screen fit + locked card readability ---------- */
+  /* ---------- start screen fit ---------- */
   .char-card{ min-width:0; }
   .char-card .c-name,.char-card .c-move{ overflow-wrap:anywhere; }
-  .char-card .c-lock{ background:rgba(8,11,30,.88); }
   #startScreen .sheet{ padding-top:12px; padding-bottom:14px; }
   #startScreen h1.title{ font-size:clamp(28px,4.4vw,40px); }
   #startScreen .subtitle{ margin-bottom:9px; font-size:clamp(13px,2vw,16px); }
@@ -1574,11 +1566,6 @@
   .pick-badge.b{ background:linear-gradient(180deg,var(--blue),var(--blue-deep)); }
   #startScreen .rule span{ font-size:12.5px; line-height:1.5; }
   .pick-slot .vs-chip{ white-space:nowrap; letter-spacing:.06em; }
-  #charGrid .char-card .c-lock svg{ font-size:36px; }
-  #charGrid .char-card .c-lock{ font-size:15px; line-height:1.45; background:rgba(8,11,30,.82); white-space:nowrap; padding:6px 4px; }
-  #charGrid .char-card.locked .c-name, #charGrid .char-card.locked .c-level,
-  #charGrid .char-card.locked .c-move{ visibility:hidden; }
-  #charGrid .char-card.locked svg{ opacity:.28; }
   @media (max-width:760px) and (orientation:portrait){
     #startScreen .sheet{ padding-top:10px; padding-bottom:12px; }
     #startScreen h1.title{ font-size:29px; }
@@ -2108,7 +2095,7 @@
       <button class="pick-slot red active" id="slot-red" type="button"><span class="vs-chip r">紅組</span><span class="slot-name">還沒選</span><span class="slot-turn">◀ 選角中</span></button>
       <button class="pick-slot blue" id="slot-blue" type="button"><span class="vs-chip b">藍組</span><span class="slot-name">還沒選</span><span class="slot-turn">選角中 ▶</span></button>
     </div>
-    <div id="charGrid" aria-label="選擇角色，共四隻"></div>
+    <div id="charGrid" aria-label="選擇角色，共四隻，全部開放"></div>
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
@@ -2124,11 +2111,11 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>神秘寶箱・單側事件・場景・獲勝方式</b><span>寶箱與突發事件只掉一側。闖 10 關開門或 KO 對手獲勝，贏家升級解鎖角色。</span></div>
+        <div><b>神秘寶箱・單側事件・場景・獲勝方式</b><span>寶箱與突發事件只掉一側。闖 10 關開門或 KO 對手獲勝。4 隻角色一開始全開放，贏家角色升級、絕招變強。</span></div>
       </div>
     </div>
     <div class="progress-row" id="progressRow"></div>
-    <p class="start-hint" id="startHint">紅組選一隻角色（共 4 隻，兩組可以選同一隻）</p>
+    <p class="start-hint" id="startHint">紅組選一隻角色（4 隻全開放，兩組可以選同一隻）</p>
     <button class="big-btn" id="startBtn" type="button" disabled>開始 PK</button>
   </div>
 </div>
@@ -2446,24 +2433,7 @@
     for (var i = 0; i < LEVEL_XP.length; i++) if (xp >= LEVEL_XP[i]) lv = i + 1;
     return lv;
   }
-  function maxCharLevel(){
-    var m = 1;
-    CHARACTERS.forEach(function(ch){ m = Math.max(m, charLevel(ch.id)); });
-    return m;
-  }
-  function isUnlocked(ch){
-    if (ch.id === "compass") return maxCharLevel() >= 2 || progress.wins >= 1;
-    if (ch.id === "robot") return maxCharLevel() >= 3 || progress.wins >= 3;
-    return true;
-  }
-  function unlockHint(ch){
-    if (ch.id === "compass") return "升到 Lv.2 解鎖";
-    if (ch.id === "robot") return "升到 Lv.3 解鎖";
-    return "";
-  }
-  function unlockedCount(){
-    return CHARACTERS.filter(isUnlocked).length;
-  }
+  /* all 4 characters are open from the start — progression only levels them up */
   function ultBonus(side){ return side && side.char ? (charLevel(side.char.id) - 1) * 3 : 0; }
   function ultDamage(side){ return (side.char.ultDmg || 20) + ultBonus(side); }
 
@@ -5539,10 +5509,9 @@
 
     /* character progression: winner +40 XP, loser +15 XP, saved on this device */
     var other = opponent(side);
-    var beforeLv = {}, beforeUnlocked = {};
+    var beforeLv = {};
     CHARACTERS.forEach(function(ch){
       beforeLv[ch.id] = charLevel(ch.id);
-      beforeUnlocked[ch.id] = isUnlocked(ch);
     });
     progress.games += 1;
     progress.wins += 1;
@@ -5556,8 +5525,6 @@
     CHARACTERS.forEach(function(ch){
       if (charLevel(ch.id) > beforeLv[ch.id])
         notes.push("「" + ch.name + "」升級到 <b>Lv." + charLevel(ch.id) + "</b>，絕招傷害 +3！");
-      if (!beforeUnlocked[ch.id] && isUnlocked(ch))
-        notes.push("新角色解鎖：<b>「" + ch.name + "」</b>！下次選角就能用");
     });
     $("#progressBox").innerHTML = "角色養成：" + notes.join("・");
     if (notes.length > 2) setTimeout(function(){ sfx.levelUp(side); }, 900);
@@ -5635,7 +5602,7 @@
       hint.textContent = "紅組「" + picks.red.name + "」 VS 藍組「" + picks.blue.name + "」— 按「開始 PK」開打！（點上方紅／藍籤可換角色）";
     } else {
       hint.textContent = (activePickSide === "red" ? "紅組" : "藍組") +
-        "選一隻角色（共 4 隻，兩組可以選同一隻）";
+        "選一隻角色（4 隻全開放，兩組可以選同一隻）";
     }
     renderPickSlots();
   }
@@ -5643,7 +5610,6 @@
     var grid = $("#charGrid");
     grid.innerHTML = "";
     CHARACTERS.forEach(function(ch, ci){
-      var unlocked = isUnlocked(ch);
       var lv = charLevel(ch.id);
       var bonus = (lv - 1) * 3;
       var ultText = ch.ultDesc.replace("-" + ch.ultDmg, "-" + (ch.ultDmg + bonus));
@@ -5653,22 +5619,18 @@
         ? '<span class="pick-badges">' + (byRed ? '<span class="pick-badge r">紅</span>' : "") +
           (byBlue ? '<span class="pick-badge b">藍</span>' : "") + "</span>"
         : "";
-      var b = el("button", "char-card" + (unlocked ? "" : " locked") +
+      var b = el("button", "char-card" +
         (byRed ? " picked-red" : "") + (byBlue ? " picked-blue" : ""),
         badges + charSVG(ch.id) +
         '<span class="c-name">' + ch.name + '</span>' +
         '<span class="c-level">Lv.' + lv + "・經驗 " + charXP(ch.id) + '</span>' +
-        '<span class="c-move">絕招：' + ch.ult + "（" + ultText + "）</span>" +
-        (unlocked ? "" : '<span class="c-lock"><span>' + icon("lock") + ch.name + "<br>" + unlockHint(ch) + "</span></span>"));
+        '<span class="c-move">絕招：' + ch.ult + "（" + ultText + "）</span>");
       b.type = "button";
-      b.disabled = !unlocked;
       b.setAttribute("aria-label",
-        (unlocked ? (activePickSide === "red" ? "紅組" : "藍組") + "選擇" + ch.name + "，等級 " + lv +
-          "，絕招" + ch.ult + "，" + ultText
-                  : ch.name + "尚未解鎖，" + unlockHint(ch)) +
+        (activePickSide === "red" ? "紅組" : "藍組") + "選擇" + ch.name + "，等級 " + lv +
+          "，絕招" + ch.ult + "，" + ultText +
         (byRed ? "，紅組已選" : "") + (byBlue ? "，藍組已選" : ""));
       b.addEventListener("click", function(){
-        if (!isUnlocked(ch)) return;
         ensureAudio();
         var sideId = activePickSide;
         picks[sideId] = ch;
@@ -5692,7 +5654,7 @@
     row.innerHTML = "";
     row.appendChild(el("span", "",
       "養成進度：勝場 <b>" + progress.wins + "</b>・已打 <b>" + progress.games +
-      "</b> 場・解鎖 <b>" + unlockedCount() + " / 4</b>"));
+      "</b> 場・<b>4 隻角色全開放</b>，升級絕招變強"));
     var reset = el("button", "reset-progress", "清除養成進度");
     reset.type = "button";
     reset.addEventListener("click", function(){
@@ -5707,9 +5669,6 @@
       }
       progress = freshProgress();
       saveProgress();
-      sides.forEach(function(side){
-        if (picks[side.id] && !isUnlocked(picks[side.id])) picks[side.id] = null;
-      });
       refreshPickCards();
       setupGame();
       sfx.wrong(null);
