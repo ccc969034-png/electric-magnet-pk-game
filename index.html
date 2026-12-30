@@ -1421,6 +1421,116 @@
   @media (prefers-reduced-motion: reduce){
     .summon-btn.ready, .summon-ring, .summon-sheet, .summon-banner{ animation:none; }
   }
+
+  /* ---------- mystery chest / comeback / evolution / targeted events ---------- */
+  .p-head{ position:relative; }
+  .panel>.p-head:not(.toast):not(.freeze-overlay):not(.ko-badge){ z-index:9; }
+  .comeback-btn{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:8;
+    display:none; align-items:center; gap:6px; min-height:40px; padding:7px 20px;
+    border-radius:999px; border:2.5px solid #ffe082; color:#fff; white-space:nowrap;
+    background:linear-gradient(180deg,#ff5d5d,#c81e3a 55%,#7a0a20);
+    font-size:clamp(15px,1.9vw,20px); font-weight:900; letter-spacing:.06em;
+    box-shadow:0 0 0 3px rgba(255,201,60,.55),0 0 30px rgba(255,77,94,.95);
+    touch-action:manipulation; user-select:none;
+  }
+  .comeback-btn svg{ color:#ffd83d; font-size:1.15em; }
+  .comeback-btn.show{ display:inline-flex; animation:comebackPulse .55s ease-in-out infinite alternate; }
+  .comeback-btn:active:not(:disabled){ transform:translate(-50%,-50%) scale(.94); }
+  .comeback-btn:disabled{ opacity:.55; animation:none; cursor:default; }
+  @keyframes comebackPulse{
+    from{ filter:brightness(1); box-shadow:0 0 0 3px rgba(255,201,60,.55),0 0 22px rgba(255,77,94,.8); }
+    to{ filter:brightness(1.35); box-shadow:0 0 0 5px rgba(255,201,60,.85),0 0 42px rgba(255,77,94,1); }
+  }
+  .chest-btn{
+    position:absolute; left:50%; top:calc(50% + 16px); z-index:10;
+    transform:translate(-50%,-50%);
+    width:92px; padding:0; border:none; background:transparent; color:#241a00;
+    display:flex; flex-direction:column; align-items:center; gap:1px;
+    touch-action:manipulation; user-select:none;
+    animation:chestDrop .6s cubic-bezier(.2,1.6,.4,1);
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(255,201,60,.85));
+  }
+  .chest-btn .chest-art{ width:58px; height:58px; display:grid; place-items:center; animation:chestWiggle .7s ease-in-out infinite alternate; }
+  .chest-btn .chest-art svg{ width:58px; height:58px; }
+  .chest-btn .chest-label{
+    padding:2px 10px; border-radius:999px; white-space:nowrap;
+    background:linear-gradient(180deg,#ffe082,var(--gold)); border:2px solid #b45309;
+    font-size:12.5px; font-weight:900; letter-spacing:.04em;
+    box-shadow:0 3px 10px rgba(255,201,60,.6);
+  }
+  .chest-btn .chest-time{
+    width:76px; height:6px; margin-top:3px; border-radius:99px; overflow:hidden;
+    background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.5);
+  }
+  .chest-btn .chest-time i{ display:block; height:100%; width:100%; background:linear-gradient(90deg,#2ee59d,#ffc93c,#ff5d5d); }
+  .chest-btn.urgent .chest-art{ animation-duration:.28s; }
+  .chest-btn.urgent .chest-label{ background:linear-gradient(180deg,#ffb3ab,#ff5d5d); color:#fff; border-color:#d92d20; }
+  .chest-btn.opening{ animation:chestOpen .75s ease forwards; pointer-events:none; }
+  .chest-btn.expire{ animation:chestExpire .45s ease forwards; pointer-events:none; }
+  @keyframes chestDrop{
+    0%{ transform:translate(-50%,-190%) scale(.6) rotate(-10deg); opacity:0; }
+    60%{ transform:translate(-50%,-38%) scale(1.08) rotate(3deg); opacity:1; }
+    100%{ transform:translate(-50%,-50%) scale(1) rotate(0); opacity:1; }
+  }
+  @keyframes chestWiggle{ from{ transform:rotate(-5deg) translateY(0); } to{ transform:rotate(5deg) translateY(-4px) scale(1.06); } }
+  @keyframes chestOpen{
+    35%{ transform:translate(-50%,-62%) scale(1.35) rotate(-4deg); filter:brightness(1.7) drop-shadow(0 0 34px rgba(255,220,90,1)); }
+    100%{ transform:translate(-50%,-78%) scale(1.5); opacity:0; }
+  }
+  @keyframes chestExpire{ to{ transform:translate(-50%,-18%) scale(.55); opacity:0; filter:grayscale(1); } }
+  /* evolution stages */
+  .fighter .avatar svg{ transition:transform .35s ease, filter .35s ease; }
+  .fighter.evo-1 .avatar{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,201,60,.4),0 0 24px rgba(255,201,60,.85); }
+  .fighter.evo-1 .avatar svg{ transform:scale(1.15); filter:saturate(1.35) drop-shadow(0 0 6px rgba(255,201,60,.8)); }
+  .fighter.evo-2 .avatar{ border-color:#ffe082; box-shadow:0 0 0 4px rgba(255,201,60,.55),0 0 36px rgba(255,170,0,1); }
+  .fighter.evo-2 .avatar svg{ transform:scale(1.28); filter:saturate(1.6) brightness(1.12) drop-shadow(0 0 10px rgba(255,190,40,.95)); }
+  .fighter.ko .avatar svg{ transform:rotate(-72deg) translateY(8px); }
+  .fighter.evolving .avatar{ animation:evoPop .75s cubic-bezier(.2,1.7,.4,1); }
+  .fighter.devolving .avatar{ animation:devoShake .6s ease; }
+  @keyframes evoPop{ 35%{ transform:scale(1.32) rotate(-5deg); filter:brightness(1.9); } 65%{ transform:scale(.94) rotate(3deg); } }
+  @keyframes devoShake{ 20%{ transform:scale(.82) translateX(-5px); filter:grayscale(.7); } 45%{ transform:scale(.9) translateX(5px); } 70%{ transform:scale(.96); } }
+  .evo-badge{
+    position:absolute; left:2px; bottom:2px; z-index:3; display:none;
+    padding:0 7px; border-radius:999px; pointer-events:none;
+    background:linear-gradient(180deg,#ffe082,var(--gold)); color:#7a2d00;
+    border:2px solid #b45309; font-size:12px; font-weight:900; line-height:1.55;
+    box-shadow:0 0 12px rgba(255,201,60,.9);
+  }
+  .evo-badge.on{ display:block; animation:itemIn .35s ease; }
+  /* targeted event: mark only the side that got hit */
+  .event-target-pill{
+    display:inline-block; margin:10px auto 0; padding:5px 20px; border-radius:999px;
+    font-weight:900; font-size:clamp(16px,2.8vw,21px); letter-spacing:.06em; color:#fff;
+  }
+  .event-target-pill.red{ background:linear-gradient(180deg,var(--red),var(--red-deep)); box-shadow:0 0 22px rgba(255,77,94,.8); }
+  .event-target-pill.blue{ background:linear-gradient(180deg,var(--blue),var(--blue-deep)); box-shadow:0 0 22px rgba(61,155,255,.8); }
+  .panel.event-target{ animation:eventTargetFlash .45s ease 4; }
+  @keyframes eventTargetFlash{
+    50%{ box-shadow:0 0 0 5px var(--gold),0 0 64px rgba(255,201,60,.95),inset 0 0 60px color-mix(in srgb,var(--team) 45%,transparent); }
+  }
+  .panel.side-blackout::after{
+    content:""; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:inherit;
+    background:radial-gradient(300px 220px at 50% 55%,rgba(255,240,190,.14),transparent 70%),rgba(2,3,14,.66);
+    animation:blackoutFlicker .5s steps(2) 3;
+  }
+  @media (max-width:760px) and (orientation:portrait){
+    .comeback-btn{ min-height:33px; padding:4px 14px; font-size:14.5px; }
+    .chest-btn{ width:76px; top:calc(50% + 20px); }
+    .chest-btn .chest-art,.chest-btn .chest-art svg{ width:46px; height:46px; }
+    .chest-btn .chest-label{ font-size:11px; padding:1px 8px; }
+    .chest-btn .chest-time{ width:62px; }
+    .evo-badge{ font-size:10px; padding:0 5px; border-width:1.5px; }
+  }
+  @media (max-height:700px) and (orientation:landscape){
+    .comeback-btn{ min-height:34px; padding:4px 15px; font-size:15px; }
+    .chest-btn{ width:80px; top:calc(50% + 13px); }
+    .chest-btn .chest-art,.chest-btn .chest-art svg{ width:48px; height:48px; }
+    .chest-btn .chest-label{ font-size:11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .comeback-btn.show,.chest-btn,.chest-btn .chest-art,.panel.event-target,.fighter.evolving .avatar,.fighter.devolving .avatar{ animation:none; }
+  }
 </style>
 </head>
 <body data-scene="lab">
@@ -1526,6 +1636,15 @@
     </symbol>
     <symbol id="i-flame" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 2s1 3.2-1.2 5.6C9 9.5 7.5 11 7.5 13.5a4.5 4.5 0 0 0 9 0c0-1.8-.8-3-1.7-4.2-.3 1-.9 1.7-1.8 2.1.3-3.2-.3-6.7-1-9.4ZM12 22a7 7 0 0 1-7-7c0-2.5 1.2-4.6 2.6-6.4C9.2 6.6 10.5 5 11 2.6c2.9 1.9 4.4 4.7 4.6 7.6.7-.5 1.3-1.2 1.8-2.1 1.6 1.9 2.6 4.2 2.6 6.9a7 7 0 0 1-8 7Z"/>
+    </symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24">
+      <path d="M3 11a9 6.5 0 0 1 18 0Z" fill="#b45309"/>
+      <rect x="3" y="11" width="18" height="9.5" rx="2" fill="#92400e"/>
+      <rect x="10.7" y="5.2" width="2.6" height="15.3" fill="#f59e0b"/>
+      <rect x="3" y="10.2" width="18" height="1.7" fill="#ffc93c"/>
+      <rect x="9.9" y="10.4" width="4.2" height="5.2" rx="1.1" fill="#ffe082" stroke="#78350f" stroke-width="1"/>
+      <circle cx="12" cy="13" r="1.35" fill="#0e7490"/>
+      <path d="M5.2 8.2a7.5 5 0 0 1 4.6-2.6" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
     </symbol>
     <!-- 磁鐵俠：紅白 U 形磁鐵 -->
     <symbol id="char-magnet" viewBox="0 0 120 120">
@@ -1742,7 +1861,7 @@
 <div class="overlay" id="startScreen">
   <div class="sheet">
     <h1 class="title">電與磁雙人 PK 闖關</h1>
-    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 答對就攻擊，答錯扣血又鎖定，還有召喚獸、隨機事件與場景變化！</p>
+    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 答對就攻擊，答錯扣血又鎖定，還有神秘寶箱、角色進化、逆轉絕招、召喚獸與單側突發事件！</p>
     <div class="pick-wrap">
       <div class="pick-side red" id="pick-red">
         <div class="pick-head"><span class="vs-chip r">紅組</span><span class="hint">點選你的角色</span><span class="picked-name"></span></div>
@@ -1760,7 +1879,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>
-        <div><b>連擊抽道具・絕招・召喚獸</b><span>連對 2 題抽 1 張道具卡（冰凍、護盾、雙倍、偷看）。答對集能量，集滿 5 格放「絕招」；答對也累積召喚值，集滿 3 點（或能量滿格）按「召喚獸」，選一隻自然科學召喚獸全屏出場攻擊：電磁鐵怪吸走道具、閃電鰻王連鎖閃電、指北針巨鳥洗牌、發電機巨人回血、磁浮列車龍大傷害。召喚後冷卻 20 秒，不能一直叫！</span></div>
+        <div><b>連擊進化・道具・絕招・召喚獸・逆轉</b><span>連對 3 題角色進化一階（攻擊 +3），連對 6 題進化二階（攻擊 +6），答錯退化一階。連對 2 題抽 1 張道具卡（冰凍、護盾、雙倍、偷看）。血量低於 30% 時亮起「逆轉絕招」按鈕，一場只能用一次：自己回血並給對手大傷害。答對集能量，集滿 5 格放「絕招」；答對也累積召喚值，集滿 3 點（或能量滿格）按「召喚獸」，選一隻自然科學召喚獸全屏出場攻擊：電磁鐵怪吸走道具、閃電鰻王連鎖閃電、指北針巨鳥洗牌、發電機巨人回血、磁浮列車龍大傷害。召喚後冷卻 20 秒，不能一直叫！</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
@@ -1768,7 +1887,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>場景・事件・獲勝方式</b><span>場景隨關卡變：實驗室→發電廠→磁鐵山→太空站。兩邊合計每過 4 關抽事件卡（磁暴洗牌、短路扣領先者、充電站補落後者、寶藏線圈搶答、停電變暗、超導體雙倍），落後有逆轉機會。闖 10 關拼密碼開門，或 KO 對手獲勝，贏家得經驗升級解鎖角色。</span></div>
+        <div><b>神秘寶箱・單側事件・場景・獲勝方式</b><span>神秘寶箱會隨機掉在左邊或右邊某一側，只有那一側能限時點開抽獎：偷對手道具、凍結對手 3 秒、召喚值 +1、回血、低機率交換血量，也可能是空箱陷阱扣血。突發事件只針對一側（事件卡會標明紅組或藍組，那一側會閃爍），好事壞事都有，落後的人較容易抽到好事。場景隨關卡變：實驗室→發電廠→磁鐵山→太空站。闖 10 關拼密碼開門，或 KO 對手獲勝，贏家得經驗升級解鎖角色。</span></div>
       </div>
     </div>
     <div class="progress-row" id="progressRow"></div>
@@ -1806,7 +1925,7 @@
 </div>
 <div class="overlay" id="eventCard" hidden role="alertdialog" aria-label="隨機事件">
   <div class="event-sheet" id="eventSheet">
-    <span class="event-tag">隨機事件</span>
+    <span class="event-tag">突發事件</span><br><span class="event-target-pill red" id="eventTarget"></span>
     <div class="event-icon" id="eventIcon"></div>
     <h2 class="event-name" id="eventName">磁暴</h2>
     <p class="event-desc" id="eventDesc"></p>
@@ -2526,6 +2645,51 @@
     [523, 784, 1047].forEach(function(f, i){ tone(f, 0.34, "triangle", i * 0.12, 0.16, 0); });
     noiseHit(0.55, 0, 0.1, 0, 700, 0.9, "bandpass", 3400);
   };
+  sfx.evolve = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(392 * m, 0.55, "sawtooth", 0, 0.09, pan, 1175 * m);
+    [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f * m, 0.3, "triangle", 0.18 + i * 0.09, 0.18, pan); });
+    noiseHit(0.6, 0.05, 0.1, pan, 900, 1.2, "bandpass", 5200);
+    thump(0.55, 0.24, pan, 140, 55);
+  };
+  sfx.devolve = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [784, 659, 523, 392].forEach(function(f, i){ tone(f * m, 0.26, "triangle", i * 0.1, 0.15, pan); });
+    noiseHit(0.35, 0, 0.08, pan, 2400, 1.4, "bandpass", 600);
+  };
+  sfx.comeback = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(147 * m, 0.8, "sawtooth", 0, 0.14, pan, 880 * m);
+    noiseHit(0.8, 0, 0.14, pan, 400, 1, "bandpass", 4600);
+    [0.3, 0.48, 0.66].forEach(function(t){
+      noiseHit(0.2, t, 0.22, pan, 4200, 0.9, "highpass", 900);
+      thump(t, 0.32, pan, 150, 40);
+    });
+    [659, 880, 1175, 1568].forEach(function(f, i){ tone(f * m, 0.34, "triangle", 0.55 + i * 0.1, 0.17, pan); });
+  };
+  sfx.chestAppear = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f * m, 0.2, "sine", i * 0.08, 0.16, pan); });
+    noiseHit(0.3, 0.3, 0.12, pan, 800, 1, "bandpass", 300);
+    thump(0.34, 0.2, pan, 130, 55);
+  };
+  sfx.chestOpen = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    noiseHit(0.12, 0, 0.12, pan, 1800, 1.4, "bandpass", 4200);
+    [784, 1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f * m, 0.26, "triangle", 0.08 + i * 0.08, 0.17, pan); });
+    noiseHit(0.4, 0.15, 0.08, pan, 6000, 2.2, "bandpass", 8600);
+  };
+  sfx.chestTrap = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(220 * m, 0.4, "sawtooth", 0, 0.15, pan, 110 * m);
+    noiseHit(0.3, 0.05, 0.16, pan, 900, 0.8, "lowpass", 220);
+    thump(0.08, 0.26, pan, 120, 42);
+  };
+  sfx.swapHp = function(){
+    tone(523, 0.7, "sine", 0, 0.15, -0.5, 1047);
+    tone(1047, 0.7, "sine", 0.1, 0.15, 0.5, 523);
+    noiseHit(0.7, 0, 0.1, 0, 700, 1.2, "bandpass", 3600);
+  };
   /* unlock audio on the very first interaction (browser autoplay rule),
      and give every enabled button a short tactile click */
   document.addEventListener("pointerdown", function(ev){
@@ -2554,6 +2718,10 @@
     var level = el("div", "level",
       '<div class="lv-label">LEVEL</div><div class="lv-num">1 <small>/ 10</small></div>');
     head.appendChild(level);
+    var comebackBtn = el("button", "comeback-btn", icon("bolt") + "逆轉絕招！");
+    comebackBtn.type = "button";
+    comebackBtn.title = "超導磁暴逆轉：自己回血 " + 30 + " HP，對手 -" + 34 + " HP（一場一次）";
+    head.appendChild(comebackBtn);
     p.appendChild(head);
 
     var fighter = el("div", "fighter");
@@ -2568,6 +2736,7 @@
     shieldBadge.title = "護盾：擋下一次攻擊";
     var doubleBadge = el("span", "status-badge double-badge", "×2");
     doubleBadge.title = "雙倍傷害：下一次攻擊 ×2";
+    var evoBadge = el("span", "evo-badge", "");
     var superBadge = el("span", "status-badge super-badge", icon("bolt"));
     superBadge.title = "超導體：下一次答對攻擊 ×2";
     fighter.appendChild(avatar); fighter.appendChild(fInfo); fighter.appendChild(combo);
@@ -2670,7 +2839,7 @@
 
     gameEl.appendChild(p);
     side.el = {
-      panel:p, level:level, lvLabel:$(".lv-label", level), lvNum:$(".lv-num", level),
+      panel:p, head:head, comebackBtn:comebackBtn, level:level, lvLabel:$(".lv-label", level), lvNum:$(".lv-num", level),
       timeVal:$(".s-val", timeStat), scoreStat:scoreStat, scoreVal:$(".s-val", scoreStat),
       keyEls:keyEls, lock:lock, pwLabel:pwLabel, slotEls:slotEls,
       question:question, options:options, match:match, cards:cards, betBtn:betBtn, betHint:betHint,
@@ -2680,11 +2849,12 @@
       hpBar:$(".hp-bar", fInfo), hpFill:$(".hp-bar i", fInfo), hpNum:$(".hp-num", fInfo),
       combo:combo, koBadge:koBadge,
       pipEls:pipEls, pipFills:pipFills, ultBtn:ultBtn, ultName:$(".ult-name", ultBtn), summonBtn:summonBtn,
-      itemsBox:itemsBox, shieldBadge:shieldBadge, doubleBadge:doubleBadge, superBadge:superBadge,
+      itemsBox:itemsBox, evoBadge:evoBadge, shieldBadge:shieldBadge, doubleBadge:doubleBadge, superBadge:superBadge,
       freezeOverlay:freezeOverlay, freezeLabel:$(".fz-label", freezeOverlay),
       freezeCount:$(".fz-count", freezeOverlay)
     };
     ultBtn.addEventListener("click", function(){ castUlt(side); });
+    comebackBtn.addEventListener("click", function(){ castComeback(side); });
     summonBtn.addEventListener("click", function(){ openSummonPicker(side); });
     betBtn.addEventListener("click", function(){ toggleBet(side); });
 
@@ -2706,7 +2876,10 @@
   var eventPending = false;   /* milestone reached, waiting for a calm moment */
   var nextEventAt = 3;        /* combined clears 3,7,11,... (avg. every 2 questions each) */
   var lastEventId = null, eventCount = 0;
-  var treasureActive = false; /* treasure coil: first correct answer +150 */
+  var treasureActive = false; /* treasure coil: only the targeted side can claim +150 */
+  var treasureSide = null, blackoutSide = null;
+  var COMEBACK_HP = Math.floor(MAX_HP * 0.3), COMEBACK_DMG = 34, COMEBACK_HEAL = 30;
+  var chestActive = null, chestTimer = null, chestCount = 0;
   var blackoutTimer = null, eventTimer = null, eventShownAt = 0;
   var currentScene = "lab";
   var raceStart = 0, frozenMs = 0, timerId = null, gameGen = 0;
@@ -2753,10 +2926,11 @@
   function setupGame(){
     gameGen++;
     cancelMini();
+    cancelChest(); chestCount = 0;
     miniPending = false; clearedTotal = 0; nextMiniAt = 2;
     cancelEvent();
     eventPending = false; nextEventAt = 3; lastEventId = null; eventCount = 0;
-    treasureActive = false; updateEventChip();
+    treasureActive = false; treasureSide = null; blackoutSide = null; updateEventChip();
     currentScene = "lab"; document.body.dataset.scene = "lab"; renderSceneBadge();
     $("#fxLayer").innerHTML = "";
     $("#ultFx").innerHTML = "";
@@ -2778,6 +2952,8 @@
       side.char = picks[side.id] || CHARACTERS[side.id === "red" ? 0 : 1];
       side.hp = MAX_HP;
       side.combo = 0;
+      side.evo = 0; side.evoStreak = 0;
+      side.comebackUsed = false; side.chestOpened = 0;
       side.energy = 0;
       side.summonVal = 0;
       side.summonCdUntil = 0;
@@ -2816,8 +2992,8 @@
         else side.stages.push(mcStages[mcI++]);
       }
       side.cards = shuffle(PASSWORD.split("").map(function(ch, i){ return { ch:ch, idx:i }; }));
-      side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash", "event-shake");
-      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3", "heal-glow");
+      side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash", "event-shake", "event-target", "side-blackout");
+      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3", "heal-glow", "evo-1", "evo-2", "evolving", "devolving");
       side.el.koBadge.classList.remove("show");
       side.el.lock.classList.remove("open");
       side.el.lock.innerHTML = icon("lock");
@@ -2838,11 +3014,13 @@
   }
   function renderFighter(side){
     side.el.avatar.innerHTML = charSVG(side.char.id);
+    side.el.avatar.appendChild(side.el.evoBadge);
     side.el.avatar.appendChild(side.el.shieldBadge);
     side.el.avatar.appendChild(side.el.doubleBadge);
     side.el.avatar.appendChild(side.el.superBadge);
     side.el.fChar.textContent = side.char.name + " Lv." + charLevel(side.char.id);
     side.el.fMove.textContent = "招式：" + side.char.move + (ultBonus(side) ? "・絕招+" + ultBonus(side) : "");
+    renderEvo(side);
     renderHP(side); renderCombo(side); renderStatus(side);
   }
   function renderStatus(side){
@@ -2883,6 +3061,7 @@
       box.appendChild(el("span", "item-empty", "道具格"));
     }
     renderSummon(side);
+    renderComeback(side);
     if (side.el.betBtn) renderBet(side);
   }
   function gainEnergy(side, amt){
@@ -2921,6 +3100,7 @@
     side.el.hpFill.style.width = pct + "%";
     side.el.hpBar.classList.toggle("low", side.hp <= 45);
     side.el.hpNum.innerHTML = Math.max(0, side.hp) + " <small>/ " + MAX_HP + "</small>";
+    renderComeback(side);
   }
   function renderCombo(side){
     var c = side.el.combo;
@@ -3147,7 +3327,7 @@
       sfx.card(side, stage.matchedCount);
       gainEnergy(side, 0.25);
       claimTreasure(side);
-      attack(side, 3, true);
+      attack(side, 3 + (side.evo || 0), true);
       if (stage.matchedCount >= 4) completeMatchStage(side);
     } else {
       stage.selectedLeft = null;
@@ -3172,6 +3352,7 @@
     renderPassword(side, justIdx);
     sfx.key(side);
     gainSummon(side, 1);
+    registerEvoCorrect(side);
     showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
     noteStageCleared(side);
     setTimeout(function(){
@@ -3534,6 +3715,295 @@
   }
 
 
+  /* ---------- evolution / comeback / mystery chest ---------- */
+  function evoLabel(side){
+    return (side.evo || 0) >= 2 ? "進化二階" : (side.evo || 0) === 1 ? "進化一階" : "";
+  }
+  function evoAttackBonus(side){ return (side.evo || 0) * 3; }
+  function renderEvo(side){
+    if (!side.el || !side.el.fighter) return;
+    side.el.fighter.classList.toggle("evo-1", (side.evo || 0) === 1);
+    side.el.fighter.classList.toggle("evo-2", (side.evo || 0) >= 2);
+    var badge = side.el.evoBadge;
+    if (badge){
+      badge.textContent = (side.evo || 0) >= 2 ? "★★" : "★";
+      badge.title = evoLabel(side) + "：攻擊 +" + evoAttackBonus(side);
+      badge.classList.toggle("on", (side.evo || 0) > 0);
+    }
+    if (side.char && side.el.fChar){
+      side.el.fChar.textContent = side.char.name + " Lv." + charLevel(side.char.id) +
+        ((side.evo || 0) > 0 ? "・" + evoLabel(side) : "");
+    }
+  }
+  function registerEvoCorrect(side){
+    side.evoStreak = (side.evoStreak || 0) + 1;
+    var target = side.evoStreak >= 6 ? 2 : side.evoStreak >= 3 ? 1 : (side.evo || 0);
+    if (target <= (side.evo || 0)) return;
+    side.evo = target;
+    renderEvo(side);
+    sfx.evolve(side);
+    var f = side.el.fighter;
+    f.classList.remove("evolving"); void f.offsetWidth; f.classList.add("evolving");
+    setTimeout(function(){ f.classList.remove("evolving"); }, 820);
+    var c = centerOf(side.el.avatar);
+    var burst = el("div", "burst");
+    burst.style.left = c.x + "px"; burst.style.top = c.y + "px";
+    burst.style.setProperty("--fx", "#ffc93c");
+    $("#fxLayer").appendChild(burst);
+    setTimeout(function(){ burst.remove(); }, 520);
+    floatText(c.x, c.y - 96, evoLabel(side) + "！攻擊 +" + evoAttackBonus(side),
+      "", "#ffd83d", "clamp(21px,3.2vw,36px)");
+    showToast(side, "角色<b>" + evoLabel(side) + "</b>！變大變帥，攻擊 +" + evoAttackBonus(side) +
+      (side.evo >= 2 ? "" : "，再連對 3 題進化二階"), 2600);
+    showToast(opponent(side), "對手角色<b>" + evoLabel(side) + "</b>了，攻擊變強，小心！", 2200);
+  }
+  function registerEvoWrong(side){
+    if ((side.evo || 0) <= 0){ side.evoStreak = 0; return; }
+    side.evo -= 1;
+    side.evoStreak = side.evo * 3;
+    renderEvo(side);
+    sfx.devolve(side);
+    var f = side.el.fighter;
+    f.classList.remove("devolving"); void f.offsetWidth; f.classList.add("devolving");
+    setTimeout(function(){ f.classList.remove("devolving"); }, 680);
+    var c = centerOf(side.el.avatar);
+    floatText(c.x, c.y - 92, side.evo > 0 ? "退化到進化一階…" : "退化了…",
+      "self", null, "clamp(19px,2.9vw,32px)");
+    showToast(side, side.evo > 0
+      ? "答錯<b>退化一階</b>，回到進化一階（攻擊 +3）"
+      : "答錯<b>退化一階</b>，回到原本型態，連對 3 題再進化", 2400);
+  }
+
+  function comebackReady(side){
+    return running && !gameOver && !side.comebackUsed &&
+      side.hp > 0 && side.hp <= COMEBACK_HP;
+  }
+  function renderComeback(side){
+    var btn = side.el && side.el.comebackBtn;
+    if (!btn) return;
+    var ready = comebackReady(side);
+    btn.classList.toggle("show", ready);
+    btn.disabled = !ready || !!mini || eventActive || summonActive || isFrozen(side);
+    btn.setAttribute("aria-label", side.name + "逆轉絕招「超導磁暴逆轉」：自己回血 " +
+      COMEBACK_HEAL + " HP，對手 -" + COMEBACK_DMG + " HP，一場只能用一次");
+  }
+  function comebackFx(side){
+    var fx = el("div", "ult-fx");
+    fx.style.setProperty("--fx", "#b18cff");
+    fx.appendChild(el("div", "ult-flash"));
+    [8, 26, 46, 66, 84].forEach(function(left, i){
+      var bolt = el("div", "ult-bolt", icon("bolt"));
+      bolt.style.left = left + "%";
+      bolt.style.fontSize = (130 + (i % 3) * 65) + "px";
+      bolt.querySelector("svg").style.width = "1em";
+      bolt.querySelector("svg").style.height = "3.2em";
+      fx.appendChild(bolt);
+    });
+    [260, 420, 580].forEach(function(size){
+      var ring = el("div", "ult-ring");
+      ring.style.width = size + "px"; ring.style.height = size + "px";
+      fx.appendChild(ring);
+    });
+    fx.appendChild(el("div", "ult-bigicon", charSVG(side.char.id)));
+    fx.appendChild(el("div", "ult-banner", side.name + "・超導磁暴逆轉！"));
+    $("#ultFx").appendChild(fx);
+    setTimeout(function(){ fx.remove(); }, 1500);
+  }
+  function castComeback(side){
+    if (!comebackReady(side) || mini || eventActive || summonActive || isFrozen(side)) return;
+    side.comebackUsed = true;
+    summonActive = true; /* pause inputs during the fullscreen fx, like a summon */
+    sides.forEach(function(x){ renderAction(x); renderBet(x); });
+    sfx.comeback(side);
+    comebackFx(side);
+    healSide(side, COMEBACK_HEAL);
+    var opp = opponent(side);
+    showToast(side, "逆轉絕招！回血 <b>+" + COMEBACK_HEAL + " HP</b>，超導磁暴打向對手！", 2800);
+    showToast(opp, "對手血量見底放出<b>逆轉絕招</b>！", 2600);
+    var gen = gameGen;
+    setTimeout(function(){
+      if (gen !== gameGen || gameOver) return;
+      shakePanel(opp);
+      applyDamage(opp, COMEBACK_DMG, "#b18cff", false);
+    }, 780);
+    setTimeout(function(){
+      if (gen !== gameGen) return;
+      summonActive = false;
+      sides.forEach(function(x){ renderAction(x); renderBet(x); });
+    }, 1450);
+  }
+
+  var CHEST_MAX = 3, CHEST_MS = 6500;
+  function cancelChest(){
+    clearTimeout(chestTimer); chestTimer = null;
+    if (chestActive){
+      clearInterval(chestActive.timer);
+      if (chestActive.el) chestActive.el.remove();
+      chestActive = null;
+    }
+  }
+  function scheduleChest(delay){
+    clearTimeout(chestTimer);
+    var gen = gameGen;
+    chestTimer = setTimeout(function(){
+      if (gen !== gameGen) return;
+      if (!running || gameOver || chestCount >= CHEST_MAX) return;
+      if (mini || miniPending || eventActive || eventPending || summonActive || chestActive ||
+          sides.some(function(x){ return x.phase !== "quiz" || x.level >= 10; })){
+        scheduleChest(3000);
+        return;
+      }
+      spawnChest();
+    }, delay);
+  }
+  function pickChestSide(){
+    var leader = leaderSide(), trailer = opponent(leader);
+    var behind = !isTied() &&
+      ((leader.hp - trailer.hp >= 20) || (leader.level - trailer.level >= 2));
+    return Math.random() < (behind ? 0.62 : 0.5) ? trailer : leader;
+  }
+  function spawnChest(){
+    chestCount += 1;
+    var side = pickChestSide();
+    var btn = el("button", "chest-btn",
+      '<span class="chest-art">' + icon("chest") + "</span>" +
+      '<span class="chest-label">神秘寶箱・點我開！</span>' +
+      '<span class="chest-time"><i></i></span>');
+    btn.type = "button";
+    btn.setAttribute("aria-label", side.name + "神秘寶箱，限時點開抽獎");
+    side.el.head.appendChild(btn);
+    var gen = gameGen;
+    chestActive = { side:side, el:btn, opened:false,
+      deadline:performance.now() + CHEST_MS, timer:null };
+    sfx.chestAppear(side);
+    showToast(side, "神秘寶箱掉在<b>你這一邊</b>！快點開抽獎！", 2800);
+    showToast(opponent(side), "神秘寶箱掉在<b>對方那一邊</b>了！", 2400);
+    btn.addEventListener("click", function(){ openChest(side, btn); });
+    var fill = btn.querySelector(".chest-time i");
+    chestActive.timer = setInterval(function(){
+      if (gen !== gameGen || !chestActive || chestActive.el !== btn){
+        clearInterval(chestActive && chestActive.timer);
+        return;
+      }
+      if (mini || eventActive || summonActive){ chestActive.deadline += 90; return; }
+      var remain = chestActive.deadline - performance.now();
+      if (fill) fill.style.width = Math.max(0, Math.min(100, remain / CHEST_MS * 100)) + "%";
+      btn.classList.toggle("urgent", remain < 2000);
+      if (remain <= 0) expireChest();
+    }, 90);
+  }
+  function expireChest(){
+    if (!chestActive || chestActive.opened) return;
+    var side = chestActive.side, btn = chestActive.el;
+    clearInterval(chestActive.timer);
+    chestActive = null;
+    btn.classList.add("expire");
+    btn.disabled = true;
+    setTimeout(function(){ btn.remove(); }, 480);
+    if (running && !gameOver){
+      showToast(side, "神秘寶箱消失了，沒開到…", 2000);
+      showToast(opponent(side), "對方沒開到寶箱，鬆一口氣！", 1800);
+      if (chestCount < CHEST_MAX) scheduleChest(28000 + Math.random() * 12000);
+    }
+  }
+  function openChest(side, btn){
+    if (!running || gameOver || mini || eventActive || summonActive) return;
+    if (!chestActive || chestActive.side !== side || chestActive.el !== btn || chestActive.opened) return;
+    chestActive.opened = true;
+    clearInterval(chestActive.timer);
+    chestActive = null;
+    side.chestOpened = (side.chestOpened || 0) + 1;
+    btn.classList.add("opening");
+    btn.disabled = true;
+    sfx.chestOpen(side);
+    var gen = gameGen;
+    setTimeout(function(){
+      btn.remove();
+      if (gen !== gameGen || gameOver) return;
+      applyChestReward(side);
+      if (running && !gameOver && chestCount < CHEST_MAX)
+        scheduleChest(30000 + Math.random() * 12000);
+    }, 420);
+  }
+  function applyChestReward(side){
+    var opp = opponent(side);
+    var c = centerOf(side.el.avatar);
+    var roll = Math.random() * 100;
+    if (roll < 20){ /* steal an item */
+      var stolen = (opp.items || []).length ? opp.items.splice(0, 1)[0] : null;
+      if (stolen){
+        var kept = (side.items || []).length < 2;
+        if (kept) side.items.push(stolen);
+        renderAction(side); renderAction(opp);
+        floatText(c.x, c.y - 96, "偷到道具「" + stolen.name + "」！", "", "#ffd83d", "clamp(20px,3.1vw,34px)");
+        showToast(side, "寶箱獎勵：偷走對手的<b>「" + stolen.name + "」</b>" + (kept ? "，變成你的道具！" : "（道具格滿，銷毀）"), 2800);
+        showToast(opp, "寶箱被對方開了，你的道具<b>「" + stolen.name + "」</b>被偷走！", 2800);
+        sfx.item(side);
+      } else {
+        var drawn = drawItem(side, false);
+        if (drawn){
+          floatText(c.x, c.y - 96, "獲得道具「" + drawn.name + "」！", "", "#ffd83d", "clamp(20px,3.1vw,34px)");
+          showToast(side, "對手沒有道具可偷，寶箱送你<b>「" + drawn.full + "」</b>", 2800);
+        } else {
+          side.score += 80; renderScore(side, true);
+          showToast(side, "寶箱獎勵：<b>+80 分</b>（道具格滿了）", 2400);
+        }
+        sfx.item(side);
+      }
+    } else if (roll < 38){ /* freeze the opponent */
+      sfx.freeze(opp);
+      freezeSide(opp, 3, "寶箱冰凍");
+      floatText(c.x, c.y - 96, "時間凍結對手 3 秒！", "", "#7deeff", "clamp(20px,3.1vw,34px)");
+      showToast(side, "寶箱獎勵：<b>時間凍結</b>對手 3 秒，快答題攻擊！", 2800);
+      showToast(opp, "對方開寶箱，你被<b>時間凍結</b> 3 秒！", 2800);
+    } else if (roll < 56){ /* summon charge */
+      if ((side.summonVal || 0) < SUMMON_NEED){
+        gainSummon(side, 1);
+        floatText(c.x, c.y - 96, "召喚值 +1！", "", "#c9bcff", "clamp(21px,3.2vw,36px)");
+        showToast(side, "寶箱獎勵：<b>召喚值 +1</b>（" +
+          Math.min(SUMMON_NEED, side.summonVal) + " / " + SUMMON_NEED + "）", 2600);
+      } else {
+        gainEnergy(side, 1);
+        side.score += 30; renderScore(side, true);
+        showToast(side, "召喚值已滿，寶箱改給<b>能量 +1、+30 分</b>", 2600);
+      }
+      sfx.summonReady(side);
+    } else if (roll < 76){ /* heal */
+      healSide(side, 22);
+      floatText(c.x, c.y - 96, "寶箱回血！", "", "#2ee59d", "clamp(21px,3.2vw,36px)");
+      showToast(side, "寶箱獎勵：回復 <b>22 HP</b>！", 2600);
+      showToast(opp, "對方開寶箱回血了！", 2000);
+    } else if (roll < 83){ /* swap HP, low chance */
+      if (side.hp === opp.hp){
+        side.score += 80; renderScore(side, true);
+        showToast(side, "抽到交換血量，但雙方血量相同，改拿 <b>+80 分</b>", 2800);
+        sfx.swapHp();
+      } else {
+        var myHp = side.hp;
+        side.hp = opp.hp; opp.hp = myHp;
+        renderHP(side); renderHP(opp);
+        sfx.swapHp();
+        shakePanel(side); shakePanel(opp);
+        var oc = centerOf(opp.el.avatar);
+        floatText(c.x, c.y - 96, "血量交換！你變 " + side.hp + " HP", "", "#ffd83d", "clamp(20px,3.1vw,34px)");
+        floatText(oc.x, oc.y - 96, "血量交換！你變 " + opp.hp + " HP", "self", null, "clamp(20px,3.1vw,34px)");
+        showToast(side, "低機率大獎：<b>交換血量</b>！你 " + side.hp + " HP、對手 " + opp.hp + " HP", 3200);
+        showToast(opp, "對方開寶箱抽到<b>交換血量</b>！你變 " + opp.hp + " HP", 3200);
+      }
+    } else { /* empty trap */
+      var dmg = Math.min(12, Math.max(0, side.hp - 1));
+      sfx.chestTrap(side);
+      floatText(c.x, c.y - 96, "空箱陷阱！", "self", null, "clamp(22px,3.4vw,38px)");
+      if (dmg > 0) applyDamage(side, dmg, "#ff8a94", true);
+      if (!gameOver){
+        showToast(side, dmg > 0
+          ? "空箱陷阱！寶箱是空的，還被電 <b>-" + dmg + " HP</b>"
+          : "空箱陷阱！嚇一跳，還好沒扣血", 2800);
+        showToast(opp, "對方開到<b>空箱陷阱</b>，被電了！", 2200);
+      }
+    }
+  }
+
   /* ---------- summon beasts ---------- */
   function summonCdRemain(side){ return Math.max(0, (side.summonCdUntil || 0) - performance.now()); }
   function summonReady(side){
@@ -3847,6 +4317,7 @@
       side.bet = false;
       side.combo += 1;
       renderCombo(side);
+      registerEvoCorrect(side);
       sfx.correct(side.combo, side);
       sfx.key(side);
       if (side.combo >= 2) sfx.flame(side, side.combo);
@@ -3869,7 +4340,7 @@
         }
       }
       claimTreasure(side);
-      attack(side, side.combo >= 3 ? 18 : 12, false);
+      attack(side, (side.combo >= 3 ? 18 : 12) + evoAttackBonus(side), false);
       /* 對方正被鎖定時答對＝搶走這次攻擊，對方這題作廢換新題 */
       tryStealAttack(side);
       renderScore(side, true);
@@ -3899,6 +4370,7 @@
       q.tried.push(optText);
       side.combo = 0;
       renderCombo(side);
+      registerEvoWrong(side);
       btn.classList.add("wrong", "tried");
       btn.disabled = true;
       btn.setAttribute("aria-label", optText + "（已選過，答錯）");
@@ -3952,9 +4424,9 @@
       renderPassword(side);
       syncDoorBtns(side);
       if (side.entered.length >= 10){
-        attack(side, 4, true, true);
+        attack(side, 4 + (side.evo || 0), true, true);
         if (!gameOver) finishGame(side, "door", null);
-      } else attack(side, 4, true);
+      } else attack(side, 4 + (side.evo || 0), true);
     } else {
       btn.classList.remove("wrong");
       void btn.offsetWidth;
@@ -4024,18 +4496,18 @@
 
   /* ---------- random events (comeback-weighted, never twice in a row) ---------- */
   var EVENTS = [
-    { id:"storm",    name:"磁暴",     icon:"compass", color:"#2ee6c8",
-      desc:"磁暴來襲！磁場大亂，指北針瘋狂亂轉，兩邊的選項位置都被攪亂了。" },
-    { id:"short",    name:"短路",     icon:"plug",    color:"#ffd83d",
-      desc:"電線短路冒火花！跑在前面的人先被電到，局勢可能就此翻盤。" },
-    { id:"charge",   name:"充電站",   icon:"battery", color:"#2ee59d",
-      desc:"路邊出現一座充電站！落後的一方趕快充電補血，把差距追回來。" },
-    { id:"treasure", name:"寶藏線圈", icon:"gem",     color:"#ffc93c",
-      desc:"地上出現一捲發亮的寶藏線圈！兩邊搶答，先答對的人抱走獎勵。" },
-    { id:"blackout", name:"停電",     icon:"moon",    color:"#b18cff",
-      desc:"啪！停電了！燈光熄滅幾秒鐘，靠記憶和膽量摸黑繼續作答。" },
-    { id:"super",    name:"超導體",   icon:"bolt",    color:"#ff8a3d",
-      desc:"線圈變成超導體，電流暢通無阻、幾乎沒有損耗！下一擊威力加倍。" }
+    { id:"storm",    name:"磁暴",     icon:"compass", color:"#2ee6c8", kind:"bad",
+      desc:"磁暴只打中一邊！那一側磁場大亂，指北針瘋狂亂轉，選項位置被攪亂了。" },
+    { id:"short",    name:"短路",     icon:"plug",    color:"#ffd83d", kind:"bad",
+      desc:"電線短路冒火花，只電到一邊！被打中的那一側要小心，局勢可能翻盤。" },
+    { id:"charge",   name:"充電站",   icon:"battery", color:"#2ee59d", kind:"good",
+      desc:"路邊出現一座充電站，只幫一邊充電！被選中的那一側趕快補血追回來。" },
+    { id:"treasure", name:"寶藏線圈", icon:"gem",     color:"#ffc93c", kind:"good",
+      desc:"一捲發亮的寶藏線圈掉在一邊，只有那一側答對才能抱走獎勵。" },
+    { id:"blackout", name:"停電",     icon:"moon",    color:"#b18cff", kind:"bad",
+      desc:"啪！只有一邊停電！那一側燈光熄滅幾秒鐘，靠記憶和膽量摸黑作答。" },
+    { id:"super",    name:"超導體",   icon:"bolt",    color:"#ff8a3d", kind:"good",
+      desc:"一邊的線圈變成超導體，電流暢通無阻！那一側下一擊威力加倍。" }
   ];
   var pendingEvent = null;
   function leaderSide(){
@@ -4051,10 +4523,10 @@
   function pickEvent(){
     var leader = leaderSide(), trailer = opponent(leader);
     var behind = (leader.hp - trailer.hp >= 28) || (leader.level - trailer.level >= 2);
-    var w = { storm:1, short:behind ? 2.4 : 1, charge:behind ? 3 : 1,
+    var w = { storm:1, short:behind ? 2.2 : 1, charge:behind ? 2.8 : 1,
               treasure:1.15, blackout:0.9, super:1.1 };
-    if (trailer.hp >= MAX_HP - 6) w.charge = 0.15;   /* nearly full: healing would waste */
-    if (leader.hp <= 14) w.short = 0.15;             /* never let an event finish someone */
+    if (sides.every(function(x){ return x.hp >= MAX_HP - 6; })) w.charge = 0.15;
+    if (sides.every(function(x){ return x.hp <= 14; })) w.short = 0.15;
     if (treasureActive) w.treasure = 0;
     if (sides.every(function(x){ return x.superNext; })) w.super = 0;
     var pool = EVENTS.filter(function(ev){ return ev.id !== lastEventId && w[ev.id] > 0; });
@@ -4067,24 +4539,39 @@
     }
     return pool[pool.length - 1];
   }
+  /* one side only: good events favour the trailer, bad events favour hitting the leader */
+  function pickEventTarget(ev, leader, trailer, tied){
+    if (ev.id === "charge"){
+      var hurt = sides.filter(function(x){ return x.hp < MAX_HP - 6; });
+      if (hurt.length === 1) return hurt[0];
+    }
+    if (ev.id === "super"){
+      var plain = sides.filter(function(x){ return !x.superNext; });
+      if (plain.length === 1) return plain[0];
+    }
+    if (tied) return Math.random() < 0.5 ? sides[0] : sides[1];
+    var favoured = ev.kind === "good" ? trailer : leader;
+    return Math.random() < 0.72 ? favoured : opponent(favoured);
+  }
   function eventEffectText(ev, ctx){
-    if (ev.id === "storm") return "雙方選項立刻洗牌，重新找答案！";
-    if (ev.id === "short") return ctx.tied ? "雙方平手，各被電 -5 HP！"
-      : ctx.leader.name + "領先中，短路電擊 -10 HP！";
-    if (ev.id === "charge") return ctx.tied ? "雙方平手，各回復 +9 HP！"
-      : ctx.trailer.name + "落後中，充電回復 +18 HP！";
-    if (ev.id === "treasure") return "先答對一題（或配對一組）的人 +150 分！";
-    if (ev.id === "blackout") return "畫面變暗 3 秒，摸黑繼續答！";
-    return "雙方下一次答對攻擊 ×2（不與雙倍道具疊加）";
+    var t = ctx.target.name;
+    if (ev.id === "storm") return "只針對" + t + "：選項立刻洗牌，重新找答案！";
+    if (ev.id === "short") return "只針對" + t + "：短路電擊 -10 HP！";
+    if (ev.id === "charge") return "只幫" + t + "：充電回復 +18 HP！";
+    if (ev.id === "treasure") return "只給" + t + "：先答對一題（或配對一組）+150 分！";
+    if (ev.id === "blackout") return "只針對" + t + "：那一側變暗 3 秒，摸黑繼續答！";
+    return "只幫" + t + "：下一次答對攻擊 ×2（不與雙倍道具疊加）";
   }
   function updateEventChip(){
     var chip = $("#eventChip");
     if (!chip) return;
     var parts = [];
     if (!running || gameOver){ chip.hidden = true; chip.textContent = ""; return; }
-    if ($("#blackout").classList.contains("on")) parts.push("停電中…");
-    if (treasureActive) parts.push("寶藏線圈：先答對 +150 分");
-    if (sides.some(function(x){ return x.superNext; })) parts.push("超導體：下一擊 ×2");
+    if (blackoutSide) parts.push(blackoutSide.name + "停電中…");
+    if (treasureActive && treasureSide) parts.push("寶藏線圈在" + treasureSide.name + "：答對 +150 分");
+    var superSides = sides.filter(function(x){ return x.superNext; });
+    if (superSides.length)
+      parts.push(superSides.map(function(x){ return x.name; }).join("、") + "超導體：下一擊 ×2");
     chip.textContent = parts.join("・");
     chip.hidden = !parts.length;
   }
@@ -4111,67 +4598,69 @@
     sfx.heal(side);
   }
   function claimTreasure(side){
-    if (!treasureActive || gameOver) return;
+    if (!treasureActive || gameOver || side !== treasureSide) return;
     treasureActive = false;
+    treasureSide = null;
     side.treasureWins = (side.treasureWins || 0) + 1;
     side.score += 150;
     renderScore(side, true);
     var c = centerOf(side.el.avatar);
     floatText(c.x, c.y - 92, "寶藏線圈 +150 分！", "", "#ffd83d", "clamp(20px,3.2vw,36px)");
     sfx.eventFx("treasure");
-    showToast(side, "搶到寶藏線圈！<b>+150 分</b>", 2200);
-    showToast(opponent(side), "寶藏線圈被對方搶走了！", 2000);
+    showToast(side, "搶到你這一邊的寶藏線圈！<b>+150 分</b>", 2200);
+    showToast(opponent(side), "對方拿走他那一邊的寶藏線圈了！", 2000);
     updateEventChip();
   }
   function applyEvent(ev, ctx){
     sfx.eventFx(ev.id);
+    var target = ctx.target, other = opponent(target);
+    target.el.panel.classList.remove("event-target");
+    void target.el.panel.offsetWidth;
+    target.el.panel.classList.add("event-target");
+    setTimeout(function(){ target.el.panel.classList.remove("event-target"); }, 1900);
     if (ev.id === "storm"){
-      sides.forEach(function(side){
-        shuffleOpponent(side);
-        shakePanel(side);
-        showToast(side, "磁暴！選項被洗牌了，重新找答案！", 2200);
-      });
+      shuffleOpponent(target);
+      shakePanel(target);
+      showToast(target, "磁暴只打中你這一邊！選項被洗牌了，重新找答案！", 2400);
+      showToast(other, "磁暴只打中" + target.name + "，你這邊沒事，快趁機答題！", 2200);
     } else if (ev.id === "short"){
-      var targets = ctx.tied ? sides : [ctx.leader];
-      targets.forEach(function(side){
-        shakePanel(side);
-        var dmg = Math.min(ctx.tied ? 5 : 10, Math.max(0, side.hp - 1));
-        if (dmg > 0) applyDamage(side, dmg, "#ffd83d", true);
-        if (!gameOver) showToast(side, "短路電擊！<b>-" + dmg + " HP</b>", 2200);
-      });
-      if (!ctx.tied && !gameOver)
-        showToast(ctx.trailer, "領先的" + ctx.leader.name + "被短路電到了，追上去！", 2200);
-    } else if (ev.id === "charge"){
-      if (ctx.tied) sides.forEach(function(side){ healSide(side, 9); });
-      else {
-        healSide(ctx.trailer, 18);
-        showToast(ctx.trailer, "充電站補血！<b>+18 HP</b>，逆轉機會來了", 2400);
-        showToast(ctx.leader, "落後的" + ctx.trailer.name + "充電回血了，小心！", 2200);
+      shakePanel(target);
+      var dmg = Math.min(10, Math.max(0, target.hp - 1));
+      if (dmg > 0) applyDamage(target, dmg, "#ffd83d", true);
+      if (!gameOver){
+        showToast(target, "短路只電到你這一邊！<b>-" + dmg + " HP</b>", 2400);
+        showToast(other, target.name + "被短路電到了，你這邊沒事！", 2200);
       }
+    } else if (ev.id === "charge"){
+      healSide(target, 18);
+      showToast(target, "充電站只幫你這一邊補血！<b>+18 HP</b>", 2600);
+      showToast(other, target.name + "充電回血了，小心！", 2200);
     } else if (ev.id === "treasure"){
       treasureActive = true;
-      sides.forEach(function(side){
-        showToast(side, "寶藏線圈出現！先答對的人 <b>+150 分</b>", 2400);
-      });
+      treasureSide = target;
+      showToast(target, "寶藏線圈掉在你這一邊！答對一題 <b>+150 分</b>", 2600);
+      showToast(other, "寶藏線圈在" + target.name + "那邊，你答對也拿不到！", 2400);
     } else if (ev.id === "blackout"){
-      $("#blackout").classList.add("on");
-      sides.forEach(function(side){ showToast(side, "停電了！摸黑作答 3 秒", 2000); });
+      blackoutSide = target;
+      target.el.panel.classList.add("side-blackout");
+      showToast(target, "只有你這一邊停電！摸黑作答 3 秒", 2400);
+      showToast(other, target.name + "那邊停電了，你這邊燈還亮著！", 2200);
       clearTimeout(blackoutTimer);
       var gen = gameGen;
       blackoutTimer = setTimeout(function(){
-        $("#blackout").classList.remove("on");
+        target.el.panel.classList.remove("side-blackout");
+        if (blackoutSide === target) blackoutSide = null;
         updateEventChip();
         if (gen === gameGen && running && !gameOver){
-          sfx.charge(null);
-          sides.forEach(function(side){ showToast(side, "燈亮了！繼續 PK", 1300); });
+          sfx.charge(target);
+          showToast(target, "燈亮了！繼續 PK", 1400);
         }
       }, 3000);
     } else if (ev.id === "super"){
-      sides.forEach(function(side){
-        side.superNext = true;
-        renderStatus(side);
-        showToast(side, "超導體！下一次答對攻擊 <b>×2</b>", 2400);
-      });
+      target.superNext = true;
+      renderStatus(target);
+      showToast(target, "超導體只幫你這一邊！下一次答對攻擊 <b>×2</b>", 2600);
+      showToast(other, target.name + "變成超導體，下一擊 ×2，小心！", 2400);
     }
     updateEventChip();
   }
@@ -4182,7 +4671,9 @@
     lastEventId = ev.id;
     eventCount += 1;
     var leader = leaderSide();
-    var ctx = { leader:leader, trailer:opponent(leader), tied:isTied() };
+    var tied = isTied();
+    var ctx = { leader:leader, trailer:opponent(leader), tied:tied,
+                target:pickEventTarget(ev, leader, opponent(leader), tied) };
     pendingEvent = { ev:ev, ctx:ctx };
     var sheet = $("#eventSheet");
     sheet.dataset.event = ev.id;
@@ -4190,6 +4681,11 @@
     $("#eventIcon").innerHTML = icon(ev.icon);
     $("#eventName").textContent = ev.name;
     $("#eventDesc").textContent = ev.desc;
+    var pill = $("#eventTarget");
+    pill.textContent = "只針對：" + ctx.target.name + "那一側！";
+    pill.className = "event-target-pill " + ctx.target.cls;
+    $("#eventCard").setAttribute("aria-label",
+      "突發事件：" + ev.name + "，只針對" + ctx.target.name + "那一側");
     $("#eventEffect").textContent = eventEffectText(ev, ctx);
     /* restart the flip-in animation */
     sheet.style.animation = "none";
@@ -4219,6 +4715,12 @@
     clearTimeout(blackoutTimer);
     eventActive = false;
     pendingEvent = null;
+    treasureActive = false;
+    treasureSide = null;
+    blackoutSide = null;
+    sides.forEach(function(side){
+      side.el.panel.classList.remove("side-blackout", "event-target");
+    });
     var card = $("#eventCard");
     if (card) card.hidden = true;
     var bo = $("#blackout");
@@ -4763,6 +5265,7 @@
     miniPending = false;
     eventPending = false;
     treasureActive = false;
+    cancelChest();
     cancelEvent();
     updateEventChip();
     cancelMini();
@@ -4807,6 +5310,8 @@
       card.appendChild(el("div", "rc-row", "<span>操作小遊戲</span><b>贏 " + (s.miniWins || 0) + " 場</b>"));
       card.appendChild(el("div", "rc-row", "<span>寶藏線圈</span><b>搶到 " + (s.treasureWins || 0) + " 次</b>"));
       card.appendChild(el("div", "rc-row", "<span>召喚獸</span><b>召喚 " + (s.summonCount || 0) + " 次</b>"));
+      card.appendChild(el("div", "rc-row", "<span>寶箱・逆轉・進化</span><b>開箱 " + (s.chestOpened || 0) +
+        " 次・逆轉" + (s.comebackUsed ? "已用" : "未用") + "・" + (evoLabel(s) || "未進化") + "</b>"));
       box.appendChild(card);
     });
 
@@ -4994,6 +5499,7 @@
     miniPending = false;
     eventPending = false;
     treasureActive = false;
+    cancelChest();
     cancelEvent();
     updateEventChip();
     cancelMini();
@@ -5025,6 +5531,7 @@
         running = true;
         raceStart = performance.now();
         startTimer();
+        scheduleChest(16000 + Math.random() * 7000);
         sfx.go();
         sides.forEach(function(side){
           renderAction(side);
