@@ -1229,7 +1229,7 @@
   .earth-curve{ left:-20%; right:-20%; bottom:-46vh; height:56vh; border-radius:50%; background:radial-gradient(ellipse at 50% 0%,rgba(61,155,255,.55),rgba(10,40,110,.18) 62%,transparent 72%); }
   /* panel tint per scene */
   .panel::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none; transition:opacity 1s ease; }
-  .panel>*:not(.toast):not(.freeze-overlay):not(.ko-badge){ position:relative; z-index:1; }
+  .panel>*:not(.toast):not(.freeze-overlay):not(.ko-badge):not(.taunt-bubble){ position:relative; z-index:1; }
   body[data-scene="lab"] .panel::before{ background:linear-gradient(rgba(125,220,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,220,255,.05) 1px,transparent 1px); background-size:38px 38px; }
   body[data-scene="power"] .panel::before{ background:radial-gradient(520px 240px at 50% 112%,rgba(255,150,40,.20),transparent 65%); }
   body[data-scene="mountain"] .panel::before{ background:linear-gradient(180deg,transparent 62%,rgba(120,90,230,.16)); }
@@ -1774,9 +1774,143 @@
     #summonPicker .summon-title{ font-size:25px; }
     #summonPicker .summon-cancel{ min-height:36px; margin-top:8px; }
   }
+
+  /* ---------- gentle taunt speech bubbles (own side only, never blocks the question) ---------- */
+  .taunt-bubble{
+    position:absolute; z-index:14; max-width:min(330px,80%);
+    background:#fff; color:#141b3a; border:3px solid var(--team); border-radius:16px;
+    padding:7px 13px; font-weight:900; font-size:clamp(14px,1.7vw,19px); line-height:1.35;
+    box-shadow:0 10px 24px rgba(0,0,0,.5); opacity:0; pointer-events:none;
+    transform:translateY(6px) scale(.85); transform-origin:18% 100%;
+    transition:opacity .16s ease, transform .18s cubic-bezier(.2,1.6,.4,1);
+  }
+  .taunt-bubble.show{ opacity:1; transform:none; }
+  .taunt-bubble::after{
+    content:""; position:absolute; left:26px; bottom:-11px; width:16px; height:16px;
+    background:#fff; border-right:3px solid var(--team); border-bottom:3px solid var(--team);
+    transform:rotate(45deg); border-bottom-right-radius:4px;
+  }
+  .taunt-bubble.below{ transform-origin:18% 0; }
+  .taunt-bubble.below::after{
+    bottom:auto; top:-11px; border-right:none; border-bottom:none;
+    border-left:3px solid var(--team); border-top:3px solid var(--team);
+  }
+
+  /* ---------- victory dance + loser line ---------- */
+  .win-stage{ display:flex; align-items:flex-end; justify-content:center; gap:clamp(12px,4vw,36px); margin-top:4px; }
+  .win-wrap,.lose-wrap{ display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; }
+  .win-bubble,.lose-bubble{
+    position:relative; background:#fff; color:#141b3a; font-weight:900; border-radius:14px;
+    padding:6px 12px; line-height:1.35; max-width:250px; box-shadow:0 8px 20px rgba(0,0,0,.45);
+    border:3px solid var(--gold); font-size:clamp(13px,2.2vw,17px);
+  }
+  .lose-bubble{ border-color:#8fa0e8; font-size:clamp(12.5px,2vw,15.5px); }
+  .win-bubble.red,.lose-bubble.red{ border-color:var(--red); }
+  .win-bubble.blue,.lose-bubble.blue{ border-color:var(--blue); }
+  .win-bubble::after,.lose-bubble::after{
+    content:""; position:absolute; left:50%; bottom:-10px; width:14px; height:14px; margin-left:-7px;
+    background:#fff; transform:rotate(45deg); border-bottom-right-radius:3px;
+    border-right:3px solid var(--gold); border-bottom:3px solid var(--gold);
+  }
+  .win-bubble.red::after,.lose-bubble.red::after{ border-color:var(--red); }
+  .win-bubble.blue::after,.lose-bubble.blue::after{ border-color:var(--blue); }
+  .lose-bubble::after{ border-color:#8fa0e8; }
+  .win-char{ animation:victoryDance .72s ease-in-out infinite; }
+  @keyframes victoryDance{
+    0%,100%{ transform:translateY(0) rotate(-5deg) scale(1,1); }
+    25%{ transform:translateY(-18px) rotate(5deg) scale(.96,1.05); }
+    50%{ transform:translateY(0) rotate(-7deg) scale(1.05,.94); }
+    75%{ transform:translateY(-14px) rotate(7deg) scale(.97,1.04); }
+  }
+  .lose-char{ width:clamp(60px,11vw,92px); height:clamp(60px,11vw,92px); filter:saturate(.75); animation:loseSway 1.6s ease-in-out infinite; }
+  .lose-char svg{ width:100%; height:100%; }
+  @keyframes loseSway{ 50%{ transform:rotate(-3deg) translateY(3px); } }
+  .fighter.victory-dance .avatar{ animation:victoryDance .72s ease-in-out infinite; }
+
+  /* ---------- weather system (both sides, topbar badge + full-field layer) ---------- */
+  .weather-badge{
+    flex:none; display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:999px;
+    font-weight:900; font-size:clamp(12.5px,1.6vw,16px); letter-spacing:.04em; white-space:nowrap;
+    background:rgba(255,201,60,.14); border:1.5px solid var(--gold-deep); color:#ffe9a8;
+  }
+  .weather-badge svg{ font-size:17px; }
+  body[data-weather="thunder"] .weather-badge{ background:rgba(90,140,255,.20); border-color:#5b8cff; color:#cfe0ff; }
+  body[data-weather="magnetic"] .weather-badge{ background:rgba(177,140,255,.20); border-color:#b18cff; color:#e3d7ff; }
+  body[data-weather="cloudy"] .weather-badge{ background:rgba(160,175,210,.18); border-color:#8fa0c8; color:#dbe4ff; }
+  body[data-weather="wind"] .weather-badge{ background:rgba(255,190,110,.18); border-color:#e8a04c; color:#ffe2bd; }
+  #weatherBanner{
+    --wx:#ffc93c; position:fixed; left:50%; top:112px; transform:translate(-50%,-18px); z-index:44; pointer-events:none;
+    padding:9px 28px; border-radius:999px; font-weight:900; font-size:clamp(17px,3vw,27px); letter-spacing:.06em; color:#141b3a;
+    background:linear-gradient(180deg,#fff,var(--wx) 60%); border:2.5px solid #fff;
+    box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 44px color-mix(in srgb,var(--wx) 70%,transparent);
+    opacity:0; transition:opacity .3s ease,transform .3s ease; white-space:nowrap; max-width:96vw;
+  }
+  #weatherBanner.show{ opacity:1; transform:translate(-50%,0); }
+  #weatherLayer{ position:fixed; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+  #weatherLayer i{ position:absolute; display:block; }
+  .wx-drop{ top:-24px; width:2px; height:15px; border-radius:2px;
+    background:linear-gradient(180deg,transparent,rgba(165,220,255,.75)); animation:wxRain linear infinite; }
+  @keyframes wxRain{ to{ transform:translate(-9vh,114vh) rotate(12deg); } }
+  .wx-flash{ inset:0; background:#dcecff; opacity:0; animation:wxFlash 8.5s linear infinite; }
+  @keyframes wxFlash{ 0%,88%,92.5%,100%{ opacity:0; } 89.5%{ opacity:.20; } 90.5%{ opacity:.05; } 91.4%{ opacity:.16; } }
+  .wx-bolt{ top:4%; color:#ffe082; filter:drop-shadow(0 0 18px rgba(255,216,61,.95)); opacity:0; animation:wxBolt 8.5s linear infinite; }
+  .wx-bolt svg{ width:64px; height:64px; }
+  @keyframes wxBolt{ 0%,88%,93%,100%{ opacity:0; transform:translateY(-6px); } 89.5%,91.5%{ opacity:1; transform:none; } }
+  .wx-streak{ left:-18%; height:4px; border-radius:99px;
+    background:linear-gradient(90deg,transparent,rgba(255,220,160,.55),transparent); animation:wxWind linear infinite; }
+  @keyframes wxWind{ to{ transform:translateX(138vw); } }
+  .wx-ring{ border:3px solid rgba(177,140,255,.5); border-radius:50%; animation:wxRing 3.4s ease-out infinite; }
+  @keyframes wxRing{ 0%{ transform:scale(.35); opacity:.9; } 100%{ transform:scale(1.55); opacity:0; } }
+  .wx-aurora{ left:-10%; right:-10%; top:-6%; height:34vh; filter:blur(18px);
+    background:linear-gradient(100deg,transparent,rgba(46,230,160,.20),rgba(177,140,255,.26),rgba(61,155,255,.18),transparent);
+    animation:wxAurora 5s ease-in-out infinite alternate; }
+  @keyframes wxAurora{ from{ transform:translateX(-3%) skewX(-4deg); } to{ transform:translateX(3%) skewX(4deg); } }
+  .wx-cloud{ left:0; height:54px; border-radius:999px; background:rgba(190,200,230,.20); filter:blur(10px); animation:wxCloud linear infinite; }
+  @keyframes wxCloud{ from{ transform:translateX(-14vw); } to{ transform:translateX(114vw); } }
+  .wx-dim{ inset:0; background:linear-gradient(180deg,rgba(70,85,130,.20),transparent 42%); }
+  .wx-sun{ top:-70px; right:6%; width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,220,120,.55),rgba(255,180,60,.18) 55%,transparent 72%);
+    animation:wxSun 4s ease-in-out infinite alternate; }
+  @keyframes wxSun{ from{ transform:scale(1); } to{ transform:scale(1.12); } }
+  .wx-rays{ top:-160px; right:-40px; width:420px; height:420px; border-radius:50%; opacity:.65;
+    background:repeating-conic-gradient(from 0deg,rgba(255,220,120,.15) 0 8deg,transparent 8deg 24deg);
+    -webkit-mask:radial-gradient(circle,#000 0 58%,transparent 72%); mask:radial-gradient(circle,#000 0 58%,transparent 72%);
+    animation:turbineSpin 46s linear infinite; }
+  /* strong wind: options sway gently, still readable and tappable */
+  body[data-weather="wind"] .opt:not(:disabled){ animation:windSway 1.15s ease-in-out infinite alternate; }
+  body[data-weather="wind"] .opt:nth-child(2){ animation-duration:1.3s; animation-delay:.18s; }
+  body[data-weather="wind"] .opt:nth-child(3){ animation-duration:1.02s; animation-delay:.34s; }
+  body[data-weather="wind"] .opt:nth-child(4){ animation-duration:1.42s; animation-delay:.1s; }
+  body[data-weather="wind"] .opt.wrong{ animation:shake .45s ease; }
+  @keyframes windSway{ from{ transform:translate(-2px,1px) rotate(-.5deg); } to{ transform:translate(3px,-1px) rotate(.6deg); } }
+  /* thunderstorm per-question countdown (gentle: timeout only swaps the question) */
+  .q-timer{ display:none; align-items:center; gap:8px; flex:none; font-weight:900; font-size:13px; color:#ffe9a8; }
+  .q-timer.show{ display:flex; }
+  .q-timer .qt-bar{ flex:1; height:9px; border-radius:99px; overflow:hidden;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); }
+  .q-timer .qt-bar i{ display:block; height:100%; width:100%; border-radius:99px;
+    background:linear-gradient(90deg,#ffd83d,#ff8a3d); transition:width .2s linear; }
+  .q-timer.urgent{ color:#ffb3ab; }
+  .q-timer.urgent .qt-bar i{ background:linear-gradient(90deg,#ff5d5d,#d92d20); }
+  .q-timer .qt-num{ min-width:40px; text-align:right; font-variant-numeric:tabular-nums; }
+  @media (max-width:760px) and (orientation:portrait){
+    #topbar{ flex-wrap:wrap; row-gap:4px; }
+    .weather-badge{ order:6; padding:3px 10px; font-size:12.5px; }
+    #sceneBanner{ top:100px; }
+    #weatherBanner{ top:146px; padding:7px 18px; }
+    .event-chip{ top:100px; }
+    .taunt-bubble{ font-size:13.5px; max-width:84%; padding:6px 10px; }
+    .win-bubble,.lose-bubble{ max-width:44vw; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .win-char,.lose-char,.fighter.victory-dance .avatar,
+    .wx-drop,.wx-flash,.wx-bolt,.wx-streak,.wx-ring,.wx-aurora,.wx-cloud,.wx-sun,.wx-rays{ animation:none; }
+    body[data-weather="wind"] .opt:not(:disabled){ animation:none; }
+    .taunt-bubble{ transition:none; }
+  }
 </style>
 </head>
-<body data-scene="lab">
+<body data-scene="lab" data-weather="sunny">
 <div id="sceneLayer" aria-hidden="true">
   <div class="scene scene-lab">
     <i class="flask f1"></i><i class="flask f2"></i>
@@ -1803,7 +1937,9 @@
     <i class="stars"></i><i class="earth-curve"></i><i class="planet"></i><i class="orbit"></i>
   </div>
 </div>
+<div id="weatherLayer" aria-hidden="true"></div>
 <div id="sceneBanner" aria-hidden="true"></div>
+<div id="weatherBanner" aria-hidden="true"></div>
 <div id="blackout" aria-hidden="true"></div>
 
 <!-- SVG icon library -->
@@ -1888,6 +2024,24 @@
       <rect x="9.9" y="10.4" width="4.2" height="5.2" rx="1.1" fill="#ffe082" stroke="#78350f" stroke-width="1"/>
       <circle cx="12" cy="13" r="1.35" fill="#0e7490"/>
       <path d="M5.2 8.2a7.5 5 0 0 1 4.6-2.6" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/>
+        <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>
+      </g>
+    </symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7 15.5a4.6 4.6 0 0 1-.6-9.15A5.6 5.6 0 0 1 17.2 5 4.3 4.3 0 0 1 17 13.6c-.5.3-1.1.5-1.7.5H8.2c-.4 0-.8-.2-1.2-.6Z" opacity=".92"/>
+      <path fill="#ffd83d" d="M12.8 12.6 9.4 18h2.4l-1.1 3.6 4-5.6h-2.5l1.3-3.4Z"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6.5 18.5a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 17.6 8 4.6 4.6 0 0 1 17 18.5Z"/>
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M2.5 12.5h14a3 3 0 1 1-3 3M4 17h6"/>
+      </g>
     </symbol>
     <!-- 磁鐵俠：紅白 U 形磁鐵 -->
     <symbol id="char-magnet" viewBox="0 0 120 120">
@@ -2090,6 +2244,7 @@
     <small>六上自然・南一第四單元「奇妙的電磁世界」</small>
   </div>
   <span class="scene-badge" id="sceneBadge" title="目前場景：隨關卡變化"></span>
+  <span class="weather-badge" id="weatherBadge" title="目前天氣：每隔幾關變化，雙方都受影響"></span>
   <span class="event-chip" id="eventChip" hidden></span>
   <div class="spacer"></div>
   <button class="icon-btn" id="restartBtn" type="button" aria-label="重新開始">重新開始</button>
@@ -2117,7 +2272,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>
-        <div><b>連擊進化・道具・絕招・召喚獸・逆轉</b><span>連對角色進化、抽道具卡；集滿能量放絕招，集滿召喚值叫召喚獸；血量低有逆轉絕招。</span></div>
+        <div><b>連擊進化・道具・絕招・召喚獸・逆轉</b><span>連對角色進化、抽道具卡；集滿能量放絕招，集滿召喚值叫召喚獸；血量低有逆轉絕招。角色會用科學梗溫和互嗆，贏家跳勝利舞。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
@@ -2125,7 +2280,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>神秘寶箱・單側事件・場景・獲勝方式</b><span>寶箱與突發事件只掉一側。闖 10 關開門或 KO 對手獲勝。4 隻角色一開始全開放，贏家角色升級、絕招變強。</span></div>
+        <div><b>神秘寶箱・天氣・獲勝方式</b><span>寶箱與事件只掉一側；天氣每隔幾關變、雙方都受影響：雷雨攻擊+4 但答題限時 25 秒、磁暴召喚值+2、陰天攻擊-3 答對回血、強風選項晃動。闖 10 關開門或 KO 獲勝。</span></div>
       </div>
     </div>
     <div class="progress-row" id="progressRow"></div>
@@ -2140,7 +2295,16 @@
 <!-- victory -->
 <div class="overlay" id="victory" hidden>
   <div class="sheet">
-    <div class="win-char" id="winChar" aria-hidden="true"></div>
+    <div class="win-stage">
+      <div class="win-wrap">
+        <div class="win-bubble" id="winBubble"></div>
+        <div class="win-char" id="winChar" aria-hidden="true"></div>
+      </div>
+      <div class="lose-wrap">
+        <div class="lose-bubble" id="loseBubble"></div>
+        <div class="lose-char" id="loseChar" aria-hidden="true"></div>
+      </div>
+    </div>
     <h2 class="win-name" id="winName">紅組獲勝！</h2>
     <p class="win-sub" id="winSub"></p>
     <div class="progress-box" id="progressBox"></div>
@@ -2901,6 +3065,54 @@
     tone(1047, 0.7, "sine", 0.1, 0.15, 0.5, 523);
     noiseHit(0.7, 0, 0.1, 0, 700, 1.2, "bandpass", 3600);
   };
+  /* gentle cartoon-voice chirps for taunt bubbles (no real voice, just blips) */
+  sfx.taunt = function(side, mood){
+    var pan = panOf(side), base = (sideId(side) === "blue" ? 640 : 520) * pitchOf(side);
+    var pat = mood === "tease" ? [1.2, 1, 1.2, 1.05]
+            : mood === "big" ? [1, 1.33, 1.6, 2]
+            : mood === "sad" ? [1.1, 0.95, 0.85]
+            : [1, 1.25, 1.5];
+    pat.forEach(function(m, i){
+      tone(base * m, 0.085, "square", 0.06 + i * 0.085, 0.042, pan, base * m * 1.12);
+    });
+  };
+  sfx.firework = function(pan){
+    thump(0, 0.22, pan || 0, 150, 45);
+    noiseHit(0.5, 0.02, 0.16, pan || 0, 2600, 0.8, "bandpass", 700);
+    [0.12, 0.24, 0.38].forEach(function(t, i){
+      noiseHit(0.09, t, 0.07, (pan || 0) + (i - 1) * 0.2, 5200, 2.4, "bandpass");
+    });
+  };
+  /* weather change + soft ambient cues */
+  sfx.weather = function(id){
+    if (id === "thunder"){
+      noiseHit(1.1, 0, 0.20, 0, 220, 0.7, "lowpass", 70);
+      noiseHit(0.25, 0.05, 0.16, 0, 4200, 1, "highpass", 1200);
+      noiseHit(1.4, 0.15, 0.05, 0, 5200, 0.6, "highpass");
+      thump(0.1, 0.26, 0, 120, 38);
+    } else if (id === "magnetic"){
+      [440, 554, 659, 880].forEach(function(f, i){
+        tone(f, 0.5, "sine", i * 0.13, 0.11, i % 2 ? 0.4 : -0.4, f * 1.5);
+      });
+      noiseHit(0.8, 0, 0.07, 0, 900, 1.4, "bandpass", 3200);
+    } else if (id === "cloudy"){
+      [523, 466, 392].forEach(function(f, i){ tone(f, 0.42, "triangle", i * 0.16, 0.12, 0); });
+      noiseHit(0.7, 0, 0.05, 0, 600, 0.8, "lowpass", 240);
+    } else if (id === "wind"){
+      noiseHit(1.5, 0, 0.14, -0.4, 500, 1.1, "bandpass", 1900);
+      noiseHit(1.3, 0.35, 0.11, 0.4, 1600, 1.1, "bandpass", 420);
+    } else { /* sunny */
+      [659, 784, 1047, 1319].forEach(function(f, i){ tone(f, 0.32, "triangle", i * 0.11, 0.14, 0); });
+      noiseHit(0.5, 0.1, 0.05, 0, 6000, 2, "bandpass", 8200);
+    }
+  };
+  sfx.thunderRumble = function(){
+    noiseHit(1.3, 0, 0.10, (Math.random() - 0.5) * 0.8, 180, 0.7, "lowpass", 60);
+    thump(0.15, 0.12, 0, 100, 36);
+  };
+  sfx.windGust = function(){
+    noiseHit(1.6, 0, 0.07, (Math.random() - 0.5), 600, 1.2, "bandpass", 1700);
+  };
   /* unlock audio on the very first interaction (browser autoplay rule),
      and give every enabled button a short tactile click */
   document.addEventListener("pointerdown", function(ev){
@@ -3014,7 +3226,10 @@
     betBtn.setAttribute("aria-pressed", "false");
     var betHint = el("span", "bet-hint", "答題前押注：第一答答對 <b>+100 分</b>，答錯 <b>-50 分</b>");
     betBar.appendChild(betBtn); betBar.appendChild(betHint);
-    quiz.appendChild(question); quiz.appendChild(lockBanner); quiz.appendChild(betBar); quiz.appendChild(options);
+    var qTimer = el("div", "q-timer",
+      icon("bolt") + '<span class="qt-label">雷雨限時</span>' +
+      '<span class="qt-bar"><i></i></span><span class="qt-num">25 秒</span>');
+    quiz.appendChild(question); quiz.appendChild(qTimer); quiz.appendChild(lockBanner); quiz.appendChild(betBar); quiz.appendChild(options);
     play.appendChild(quiz);
 
     var match = el("div", "match");
@@ -3040,6 +3255,9 @@
 
     var koBadge = el("div", "ko-badge", "KO");
     p.appendChild(koBadge);
+    var tauntBubble = el("div", "taunt-bubble");
+    tauntBubble.setAttribute("aria-hidden", "true");
+    p.appendChild(tauntBubble);
     var toast = el("div", "toast");
     toast.setAttribute("role", "status");
     p.appendChild(toast);
@@ -3061,6 +3279,8 @@
       combo:combo, koBadge:koBadge,
       pipEls:pipEls, pipFills:pipFills, ultBtn:ultBtn, ultName:$(".ult-name", ultBtn), summonBtn:summonBtn,
       itemsBox:itemsBox, evoBadge:evoBadge, shieldBadge:shieldBadge, doubleBadge:doubleBadge, superBadge:superBadge,
+      tauntBubble:tauntBubble, qTimer:qTimer,
+      qTimerFill:$(".qt-bar i", qTimer), qTimerNum:$(".qt-num", qTimer),
       freezeOverlay:freezeOverlay, freezeLabel:$(".fz-label", freezeOverlay),
       freezeCount:$(".fz-count", freezeOverlay)
     };
@@ -3145,6 +3365,7 @@
     eventPending = false; nextEventAt = 3; lastEventId = null; eventCount = 0;
     treasureActive = false; treasureSide = null; blackoutSide = null; updateEventChip();
     currentScene = "lab"; document.body.dataset.scene = "lab"; renderSceneBadge();
+    resetWeather();
     $("#fxLayer").innerHTML = "";
     $("#ultFx").innerHTML = "";
     summonSide = null;
@@ -3206,7 +3427,9 @@
       }
       side.cards = shuffle(PASSWORD.split("").map(function(ch, i){ return { ch:ch, idx:i }; }));
       side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash", "event-shake", "event-target", "side-blackout");
-      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3", "heal-glow", "evo-1", "evo-2", "evolving", "devolving");
+      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3", "heal-glow", "evo-1", "evo-2", "evolving", "devolving", "victory-dance");
+      hideTaunt(side);
+      side.qTimerStage = null; side.qTimeLeft = THUNDER_SECONDS;
       side.el.koBadge.classList.remove("show");
       side.el.lock.classList.remove("open");
       side.el.lock.innerHTML = icon("lock");
@@ -3549,6 +3772,7 @@
       leftBtn.classList.add("wrong");
       rightBtn.classList.add("wrong");
       sfx.wrong(side);
+      speakTaunt(opponent(side), "wrong");
       selfDamage(side, 3);
       setTimeout(function(){
         leftBtn.classList.remove("wrong");
@@ -3564,8 +3788,10 @@
     renderKeys(side, justIdx);
     renderPassword(side, justIdx);
     sfx.key(side);
-    gainSummon(side, 1);
-    registerEvoCorrect(side);
+    gainSummon(side, weatherSummonAmt());
+    var matchEvolved = registerEvoCorrect(side);
+    weatherCorrectHeal(side);
+    speakTaunt(side, matchEvolved ? "evolve" : "correct");
     showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
     noteStageCleared(side);
     setTimeout(function(){
@@ -3609,6 +3835,133 @@
   }
   function hideToast(side){ side.el.toast.classList.remove("show"); }
 
+  /* ---------- gentle taunts: science jokes only, bubble on the speaker's side ---------- */
+  var TAUNTS = {
+    opening: [
+      "準備好了嗎？我的磁針指向勝利！",
+      "電池裝好了，電流全開！",
+      "線圈繞好了，就等通電啦！",
+      "指北針說：往勝利的方向前進！"
+    ],
+    correct: [
+      "你的磁力還不夠，迴紋針都吸不起來！",
+      "小心，我要通電了，燈泡要亮了！",
+      "電流通過！這一擊有電到喔！",
+      "我的線圈轉起來了，磁力全開！",
+      "電池串聯起來，力量加倍啦！"
+    ],
+    wrong: [
+      "短路了嗎？再想想！",
+      "電路好像沒接通喔，深呼吸再試一次！",
+      "磁針晃了一下，穩住、穩住！",
+      "燈泡沒亮？檢查一下線路吧！",
+      "別急，換個想法，電流就通了！"
+    ],
+    streak: [
+      "連續通電！我的燈泡越來越亮！",
+      "磁力一直加，迴紋針排隊被吸過來！",
+      "電流停不下來，這就是連擊的力量！",
+      "線圈越繞越多圈，磁性越來越強！"
+    ],
+    evolve: [
+      "進化啦！我的磁場變大了！",
+      "電壓升級！看我的新造型！",
+      "線圈進化完成，磁力大爆發！",
+      "我變強了，燈泡都比我還亮！"
+    ],
+    summon: [
+      "出來吧，{beast}！一起通電攻擊！",
+      "{beast}登場！磁力全開！",
+      "召喚{beast}！讓電流飛起來！",
+      "{beast}，就是現在，發動攻擊！"
+    ],
+    ult: [
+      "絕招來了，小心閃電！",
+      "能量滿格，電磁大爆發！",
+      "這一擊像打雷一樣響喔！",
+      "磁場全開，接招吧！"
+    ],
+    comeback: [
+      "還沒結束！超導體逆轉開始！",
+      "電池快沒電？不，我還能充電！",
+      "磁暴逆轉，這次換我了！",
+      "電流倒轉，逆轉絕招發動！"
+    ],
+    victory: [
+      "勝利舞跳起來，電流也跟著跳！",
+      "燈泡全亮，我們贏啦！",
+      "磁力冠軍就是我！",
+      "通電成功，勝利到手！"
+    ],
+    lose: [
+      "下次我會贏回來！",
+      "我把電池充滿電，下次再來！",
+      "磁力還要再練練，下次見！",
+      "這次電流差一點，下次換我亮！"
+    ]
+  };
+  var tauntBags = {}, tauntLast = {}, tauntTimers = {}, tauntLastAt = {};
+  function pickTauntLine(cat){
+    var lines = TAUNTS[cat] || TAUNTS.correct;
+    if (!tauntBags[cat] || !tauntBags[cat].length){
+      tauntBags[cat] = shuffle(lines.slice());
+      /* never repeat the same line twice in a row across bag refills */
+      if (lines.length > 1 && tauntBags[cat][tauntBags[cat].length - 1] === tauntLast[cat]){
+        var t = tauntBags[cat][0];
+        tauntBags[cat][0] = tauntBags[cat][tauntBags[cat].length - 1];
+        tauntBags[cat][tauntBags[cat].length - 1] = t;
+      }
+    }
+    var line = tauntBags[cat].pop();
+    tauntLast[cat] = line;
+    return line;
+  }
+  function hideTaunt(side){
+    if (side.el && side.el.tauntBubble) side.el.tauntBubble.classList.remove("show");
+    clearTimeout(tauntTimers[side.id]);
+  }
+  /* priority lines always speak; everyday lines have a short cooldown per speaker */
+  var TAUNT_PRIORITY = { evolve:1, summon:1, comeback:1, victory:1, lose:1, opening:1 };
+  function speakTaunt(side, cat, fill){
+    if (!side || !side.el || !side.el.tauntBubble) return null;
+    var now = performance.now();
+    var key = side.id + ":" + cat;
+    if (!TAUNT_PRIORITY[cat] && now - (tauntLastAt[key] || -9999) < 1500) return null;
+    tauntLastAt[key] = now;
+    var line = pickTauntLine(cat);
+    if (fill) line = line.replace("{beast}", fill);
+    showTauntBubble(side, line);
+    sfx.taunt(side, cat === "wrong" ? "tease" : cat === "lose" ? "sad"
+      : (cat === "evolve" || cat === "summon" || cat === "comeback" || cat === "victory") ? "big" : "up");
+    return line;
+  }
+  function showTauntBubble(side, line){
+    var bubble = side.el.tauntBubble, panel = side.el.panel;
+    bubble.textContent = line;
+    bubble.classList.remove("below");
+    bubble.classList.add("show");
+    /* anchor next to this side's avatar, clamped inside its own panel;
+       above the fighter if there is room, otherwise just below it.
+       pointer-events:none, so it never blocks the question or buttons. */
+    var pr = panel.getBoundingClientRect();
+    var fr = side.el.fighter.getBoundingClientRect();
+    var ar = side.el.avatar.getBoundingClientRect();
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var left = (ar.left - pr.left) + ar.width * 0.35;
+    left = Math.max(8, Math.min(left, pr.width - bw - 8));
+    var top = (fr.top - pr.top) - bh - 10;
+    if (top < 6){
+      bubble.classList.add("below");
+      top = (fr.bottom - pr.top) + 10;
+    }
+    bubble.style.left = left + "px";
+    bubble.style.top = top + "px";
+    clearTimeout(tauntTimers[side.id]);
+    tauntTimers[side.id] = setTimeout(function(){
+      bubble.classList.remove("show");
+    }, 2300);
+  }
+
 
   /* ---------- battle ---------- */
   function centerOf(elm){
@@ -3639,6 +3992,7 @@
   }
   function applyDamage(target, dmg, fxColor, isSelf){
     if (gameOver) return;
+    dmg = weatherDamage(dmg, isSelf);
     if (!isSelf && dmg > 0 && target.shield){
       target.shield = false;
       renderStatus(target);
@@ -3904,6 +4258,7 @@
     side.energy = 0;
     renderAction(side);
     sfx.ult(side);
+    speakTaunt(side, "ult");
     ultFx(side);
     var opp = opponent(side);
     var gen = gameGen;
@@ -3953,7 +4308,7 @@
   function registerEvoCorrect(side){
     side.evoStreak = (side.evoStreak || 0) + 1;
     var target = side.evoStreak >= 6 ? 2 : side.evoStreak >= 3 ? 1 : (side.evo || 0);
-    if (target <= (side.evo || 0)) return;
+    if (target <= (side.evo || 0)) return false;
     side.evo = target;
     renderEvo(side);
     sfx.evolve(side);
@@ -3970,6 +4325,7 @@
       "", "#ffd83d", "clamp(21px,3.2vw,36px)");
     showToast(side, "角色<b>" + evoLabel(side) + "</b>！變大變帥，攻擊 +" + evoAttackBonus(side) +
       (side.evo >= 2 ? "" : "，再連對 3 題進化二階"), 2600);
+    return true;
   }
   function registerEvoWrong(side){
     if ((side.evo || 0) <= 0){ side.evoStreak = 0; return; }
@@ -4031,6 +4387,7 @@
     summonSide = side; /* pause only the caster during the fx; opponent keeps answering */
     sides.forEach(function(x){ renderAction(x); renderBet(x); });
     sfx.comeback(side);
+    speakTaunt(side, "comeback");
     comebackFx(side);
     healSide(side, COMEBACK_HEAL);
     var opp = opponent(side);
@@ -4253,6 +4610,10 @@
     if (before >= SUMMON_NEED) return;
     side.summonVal = Math.min(SUMMON_NEED, before + amt);
     renderSummon(side);
+    if (amt > 1 && running && !gameOver){
+      var mc = centerOf(side.el.avatar);
+      floatText(mc.x, mc.y - 98, "磁暴天氣・召喚值 +" + amt + "！", "", "#c9bcff", "clamp(17px,2.4vw,27px)");
+    }
     if (side.summonVal >= SUMMON_NEED && running && !gameOver){
       sfx.summonReady(side);
       var gen = gameGen;
@@ -4371,6 +4732,7 @@
     startSummonCooldown(side);
     sides.forEach(function(s){ renderAction(s); renderBet(s); });
     sfx.summon(side, beast.id);
+    speakTaunt(side, "summon", beast.name);
     var opp = opponent(side);
     var fx = $("#summonFx");
     fx.className = "side-" + side.cls;
@@ -4536,12 +4898,14 @@
       side.bet = false;
       side.combo += 1;
       renderCombo(side);
-      registerEvoCorrect(side);
+      var evolved = registerEvoCorrect(side);
       sfx.correct(side.combo, side);
       sfx.key(side);
       if (side.combo >= 2) sfx.flame(side, side.combo);
       gainEnergy(side, 1);
-      gainSummon(side, 1);
+      gainSummon(side, weatherSummonAmt());
+      weatherCorrectHeal(side);
+      speakTaunt(side, evolved ? "evolve" : side.combo >= 4 ? "streak" : "correct");
       if (betWon){
         sfx.betWin(side);
         var bc = centerOf(side.el.avatar);
@@ -4602,6 +4966,7 @@
       }
       syncQuestionTag(side);
       sfx.wrong(side);
+      speakTaunt(opponent(side), "wrong");
       startPenaltyLock(side, !exhausted, exhausted
         ? "2 次都錯！正解是綠色那個，馬上換新題"
         : "鎖定 3 秒不能答・對方答對就搶攻換題・還剩 1 次機會");
@@ -4712,6 +5077,223 @@
     clearTimeout(sceneBannerTimer);
     sceneBannerTimer = setTimeout(function(){ banner.classList.remove("show"); }, 2100);
   }
+
+  /* ---------- weather system: changes every few stages, both sides affected ---------- */
+  var THUNDER_SECONDS = 25;
+  var WEATHERS = [
+    { id:"sunny",    name:"晴天",     icon:"sun",     color:"#ffc93c",
+      short:"正常", banner:"晴天：一切正常，安心答題" },
+    { id:"thunder",  name:"雷雨",     icon:"storm",   color:"#7db4ff",
+      short:"攻擊+4・限時" + THUNDER_SECONDS + "秒",
+      banner:"雷雨：雙方攻擊+4，答題限時 " + THUNDER_SECONDS + " 秒" },
+    { id:"magnetic", name:"磁暴天氣", icon:"magnet",  color:"#b18cff",
+      short:"答對召喚值+2", banner:"磁暴天氣：答對召喚值+2，磁力大爆發" },
+    { id:"cloudy",   name:"陰天省電", icon:"cloud",   color:"#aebadd",
+      short:"攻擊-3・答對回血+4", banner:"陰天省電：雙方攻擊-3，答對回血+4" },
+    { id:"wind",     name:"強風",     icon:"wind",    color:"#ffb066",
+      short:"選項晃動", banner:"強風：選項被風吹得晃動，看清楚再點" }
+  ];
+  var weather = WEATHERS[0];
+  var weatherBag = [], nextWeatherAt = 5, weatherPending = false;
+  var weatherBannerTimer = null, nextAmbientAt = 0;
+  function weatherById(id){
+    for (var i = 0; i < WEATHERS.length; i++) if (WEATHERS[i].id === id) return WEATHERS[i];
+    return WEATHERS[0];
+  }
+  function renderWeatherBadge(){
+    var badge = $("#weatherBadge");
+    if (!badge) return;
+    badge.innerHTML = icon(weather.icon) + "天氣・" + weather.name + "：" + weather.short;
+    badge.title = "目前天氣：" + weather.banner + "（每隔幾關變化，雙方都受影響）";
+    badge.setAttribute("aria-label", badge.title);
+  }
+  function buildWeatherLayer(){
+    var layer = $("#weatherLayer");
+    if (!layer) return;
+    layer.innerHTML = "";
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function add(cls, css){
+      var n = el("i", cls);
+      if (css) n.style.cssText = css;
+      layer.appendChild(n);
+      return n;
+    }
+    if (weather.id === "sunny"){
+      add("wx-rays"); add("wx-sun");
+    } else if (weather.id === "thunder"){
+      if (!reduced){
+        add("wx-flash");
+        var bolt = add("wx-bolt", "left:13%");
+        bolt.innerHTML = '<svg aria-hidden="true"><use href="#i-bolt"/></svg>';
+        for (var i = 0; i < 44; i++){
+          add("wx-drop",
+            "left:" + (Math.random() * 102) + "%;" +
+            "animation-duration:" + (0.55 + Math.random() * 0.4) + "s;" +
+            "animation-delay:-" + (Math.random() * 1.2) + "s;" +
+            "opacity:" + (0.35 + Math.random() * 0.45));
+        }
+      } else add("wx-dim");
+    } else if (weather.id === "magnetic"){
+      add("wx-aurora");
+      if (!reduced){
+        for (var r = 0; r < 5; r++){
+          var size = 90 + Math.random() * 110;
+          add("wx-ring",
+            "left:" + (8 + Math.random() * 84) + "%;top:" + (10 + Math.random() * 55) + "%;" +
+            "width:" + size + "px;height:" + size + "px;" +
+            "margin:" + (-size / 2) + "px 0 0 " + (-size / 2) + "px;" +
+            "animation-delay:-" + (Math.random() * 3.4) + "s");
+        }
+      }
+    } else if (weather.id === "cloudy"){
+      add("wx-dim");
+      for (var c = 0; c < 4; c++){
+        add("wx-cloud",
+          "top:" + (1 + c * 4.5) + "%;width:" + (220 + Math.random() * 170) + "px;" +
+          "animation-duration:" + (46 + Math.random() * 26) + "s;" +
+          "animation-delay:-" + (Math.random() * 50) + "s");
+      }
+    } else if (weather.id === "wind" && !reduced){
+      for (var w = 0; w < 18; w++){
+        add("wx-streak",
+          "top:" + (5 + Math.random() * 88) + "%;width:" + (70 + Math.random() * 90) + "px;" +
+          "animation-duration:" + (2.2 + Math.random() * 1.7) + "s;" +
+          "animation-delay:-" + (Math.random() * 3.5) + "s;" +
+          "opacity:" + (0.4 + Math.random() * 0.6));
+      }
+    }
+  }
+  function setWeather(id, announce){
+    weather = weatherById(id);
+    document.body.dataset.weather = weather.id;
+    renderWeatherBadge();
+    buildWeatherLayer();
+    nextAmbientAt = performance.now() + 6000 + Math.random() * 5000;
+    sides.forEach(function(side){
+      side.qTimerStage = null;
+      side.qTimeLeft = THUNDER_SECONDS;
+      renderQTimer(side);
+    });
+    if (announce && running && !gameOver){
+      var banner = $("#weatherBanner");
+      banner.textContent = "天氣變化：" + weather.banner + "！";
+      banner.style.setProperty("--wx", weather.color);
+      banner.classList.add("show");
+      sfx.weather(weather.id);
+      clearTimeout(weatherBannerTimer);
+      weatherBannerTimer = setTimeout(function(){ banner.classList.remove("show"); }, 2700);
+    }
+  }
+  function resetWeather(){
+    weatherBag = []; nextWeatherAt = 5; weatherPending = false;
+    clearTimeout(weatherBannerTimer);
+    var banner = $("#weatherBanner");
+    if (banner) banner.classList.remove("show");
+    setWeather("sunny", false);
+  }
+  function pickNextWeather(){
+    if (!weatherBag.length)
+      weatherBag = shuffle(WEATHERS.map(function(w){ return w.id; }));
+    for (var i = weatherBag.length - 1; i >= 0; i--){
+      if (weatherBag[i] !== weather.id) return weatherBag.splice(i, 1)[0];
+    }
+    weatherBag = shuffle(WEATHERS.map(function(w){ return w.id; })
+      .filter(function(id){ return id !== weather.id; }));
+    return weatherBag.pop();
+  }
+  function scheduleWeatherChange(delay){
+    var gen = gameGen;
+    setTimeout(function(){
+      if (gen !== gameGen) return;
+      if (!running || gameOver){ weatherPending = false; return; }
+      var doorPhase = sides.some(function(x){ return x.phase !== "quiz" || x.level >= 10; });
+      if (mini || eventSide || summonSide || doorPhase){
+        scheduleWeatherChange(750);
+        return;
+      }
+      weatherPending = false;
+      setWeather(pickNextWeather(), true);
+    }, delay);
+  }
+  /* called from noteStageCleared: first change at 5 combined clears, then every 4
+     (offset from mini-games on even counts and events at 3,7,11 so they don't collide) */
+  function noteWeatherMilestone(doorPhase){
+    if (clearedTotal < nextWeatherAt) return;
+    if (doorPhase){ nextWeatherAt = clearedTotal + 3; return; }
+    nextWeatherAt += 4;
+    if (!weatherPending){
+      weatherPending = true;
+      scheduleWeatherChange(1200);
+    }
+  }
+  /* weather damage modifier: applies to damage dealt to the opponent, both sides */
+  function weatherDamage(dmg, isSelf){
+    if (isSelf || dmg <= 0) return dmg;
+    if (weather.id === "thunder") return dmg + 4;
+    if (weather.id === "cloudy") return Math.max(1, dmg - 3);
+    return dmg;
+  }
+  function weatherSummonAmt(){ return weather.id === "magnetic" ? 2 : 1; }
+  function weatherCorrectHeal(side){
+    if (weather.id !== "cloudy" || gameOver || side.hp >= MAX_HP) return;
+    var real = Math.min(4, MAX_HP - side.hp);
+    side.hp += real;
+    renderHP(side);
+    var c = centerOf(side.el.avatar);
+    floatText(c.x, c.y - 98, "+" + real + " HP 省電回血", "", "#2ee59d", "clamp(17px,2.4vw,27px)");
+  }
+  /* thunderstorm countdown: pauses while that side cannot answer;
+     timeout only swaps the question and clears the combo, no HP loss */
+  function renderQTimer(side){
+    if (!side.el || !side.el.qTimer) return;
+    var stage = side.stages && side.stages[side.level];
+    var show = weather.id === "thunder" && running && !gameOver &&
+      side.phase === "quiz" && stage && stage.type === "mc";
+    side.el.qTimer.classList.toggle("show", !!show);
+    if (!show) return;
+    var left = Math.max(0, side.qTimeLeft == null ? THUNDER_SECONDS : side.qTimeLeft);
+    side.el.qTimerFill.style.width = (left / THUNDER_SECONDS * 100) + "%";
+    side.el.qTimerNum.textContent = Math.ceil(left) + " 秒";
+    side.el.qTimer.classList.toggle("urgent", left <= 6);
+  }
+  function timeoutQuestion(side){
+    side.combo = 0;
+    renderCombo(side);
+    showToast(side, "雷雨限時到！換新題，連擊歸零（不扣血）", 2500);
+    sfx.shuffle(side);
+    speakTaunt(opponent(side), "wrong");
+    replaceQuestion(side);
+    side.qTimerStage = side.stages[side.level];
+    side.qTimeLeft = THUNDER_SECONDS;
+    renderBet(side);
+    renderQTimer(side);
+  }
+  var weatherTickAt = performance.now();
+  setInterval(function(){
+    var now = performance.now();
+    var dt = Math.min(0.5, (now - weatherTickAt) / 1000);
+    weatherTickAt = now;
+    if (running && !gameOver && !mini && now >= nextAmbientAt){
+      if (weather.id === "thunder"){ sfx.thunderRumble(); nextAmbientAt = now + 8000 + Math.random() * 6000; }
+      else if (weather.id === "wind"){ sfx.windGust(); nextAmbientAt = now + 7000 + Math.random() * 6000; }
+    }
+    sides.forEach(function(side){
+      if (weather.id !== "thunder"){ renderQTimer(side); return; }
+      var stage = side.stages && side.stages[side.level];
+      if (!stage || stage.type !== "mc" || side.phase !== "quiz"){ renderQTimer(side); return; }
+      if (side.qTimerStage !== stage){
+        side.qTimerStage = stage;
+        side.qTimeLeft = THUNDER_SECONDS;
+      } else if (running && !gameOver && !mini && !eventBlocking(side) &&
+                 !summonBlocking(side) && !isFrozen(side) && !side.locked &&
+                 !isPenaltyLocked(side)){
+        side.qTimeLeft -= dt;
+        if (side.qTimeLeft <= 0){ timeoutQuestion(side); return; }
+      }
+      renderQTimer(side);
+    });
+  }, 200);
+  setWeather("sunny", false);
 
   /* ---------- random events (comeback-weighted, never twice in a row) ---------- */
   var EVENTS = [
@@ -4978,6 +5560,7 @@
     clearedTotal += 1;
     updateScene();
     var doorPhase = sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; });
+    noteWeatherMilestone(doorPhase);
     /* random event every 4 combined clears (3,7,11,...): about every 2 questions
        per player, offset from the mini-game milestones so they never collide */
     if (clearedTotal >= nextEventAt){
@@ -5493,10 +6076,20 @@
       Array.prototype.forEach.call(s.el.match.querySelectorAll("button"), function(b){ b.disabled = true; });
     });
     side.el.panel.classList.add("winner-flash");
+    side.el.fighter.classList.add("victory-dance");
     if (method === "door") sfx.victory(side);
     else setTimeout(function(){ sfx.victory(side); }, 500);
+    var loserSide = opponent(side);
+    var winLine = speakTaunt(side, "victory") || pickTauntLine("victory");
+    var loseLine = speakTaunt(loserSide, "lose") || pickTauntLine("lose");
 
     $("#winChar").innerHTML = charSVG(side.char.id);
+    $("#loseChar").innerHTML = charSVG(loserSide.char.id);
+    var winBubble = $("#winBubble"), loseBubble = $("#loseBubble");
+    winBubble.textContent = winLine;
+    winBubble.className = "win-bubble " + side.cls;
+    loseBubble.textContent = loseLine;
+    loseBubble.className = "lose-bubble " + loserSide.cls;
     var winName = $("#winName");
     winName.textContent = side.name + "獲勝！";
     winName.className = "win-name " + side.cls;
@@ -5551,7 +6144,7 @@
     }, method === "ko" ? 1150 : 650);
   }
 
-  /* ---------- confetti ---------- */
+  /* ---------- confetti + fireworks for the victory dance ---------- */
   var confettiId = null;
   function launchConfetti(){
     var canvas = $("#confetti");
@@ -5573,6 +6166,23 @@
         color: colors[i % colors.length], circle: Math.random() < 0.3
       });
     }
+    /* firework bursts alongside the confetti */
+    var sparks = [], burstAt = [150, 750, 1400, 2100, 2900, 3700], burstIdx = 0;
+    if (reduced) burstAt = [300, 1400];
+    function burst(){
+      var cx = canvas.width * (0.14 + Math.random() * 0.72);
+      var cy = canvas.height * (0.14 + Math.random() * 0.34);
+      var color = colors[Math.floor(Math.random() * colors.length)];
+      var count = reduced ? 26 : 54;
+      for (var j = 0; j < count; j++){
+        var ang = (j / count) * Math.PI * 2 + Math.random() * 0.16;
+        var sp = (reduced ? 1.6 : 2.6) + Math.random() * 2.8;
+        sparks.push({ x:cx, y:cy, vx:Math.cos(ang) * sp, vy:Math.sin(ang) * sp,
+          life:1, decay:0.008 + Math.random() * 0.009, color:color,
+          r:1.8 + Math.random() * 2.2 });
+      }
+      sfx.firework(cx / canvas.width * 1.4 - 0.7);
+    }
     var start = performance.now();
     cancelAnimationFrame(confettiId);
     (function frame(now){
@@ -5588,7 +6198,20 @@
         else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       });
-      if (t < 5200) confettiId = requestAnimationFrame(frame);
+      while (burstIdx < burstAt.length && t >= burstAt[burstIdx]){ burst(); burstIdx++; }
+      sparks = sparks.filter(function(sp){ return sp.life > 0; });
+      sparks.forEach(function(sp){
+        sp.x += sp.vx; sp.y += sp.vy;
+        sp.vx *= 0.985; sp.vy = sp.vy * 0.985 + 0.045;
+        sp.life -= sp.decay;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.life);
+        ctx.fillStyle = sp.color;
+        ctx.shadowColor = sp.color; ctx.shadowBlur = 9;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      if (t < 5600) confettiId = requestAnimationFrame(frame);
       else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.hidden = true; }
     })(start);
   }
@@ -5747,6 +6370,11 @@
             ? "開始！道具：<b>" + side.items[0].full + "</b>"
             : "開始！", 1600);
         });
+        speakTaunt(sides[0], "opening");
+        var goGen = gameGen;
+        setTimeout(function(){
+          if (goGen === gameGen && running && !gameOver) speakTaunt(sides[1], "opening");
+        }, 550);
       }
     }
     tick();
