@@ -1908,6 +1908,220 @@
     body[data-weather="wind"] .opt:not(:disabled){ animation:none; }
     .taunt-bubble{ transition:none; }
   }
+
+  /* ---------- guard / science cards / badges / outfits ---------- */
+  html,body{ overflow-x:hidden; max-width:100%; }
+  #sceneLayer{ max-width:100vw; }
+  #sceneLayer .scene{ overflow:hidden; }
+  .panel>*:not(.toast):not(.freeze-overlay):not(.ko-badge):not(.taunt-bubble):not(.guard-btn):not(.card-pop){ position:relative; z-index:1; }
+  .panel .p-head{ z-index:6; }
+  .char-art{ --accent:#ffc93c; position:relative; display:inline-grid; place-items:center; flex:none; }
+  .char-art>svg{ grid-area:1/1; width:100% !important; height:100% !important; pointer-events:none; }
+  .char-art .cape-layer{ z-index:0; }
+  .char-art .base-layer{ z-index:1; }
+  .char-art .outfit-layer{ z-index:2; }
+  .fighter .avatar .char-art{ width:100%; height:100%; }
+  .ult-bigicon .char-art,.win-char .char-art,.lose-char .char-art{ width:100%; height:100%; }
+  .fighter .avatar{ border-color:var(--outfit,var(--team)); box-shadow:0 0 16px color-mix(in srgb, var(--outfit,var(--team)) 60%, transparent); }
+  .fighter.guarding .avatar{ border-color:#37e6ff !important; box-shadow:0 0 0 4px rgba(55,230,255,.55),0 0 34px rgba(55,230,255,.95) !important; }
+  .collection-mini{
+    margin-top:4px; display:flex; align-items:center; gap:7px; min-width:0;
+    color:#c9d2ff; font-size:12.5px; font-weight:800; line-height:1.25; white-space:nowrap;
+  }
+  .collection-mini b{ color:var(--gold); }
+  .collection-mini .cm-dots{ letter-spacing:1.5px; color:#5b6694; font-size:11px; }
+  .collection-mini .cm-dots .on{ color:var(--gold); }
+  .collection-mini .cm-last{ overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+  .guard-btn{
+    position:absolute; z-index:9; left:50%; bottom:14px; transform:translateX(-50%);
+    width:min(82%,360px); min-height:88px; padding:9px 16px 13px; border-radius:22px;
+    border:3.5px solid #a5ebff; color:#06283d;
+    background:linear-gradient(180deg,#dff7ff,#37e6ff 58%,#0e9fd8);
+    box-shadow:0 0 0 3px rgba(55,230,255,.45),0 0 42px rgba(55,230,255,.9),0 16px 34px rgba(0,0,0,.5);
+    display:none; text-align:center; touch-action:manipulation; user-select:none;
+  }
+  .guard-btn.show{ display:block; animation:guardPop .28s cubic-bezier(.2,1.6,.4,1),guardPulse .42s ease-in-out .28s infinite alternate; }
+  .guard-btn:active{ transform:translateX(-50%) scale(.96); }
+  .guard-btn .g-main{ display:flex; align-items:center; justify-content:center; gap:10px; font-size:clamp(28px,4vw,40px); font-weight:900; letter-spacing:.08em; line-height:1.1; }
+  .guard-btn .g-main svg{ font-size:1em; }
+  .guard-btn .g-sub{ display:block; margin-top:2px; font-size:clamp(12.5px,1.6vw,15px); font-weight:900; }
+  .guard-btn .g-time{ position:absolute; left:12px; right:12px; bottom:7px; height:7px; border-radius:99px; overflow:hidden; background:rgba(6,40,61,.28); }
+  .guard-btn .g-time i{ display:block; height:100%; width:100%; transform-origin:left; background:linear-gradient(90deg,#fff3a6 0 34%,#0e7490 34% 100%); }
+  .guard-btn.show .g-time i{ animation:guardDrain 1.25s linear forwards; }
+  @keyframes guardPop{ from{ transform:translateX(-50%) scale(.55); opacity:0; } }
+  @keyframes guardPulse{ from{ filter:brightness(1); } to{ filter:brightness(1.22); } }
+  @keyframes guardDrain{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+  .card-pop{
+    position:absolute; z-index:8; left:12px; bottom:104px; width:min(250px,72%);
+    padding:10px 13px; border-radius:17px; pointer-events:none; opacity:0;
+    transform:translateY(14px) rotate(-2deg); transition:opacity .22s,transform .22s;
+    background:linear-gradient(180deg,#fff7dd,#ffe9a8); color:#4a3200;
+    border:2.5px solid var(--gold-deep); box-shadow:0 14px 30px rgba(0,0,0,.48),0 0 24px rgba(255,201,60,.45);
+  }
+  .card-pop.show{ opacity:1; transform:none; }
+  .card-pop .cp-head{ display:flex; align-items:center; gap:8px; font-weight:900; font-size:17px; line-height:1.25; }
+  .card-pop .cp-head svg{ font-size:24px; color:#b45309; }
+  .card-pop .cp-new{ margin-left:auto; flex:none; padding:1px 8px; border-radius:999px; background:#12b76a; color:#fff; font-size:11.5px; }
+  .card-pop .cp-new.dup{ background:#8a6d1f; }
+  .card-pop .cp-know{ display:block; margin-top:4px; font-size:13px; font-weight:700; line-height:1.45; }
+  .card-pop .cp-prog{ display:block; margin-top:5px; font-size:12.5px; font-weight:900; color:#92400e; }
+  .outfit-box{
+    max-width:880px; margin:0 auto 9px; padding:8px 12px; border-radius:18px;
+    display:flex; align-items:center; gap:12px; text-align:left;
+    background:rgba(255,255,255,.05); border:1.5px solid var(--line);
+  }
+  .outfit-preview{ width:62px; height:62px; flex:none; display:grid; place-items:center; border-radius:15px; background:rgba(0,0,0,.28); border:2px solid var(--line); overflow:hidden; }
+  .outfit-preview .char-art{ width:58px; height:58px; }
+  .outfit-main{ flex:1; min-width:0; }
+  .outfit-title{ display:flex; align-items:baseline; gap:9px; font-weight:900; font-size:16px; line-height:1.25; }
+  .outfit-title small{ color:var(--muted); font-weight:700; font-size:12.5px; }
+  .outfit-btns{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:6px; }
+  .outfit-btn{
+    min-height:38px; padding:4px 8px; border-radius:12px; border:2px solid var(--line);
+    background:linear-gradient(180deg,#263162,#182146); color:var(--ink);
+    font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    touch-action:manipulation; user-select:none;
+  }
+  .outfit-btn:active{ transform:scale(.96); }
+  .outfit-btn .swatch{ display:inline-block; width:13px; height:13px; margin-right:5px; border-radius:50%; vertical-align:-2px; border:2px solid rgba(255,255,255,.8); }
+  .collection-details{
+    max-width:880px; margin:0 auto 9px; border-radius:16px; text-align:left;
+    background:rgba(255,201,60,.07); border:1.5px solid rgba(245,158,11,.55);
+  }
+  .collection-details summary{
+    cursor:pointer; padding:8px 14px; font-weight:900; font-size:15px; color:#ffe9a8;
+    list-style:none; text-align:center;
+  }
+  .collection-details summary::-webkit-details-marker{ display:none; }
+  .collection-details summary b{ color:var(--gold); }
+  .collection-wall{ padding:2px 12px 12px; }
+  .science-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .science-card{
+    min-width:0; padding:8px 9px; border-radius:14px; text-align:center;
+    background:rgba(0,0,0,.28); border:1.5px solid var(--line); color:var(--muted);
+  }
+  .science-card.owned{ background:linear-gradient(180deg,#fff7dd,#ffe9a8); border-color:var(--gold-deep); color:#4a3200; }
+  .science-card svg{ font-size:25px; color:#b45309; }
+  .science-card:not(.owned) svg{ color:#5b6694; filter:grayscale(1); }
+  .science-card .sc-name{ display:block; font-weight:900; font-size:15px; line-height:1.25; white-space:nowrap; }
+  .science-card .sc-know{ display:block; margin-top:3px; font-size:11.5px; font-weight:700; line-height:1.4; }
+  .science-card .sc-count{ display:inline-block; margin-top:5px; padding:0 9px; border-radius:999px; background:rgba(0,0,0,.16); font-size:11.5px; font-weight:900; }
+  .badge-wall{ display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:10px; }
+  .badge-chip{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+    border:1.5px solid var(--line); background:rgba(0,0,0,.28); color:#7783ad;
+    font-size:13.5px; font-weight:900;
+  }
+  .badge-chip.earned{ border-color:var(--gold); background:linear-gradient(180deg,#ffe082,var(--gold)); color:#241a00; box-shadow:0 0 14px rgba(255,201,60,.45); }
+  .badge-chip small{ font-size:11px; font-weight:800; opacity:.78; }
+  .collection-result{
+    margin:0 0 14px; padding:11px 14px; border-radius:17px;
+    background:rgba(255,201,60,.10); border:1.5px solid rgba(245,158,11,.6);
+    font-weight:800; line-height:1.55; font-size:15px;
+  }
+  .collection-result b{ color:var(--gold); }
+  .collection-result .badge-wall{ margin-top:8px; }
+  /* make room for outfit + collection on the select screen */
+  #startScreen h1.title{ font-size:clamp(29px,4.6vw,40px); }
+  #startScreen .subtitle{ margin-bottom:8px; }
+  .pick-slots{ margin-bottom:9px; }
+  .pick-slot{ min-height:48px; }
+  #charGrid{ margin-bottom:9px; }
+  #charGrid .char-card{ padding:9px 8px 9px; }
+  #charGrid .char-card .char-art{ width:clamp(62px,8.5vh,82px); height:clamp(62px,8.5vh,82px); }
+  #startScreen .rules{ margin-bottom:7px; }
+  #startScreen .rule{ padding:7px 11px; }
+  #startScreen .rule svg{ font-size:19px; }
+  #startScreen .rule b{ font-size:14px; line-height:1.35; }
+  #startScreen .rule span{ font-size:12px; line-height:1.38; }
+  @media (max-width:760px) and (orientation:portrait){
+    .collection-mini{ font-size:11px; margin-top:2px; gap:5px; }
+    .collection-mini .cm-last{ display:none; }
+    .guard-btn{ bottom:10px; width:min(88%,330px); min-height:78px; border-radius:19px; }
+    .card-pop{ left:8px; bottom:94px; width:min(220px,76%); padding:8px 10px; }
+    .card-pop .cp-head{ font-size:15px; }
+    .card-pop .cp-know{ font-size:12px; }
+    .outfit-box{ gap:9px; padding:7px 9px; }
+    .outfit-preview{ width:52px; height:52px; }
+    .outfit-preview .char-art{ width:49px; height:49px; }
+    .outfit-title{ font-size:14.5px; }
+    .outfit-title small{ display:none; }
+    .outfit-btns{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+    .outfit-btn{ min-height:34px; font-size:13px; padding:3px 6px; }
+    .collection-details summary{ font-size:13.5px; padding:7px 9px; }
+    .science-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .science-card .sc-know{ font-size:11px; }
+    #charGrid .char-card .char-art{ width:44px; height:44px; }
+    #startScreen h1.title{ font-size:26px; }
+    #startScreen .subtitle{ font-size:12.5px; margin-bottom:6px; }
+    .pick-slots{ margin-bottom:7px; }
+    .pick-slot{ min-height:42px; }
+    #charGrid{ gap:7px; margin-bottom:7px; }
+    #charGrid .char-card{ padding:6px 5px 6px; }
+    #charGrid .char-card .c-name{ font-size:15px; margin-top:2px; }
+    #charGrid .char-card .c-meta{ font-size:11px; margin-top:1px; }
+    .outfit-box{ margin-bottom:7px; padding:6px 8px; }
+    .outfit-preview{ width:44px; height:44px; }
+    .outfit-preview .char-art{ width:41px; height:41px; }
+    .outfit-title{ font-size:13.5px; }
+    .outfit-btns{ margin-top:4px; gap:5px; }
+    .outfit-btn{ min-height:30px; font-size:12.5px; }
+    .collection-details{ margin-bottom:7px; }
+    .collection-details summary{ font-size:12.5px; padding:6px 8px; }
+    #startScreen .progress-row{ font-size:11.5px; margin-bottom:4px; }
+    #startScreen .start-hint{ font-size:12.5px; margin-bottom:6px; }
+    #startScreen .big-btn{ min-height:46px; padding:9px 42px; font-size:21px; }
+    /* battle panels: keep all four options inside the phone viewport */
+    .panel{ gap:2px; padding:5px 9px; }
+    .keys-row{ display:none; }
+    .fighter{ padding:2px 8px 2px 4px; }
+    .fighter .avatar{ width:30px; height:30px; }
+    .fighter .f-name{ font-size:13px; }
+    .hp-bar{ height:8px; }
+    .collection-mini{ font-size:10.5px; margin-top:1px; }
+    .action-bar{ min-height:28px; }
+    .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:28px; }
+    .stat{ padding:0 9px; }
+    .stat .s-val{ font-size:14px; }
+    .pw-slot{ height:18px; font-size:12px; }
+    .question{ font-size:14.5px; line-height:1.3; }
+    .bet-hint{ display:none; }
+    .bet-btn{ min-height:27px; padding:3px 13px; font-size:12.5px; }
+    .options{ gap:5px; flex:none; height:76px; }
+    .opt{ font-size:12.5px; padding:3px 6px; min-height:0; line-height:1.25; }
+    #topbar{ flex-wrap:nowrap; gap:5px; padding:4px 8px 0; min-height:34px; }
+    #topbar .unit{ font-size:12.5px; white-space:nowrap; }
+    .scene-badge{ display:none; }
+    .weather-badge{ font-size:10.5px; padding:2px 5px; white-space:nowrap; }
+    #topbar .unit{ font-size:12px; }
+    #topbar .unit svg{ display:none; }
+    #muteLabel{ display:none; }
+    .icon-btn{ min-height:30px; padding:3px 6px; font-size:12px; white-space:nowrap; flex:none; }
+    .team-badge{ font-size:13px; padding:1px 10px 1px 7px; }
+    .level .lv-num{ font-size:14px; }
+    .energy-box{ padding:2px 5px; }
+    .pip{ height:9px; }
+    .stat .s-label{ font-size:9px; }
+    .stat .s-val{ font-size:13px; }
+    .pw-slot{ height:16px; font-size:11px; }
+    .play,.quiz{ gap:5px; }
+    .question{ font-size:13.5px; }
+    .bet-btn{ min-height:24px; font-size:12px; }
+  }
+  @media (max-height:700px) and (orientation:landscape){
+    .outfit-box{ padding:6px 10px; margin-bottom:7px; }
+    .outfit-preview{ width:48px; height:48px; }
+    .outfit-preview .char-art{ width:45px; height:45px; }
+    .outfit-btn{ min-height:32px; font-size:13px; }
+    .collection-details{ margin-bottom:7px; }
+    .collection-details summary{ padding:6px 10px; font-size:13.5px; }
+    .guard-btn{ min-height:74px; bottom:9px; }
+    .collection-mini{ font-size:11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .guard-btn.show{ animation:none; }
+    .card-pop{ transition:none; }
+  }
 </style>
 </head>
 <body data-scene="lab" data-weather="sunny">
@@ -2265,6 +2479,22 @@
       <button class="pick-slot blue" id="slot-blue" type="button"><span class="vs-chip b">藍組</span><span class="slot-name">還沒選</span><span class="slot-turn">選角中 ▶</span></button>
     </div>
     <div id="charGrid" aria-label="選擇角色，共四隻，全部開放"></div>
+    <div class="outfit-box" aria-label="自訂造型">
+      <div class="outfit-preview" id="outfitPreview" aria-hidden="true"></div>
+      <div class="outfit-main">
+        <div class="outfit-title"><span id="outfitTitle">紅組造型</span><small id="outfitHint">點按切換帽子、眼鏡、披風與顏色，戰鬥中也會顯示</small></div>
+        <div class="outfit-btns">
+          <button class="outfit-btn" type="button" data-outfit-kind="hat">帽子</button>
+          <button class="outfit-btn" type="button" data-outfit-kind="glasses">眼鏡</button>
+          <button class="outfit-btn" type="button" data-outfit-kind="cape">披風</button>
+          <button class="outfit-btn" type="button" data-outfit-kind="color">顏色</button>
+        </div>
+      </div>
+    </div>
+    <details class="collection-details" id="collectionDetails">
+      <summary id="collectionSummary">科學卡與成就徽章牆</summary>
+      <div class="collection-wall" id="collectionWall"></div>
+    </details>
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
@@ -2272,7 +2502,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>
-        <div><b>連擊進化・道具・絕招・召喚獸・逆轉</b><span>連對角色進化、抽道具卡；集滿能量放絕招，集滿召喚值叫召喚獸；血量低有逆轉絕招。角色會用科學梗溫和互嗆，贏家跳勝利舞。</span></div>
+        <div><b>大攻擊快格擋・進化・召喚・逆轉</b><span>絕招、召喚獸等大攻擊來時，被打那邊跳出大格擋鈕：快按完美格擋反彈，慢一點傷害減半。連對進化、抽道具，血量低有逆轉絕招。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
@@ -2280,7 +2510,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>神秘寶箱・天氣・獲勝方式</b><span>寶箱與事件只掉一側；天氣每隔幾關變、雙方都受影響：雷雨攻擊+4 但答題限時 25 秒、磁暴召喚值+2、陰天攻擊-3 答對回血、強風選項晃動。闖 10 關開門或 KO 獲勝。</span></div>
+        <div><b>收集科學卡・徽章・寶箱天氣</b><span>答對隨機掉科學卡，集滿 8 張回血加召喚值；首勝、連勝、召喚、逆轉、完美格擋都有徽章。寶箱事件只掉一側，天氣影響雙方；闖 10 關開門或 KO 獲勝。</span></div>
       </div>
     </div>
     <div class="progress-row" id="progressRow"></div>
@@ -2308,6 +2538,7 @@
     <h2 class="win-name" id="winName">紅組獲勝！</h2>
     <p class="win-sub" id="winSub"></p>
     <div class="progress-box" id="progressBox"></div>
+    <div class="collection-result" id="collectionResult"></div>
     <div class="result" id="resultBox"></div>
     <button class="big-btn" id="againBtn" type="button">再玩一次</button>
   </div>
@@ -2562,6 +2793,130 @@
     { id:"peek",   name:"偷看",     full:"偷看（正確答案閃爍提示）", icon:"eye"    }
   ];
   function charSVG(id){ return '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#char-' + id + '"/></svg>'; }
+
+  /* ---------- outfits / science cards / achievement badges ---------- */
+  var OUTFIT_COLORS = [
+    { id:"red", name:"紅色", value:"#ff4d5e" },
+    { id:"blue", name:"藍色", value:"#3d9bff" },
+    { id:"gold", name:"金色", value:"#ffc93c" },
+    { id:"purple", name:"紫色", value:"#b18cff" },
+    { id:"teal", name:"青色", value:"#2ee6c8" },
+    { id:"pink", name:"粉色", value:"#ff7ac8" },
+    { id:"green", name:"綠色", value:"#2ee59d" }
+  ];
+  var OUTFIT_OPTIONS = {
+    hat: [
+      { id:"none", name:"無帽子" },
+      { id:"cap", name:"棒球帽" },
+      { id:"bow", name:"蝴蝶結" },
+      { id:"wizard", name:"巫師帽" },
+      { id:"crown", name:"皇冠", lock:"贏一場解鎖皇冠" }
+    ],
+    glasses: [
+      { id:"none", name:"無眼鏡" },
+      { id:"round", name:"圓眼鏡" },
+      { id:"shades", name:"墨鏡" },
+      { id:"star", name:"星星眼鏡", lock:"集滿一套科學卡解鎖星星眼鏡" }
+    ],
+    cape: [
+      { id:"none", name:"無披風" },
+      { id:"classic", name:"披風" },
+      { id:"gold", name:"金披風", lock:"累計贏三場解鎖金披風" }
+    ],
+    color: OUTFIT_COLORS
+  };
+  var SCIENCE_CARDS = [
+    { id:"magnet", name:"磁鐵卡", icon:"magnet", know:"磁鐵有 N、S 兩極，同極相斥、異極相吸。" },
+    { id:"coil", name:"線圈卡", icon:"plug", know:"通電的線圈會產生磁性，圈數越多磁力越強。" },
+    { id:"compass", name:"指北針卡", icon:"compass", know:"磁針受地磁影響，靜止時指向南北。" },
+    { id:"generator", name:"發電機卡", icon:"bolt", know:"發電機把動能變成電能，轉越快燈越亮。" },
+    { id:"electromagnet", name:"電磁鐵卡", icon:"battery", know:"電磁鐵通電才有磁性，斷電磁性就消失。" },
+    { id:"motor", name:"馬達卡", icon:"flame", know:"馬達把電能變成動能，讓電風扇轉起來。" },
+    { id:"battery", name:"電池卡", icon:"battery", know:"電池串聯電流變大，電磁鐵磁力會增強。" },
+    { id:"maglev", name:"磁浮列車卡", icon:"gem", know:"磁浮列車利用同極相斥，浮在軌道上行駛。" }
+  ];
+  var BADGES = [
+    { id:"firstWin", name:"首勝", desc:"贏一場", icon:"bolt" },
+    { id:"winStreak", name:"連勝王", desc:"同一組連贏三場", icon:"flame" },
+    { id:"summonMaster", name:"召喚大師", desc:"累計召喚五次", icon:"magnet" },
+    { id:"comeback", name:"逆轉成功", desc:"用逆轉絕招後獲勝", icon:"bolt" },
+    { id:"perfectBlock", name:"完美格擋", desc:"快速格擋大攻擊", icon:"shield" },
+    { id:"guardMaster", name:"格擋高手", desc:"成功格擋五次", icon:"shield" },
+    { id:"collector", name:"科學收藏家", desc:"集滿一套科學卡", icon:"gem" },
+    { id:"comboMaster", name:"連對高手", desc:"單場連對六題", icon:"flame" }
+  ];
+  function defaultOutfits(){
+    return {
+      red:{ hat:"cap", glasses:"none", cape:"classic", color:"red" },
+      blue:{ hat:"none", glasses:"round", cape:"classic", color:"blue" }
+    };
+  }
+  function outfitColorValue(id){
+    for (var i = 0; i < OUTFIT_COLORS.length; i++)
+      if (OUTFIT_COLORS[i].id === id) return OUTFIT_COLORS[i].value;
+    return "#ffc93c";
+  }
+  function outfitSVG(outfit){
+    var accent = outfitColorValue(outfit.color);
+    var cape = "", top = "";
+    if (outfit.cape && outfit.cape !== "none"){
+      var capeColor = outfit.cape === "gold" ? "#f5b301" : accent;
+      cape = '<svg class="cape-layer" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<path d="M42 40 Q8 66 14 114 Q38 102 50 76 L50 44 Z" fill="' + capeColor + '" opacity=".96"/>' +
+        '<path d="M78 40 Q112 66 106 114 Q82 102 70 76 L70 44 Z" fill="' + capeColor + '" opacity=".96"/>' +
+        '<circle cx="60" cy="46" r="6" fill="#ffe082" stroke="#92400e" stroke-width="2"/></svg>';
+    }
+    if (outfit.hat === "cap"){
+      top += '<path d="M34 34 Q38 12 60 12 Q82 12 86 34 Z" fill="' + accent + '"/>' +
+        '<path d="M28 34 Q60 25 98 34 Q100 42 88 42 L34 42 Q24 40 28 34Z" fill="' + accent + '"/>' +
+        '<circle cx="60" cy="13" r="5" fill="#fff"/>';
+    } else if (outfit.hat === "bow"){
+      top += '<path d="M60 24 L34 10 Q28 28 42 36 Z M60 24 L86 10 Q92 28 78 36 Z" fill="' + accent + '"/>' +
+        '<circle cx="60" cy="25" r="8" fill="#ffe082" stroke="#92400e" stroke-width="2"/>';
+    } else if (outfit.hat === "wizard"){
+      top += '<path d="M60 2 L86 42 L34 42 Z" fill="' + accent + '"/>' +
+        '<ellipse cx="60" cy="43" rx="36" ry="8" fill="' + accent + '"/>' +
+        '<path d="M54 22 l2.5 5 5.5.8 -4 3.9 1 5.5 -5-2.6 -5 2.6 1-5.5 -4-3.9 5.5-.8Z" fill="#ffe082"/>';
+    } else if (outfit.hat === "crown"){
+      top += '<path d="M34 38 L30 14 L48 27 L60 8 L72 27 L90 14 L86 38 Z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<circle cx="45" cy="32" r="3.5" fill="#ff4d5e"/><circle cx="60" cy="30" r="4" fill="#3d9bff"/><circle cx="75" cy="32" r="3.5" fill="#2ee59d"/>';
+    }
+    if (outfit.glasses === "round"){
+      top += '<g fill="rgba(190,240,255,.20)" stroke="' + accent + '" stroke-width="4">' +
+        '<circle cx="47" cy="62" r="13"/><circle cx="73" cy="62" r="13"/></g>' +
+        '<path d="M60 60 h0 M34 58 L22 52 M86 58 L98 52" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/>';
+    } else if (outfit.glasses === "shades"){
+      top += '<path d="M28 52 h64 l-5 20 Q74 80 62 70 L58 70 Q46 80 33 72 Z" fill="#141b3a" stroke="' + accent + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M36 58 l12 10 M66 58 l12 10" stroke="#a5ebff" stroke-width="4" stroke-linecap="round"/>';
+    } else if (outfit.glasses === "star"){
+      top += '<g fill="#ffc93c" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round">' +
+        '<path d="M47 46 l4.5 9.5 10.5 1.4 -7.6 7.3 1.9 10.4 -9.3-5 -9.3 5 1.9-10.4 -7.6-7.3 10.5-1.4Z"/>' +
+        '<path d="M73 46 l4.5 9.5 10.5 1.4 -7.6 7.3 1.9 10.4 -9.3-5 -9.3 5 1.9-10.4 -7.6-7.3 10.5-1.4Z"/></g>' +
+        '<circle cx="47" cy="62" r="3.2" fill="#141b3a"/><circle cx="73" cy="62" r="3.2" fill="#141b3a"/>';
+    }
+    return cape + (top ? '<svg class="outfit-layer" viewBox="0 0 120 120" aria-hidden="true">' + top + "</svg>" : "");
+  }
+  function outfitOf(sideId){
+    var base = defaultOutfits()[sideId] || defaultOutfits().red;
+    var saved = (typeof progress !== "undefined" && progress.outfits && progress.outfits[sideId]) || {};
+    return {
+      hat:saved.hat || base.hat, glasses:saved.glasses || base.glasses,
+      cape:saved.cape || base.cape, color:saved.color || base.color
+    };
+  }
+  function charArt(charId, sideOrOutfit){
+    var outfit = typeof sideOrOutfit === "string" ? outfitOf(sideOrOutfit)
+      : (sideOrOutfit || { hat:"none", glasses:"none", cape:"none", color:"gold" });
+    var layers = outfitSVG(outfit);
+    /* cape must sit behind the character, hat/glasses in front */
+    var capeEnd = layers.indexOf("</svg>");
+    var cape = layers.indexOf('class="cape-layer"') !== -1 ? layers.slice(0, capeEnd + 6) : "";
+    var top = cape ? layers.slice(capeEnd + 6) : layers;
+    return '<span class="char-art" style="--accent:' + outfitColorValue(outfit.color) + '">' +
+      cape +
+      '<svg class="base-layer" viewBox="0 0 120 120" aria-hidden="true"><use href="#char-' + charId + '"/></svg>' +
+      top + "</span>";
+  }
   /* ---------- summon beasts（自然科學召喚獸） ---------- */
   var SUMMON_NEED = 3;          /* 答對累積 3 點召喚值即可召喚（能量滿格也可） */
   var SUMMON_CD_MS = 20000;     /* 召喚冷卻 20 秒 */
@@ -2578,9 +2933,15 @@
   var PROGRESS_KEY = "em-pk-progress-v1";
   var LEVEL_XP = [0, 40, 110, 220, 380]; /* Lv.1..Lv.5 thresholds */
   function freshProgress(){
-    var chars = {};
+    var chars = {}, cards = {}, badges = {};
     CHARACTERS.forEach(function(ch){ chars[ch.id] = { xp:0, wins:0 }; });
-    return { wins:0, games:0, chars:chars };
+    SCIENCE_CARDS.forEach(function(card){ cards[card.id] = 0; });
+    BADGES.forEach(function(badge){ badges[badge.id] = false; });
+    return {
+      wins:0, games:0, chars:chars, cards:cards, sets:0, badges:badges,
+      outfits:defaultOutfits(),
+      stats:{ summons:0, blocks:0, perfectBlocks:0, winStreakSide:null, winStreak:0 }
+    };
   }
   function loadProgress(){
     var base = freshProgress();
@@ -2598,6 +2959,30 @@
           base.chars[ch.id].wins = Math.max(0, c.wins | 0);
         }
       });
+      SCIENCE_CARDS.forEach(function(card){
+        if (data.cards) base.cards[card.id] = Math.max(0, data.cards[card.id] | 0);
+      });
+      base.sets = Math.max(0, data.sets | 0);
+      BADGES.forEach(function(badge){
+        if (data.badges) base.badges[badge.id] = !!data.badges[badge.id];
+      });
+      ["red", "blue"].forEach(function(sideId){
+        var saved = data.outfits && data.outfits[sideId];
+        if (!saved) return;
+        ["hat", "glasses", "cape", "color"].forEach(function(kind){
+          var valid = OUTFIT_OPTIONS[kind].some(function(opt){ return opt.id === saved[kind]; });
+          if (valid) base.outfits[sideId][kind] = saved[kind];
+        });
+      });
+      if (data.stats){
+        base.stats.summons = Math.max(0, data.stats.summons | 0);
+        base.stats.blocks = Math.max(0, data.stats.blocks | 0);
+        base.stats.perfectBlocks = Math.max(0, data.stats.perfectBlocks | 0);
+        base.stats.winStreak = Math.max(0, data.stats.winStreak | 0);
+        base.stats.winStreakSide =
+          data.stats.winStreakSide === "red" || data.stats.winStreakSide === "blue"
+            ? data.stats.winStreakSide : null;
+      }
       return base;
     } catch (e){ return base; }
   }
@@ -2614,6 +2999,131 @@
   /* all 4 characters are open from the start — progression only levels them up */
   function ultBonus(side){ return side && side.char ? (charLevel(side.char.id) - 1) * 3 : 0; }
   function ultDamage(side){ return (side.char.ultDmg || 20) + ultBonus(side); }
+
+  /* ---------- collection / badge / outfit helpers ---------- */
+  var newBadgesThisGame = [];
+  function cardCount(id){ return (progress.cards && progress.cards[id]) || 0; }
+  function cardInCurrentSet(card){ return cardCount(card.id) > (progress.sets || 0); }
+  function collectionProgress(){
+    return SCIENCE_CARDS.filter(cardInCurrentSet).length;
+  }
+  function badgeCount(){
+    return BADGES.filter(function(badge){ return progress.badges[badge.id]; }).length;
+  }
+  function badgeById(id){
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === id) return BADGES[i];
+    return null;
+  }
+  function unlockBadge(id, side){
+    if (!progress.badges || progress.badges[id]) return false;
+    progress.badges[id] = true;
+    saveProgress();
+    var badge = badgeById(id);
+    if (badge && newBadgesThisGame.indexOf(id) === -1) newBadgesThisGame.push(id);
+    if (side && side.el && typeof showToast === "function"){
+      showToast(side, "成就徽章解鎖：<b>「" + badge.name + "」</b>（" + badge.desc + "）", 3000);
+      if (typeof sfx !== "undefined" && sfx.badge) sfx.badge(side);
+    }
+    renderCollectionWall();
+    return true;
+  }
+  function badgeWallHTML(){
+    return '<div class="badge-wall" aria-label="成就徽章牆">' + BADGES.map(function(badge){
+      var earned = !!progress.badges[badge.id];
+      return '<span class="badge-chip' + (earned ? " earned" : "") + '" title="' +
+        badge.name + "：" + badge.desc + (earned ? "（已解鎖）" : "（未解鎖）") + '">' +
+        icon(badge.icon) + badge.name + "<small>" + badge.desc + "</small></span>";
+    }).join("") + "</div>";
+  }
+  function renderCollectionWall(){
+    var summary = $("#collectionSummary"), wall = $("#collectionWall");
+    if (summary){
+      summary.innerHTML = "科學卡 <b>" + collectionProgress() + " / " + SCIENCE_CARDS.length +
+        "</b>（集滿 " + (progress.sets || 0) + " 套）・徽章 <b>" +
+        badgeCount() + " / " + BADGES.length + "</b>（點開看卡片與徽章牆）";
+    }
+    if (!wall) return;
+    wall.innerHTML = '<div class="science-grid">' + SCIENCE_CARDS.map(function(card){
+      var count = cardCount(card.id), owned = cardInCurrentSet(card);
+      return '<div class="science-card' + (owned ? " owned" : "") + '">' + icon(card.icon) +
+        '<span class="sc-name">' + card.name + "</span>" +
+        '<span class="sc-know">' + card.know + "</span>" +
+        '<span class="sc-count">' + (owned ? "本套已收集" : "本套未收集") +
+        (count ? "・累計 " + count + " 張" : "") + "</span></div>";
+    }).join("") + "</div>" + badgeWallHTML();
+  }
+  function renderCollectionMini(side){
+    if (!side || !side.el || !side.el.collectionMini) return;
+    var dots = SCIENCE_CARDS.map(function(card){
+      return '<span class="' + (cardInCurrentSet(card) ? "on" : "") + '">●</span>';
+    }).join("");
+    side.el.collectionMini.innerHTML = "科學卡 <b>" + collectionProgress() + "/" +
+      SCIENCE_CARDS.length + '</b><span class="cm-dots">' + dots + "</span>" +
+      (side.lastCardName ? '<span class="cm-last">剛拿到 ' + side.lastCardName + "</span>"
+        : '<span class="cm-last">答對隨機掉卡</span>');
+    side.el.collectionMini.title = "科學卡收集進度 " + collectionProgress() + " / " +
+      SCIENCE_CARDS.length + "，集滿一套回血並加召喚值";
+  }
+  function outfitOption(kind, id){
+    var list = OUTFIT_OPTIONS[kind] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
+  }
+  function outfitUnlocked(kind, opt){
+    if (!opt.lock) return true;
+    if (opt.id === "crown") return progress.wins >= 1;
+    if (opt.id === "star") return (progress.sets || 0) >= 1;
+    if (opt.id === "gold") return progress.wins >= 3;
+    return true;
+  }
+  function renderOutfitControls(){
+    var title = $("#outfitTitle"), preview = $("#outfitPreview");
+    if (!title || !preview) return;
+    var sideId = typeof activePickSide !== "undefined" ? activePickSide : "red";
+    var outfit = outfitOf(sideId);
+    title.textContent = (sideId === "red" ? "紅組" : "藍組") + "造型";
+    var charId = (typeof picks !== "undefined" && picks[sideId]) ? picks[sideId].id
+      : (sideId === "red" ? "magnet" : "mouse");
+    preview.innerHTML = charArt(charId, sideId);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-outfit-kind]"), function(btn){
+      var kind = btn.dataset.outfitKind;
+      var opt = outfitOption(kind, outfit[kind]);
+      var kindName = kind === "hat" ? "帽子" : kind === "glasses" ? "眼鏡" : kind === "cape" ? "披風" : "顏色";
+      btn.innerHTML = (kind === "color"
+        ? '<span class="swatch" style="background:' + outfitColorValue(outfit.color) + '"></span>' : "") +
+        kindName + "：" + opt.name;
+      btn.setAttribute("aria-label", (sideId === "red" ? "紅組" : "藍組") + kindName +
+        "目前是" + opt.name + "，點按切換下一個");
+    });
+  }
+  function cycleOutfit(kind){
+    var sideId = activePickSide;
+    if (!progress.outfits) progress.outfits = defaultOutfits();
+    if (!progress.outfits[sideId]) progress.outfits[sideId] = outfitOf(sideId);
+    var list = OUTFIT_OPTIONS[kind];
+    var current = outfitOf(sideId)[kind];
+    var idx = 0;
+    list.forEach(function(opt, i){ if (opt.id === current) idx = i; });
+    var skippedLock = null;
+    for (var step = 1; step <= list.length; step++){
+      var next = list[(idx + step) % list.length];
+      if (!outfitUnlocked(kind, next)){ skippedLock = next; continue; }
+      progress.outfits[sideId][kind] = next.id;
+      break;
+    }
+    saveProgress();
+    var hint = $("#outfitHint");
+    if (hint){
+      hint.textContent = skippedLock
+        ? skippedLock.lock + "；點按切換帽子、眼鏡、披風與顏色"
+        : "造型已保存，戰鬥中也會顯示";
+    }
+    if (typeof sfx !== "undefined" && sfx.tap) sfx.tap(sideId);
+    renderOutfitControls();
+    buildPick();
+    var side = sides[sideId === "red" ? 0 : 1];
+    if (side && side.char) renderFighter(side);
+  }
 
 
   /* ---------- sound (WebAudio, all synthesized — no audio files) ---------- */
@@ -3113,6 +3623,37 @@
   sfx.windGust = function(){
     noiseHit(1.6, 0, 0.07, (Math.random() - 0.5), 600, 1.2, "bandpass", 1700);
   };
+  /* guard / card / badge cues */
+  sfx.guardWarn = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(880 * m, 0.16, "square", 0, 0.10, pan);
+    tone(1175 * m, 0.18, "square", 0.13, 0.10, pan);
+  };
+  sfx.guardBlock = function(side, perfect){
+    var pan = panOf(side), m = pitchOf(side);
+    noiseHit(0.22, 0, 0.18, pan, 2600, 1.6, "bandpass", 700);
+    thump(0.02, 0.24, pan, 190, 70);
+    if (perfect){
+      [1047, 1319, 1568, 2093].forEach(function(f, i){
+        tone(f * m, 0.28, "triangle", 0.06 + i * 0.07, 0.16, pan);
+      });
+    } else {
+      tone(659 * m, 0.22, "triangle", 0.05, 0.14, pan);
+      tone(880 * m, 0.24, "triangle", 0.16, 0.14, pan);
+    }
+  };
+  sfx.cardDrop = function(side, isNew){
+    var pan = panOf(side), m = pitchOf(side);
+    var notes = isNew ? [784, 1047, 1319, 1568] : [659, 880];
+    notes.forEach(function(f, i){ tone(f * m, 0.24, "sine", i * 0.08, 0.15, pan); });
+    noiseHit(0.28, 0.08, 0.06, pan, 6200, 2, "bandpass", 8600);
+  };
+  sfx.badge = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [523, 659, 784, 1047].forEach(function(f, i){
+      tone(f * m, 0.34, "triangle", i * 0.11, 0.16, pan);
+    });
+  };
   /* unlock audio on the very first interaction (browser autoplay rule),
      and give every enabled button a short tactile click */
   document.addEventListener("pointerdown", function(ev){
@@ -3153,7 +3694,8 @@
       '<div class="f-name"><span class="f-char">尚未選角</span><span class="f-move"></span></div>' +
       '<div class="hp-row"><span class="hp-label">HP</span>' +
       '<span class="hp-bar"><i></i></span>' +
-      '<span class="hp-num">' + MAX_HP + ' <small>/ ' + MAX_HP + '</small></span></div>');
+      '<span class="hp-num">' + MAX_HP + ' <small>/ ' + MAX_HP + '</small></span></div>' +
+      '<div class="collection-mini" role="status"></div>');
     var combo = el("span", "combo", "");
     var shieldBadge = el("span", "status-badge shield-badge", icon("shield"));
     shieldBadge.title = "護盾：擋下一次攻擊";
@@ -3261,6 +3803,15 @@
     var toast = el("div", "toast");
     toast.setAttribute("role", "status");
     p.appendChild(toast);
+    var cardPop = el("div", "card-pop");
+    cardPop.setAttribute("role", "status");
+    p.appendChild(cardPop);
+    var guardBtn = el("button", "guard-btn",
+      '<span class="g-main">' + icon("shield") + "快格擋！</span>" +
+      '<span class="g-sub">大攻擊來了</span><span class="g-time"><i></i></span>');
+    guardBtn.type = "button";
+    guardBtn.setAttribute("aria-label", side.name + "格擋大攻擊：快速點按完美格擋反彈，慢一點傷害減半");
+    p.appendChild(guardBtn);
     var freezeOverlay = el("div", "freeze-overlay",
       '<div class="fz-inner">' + icon("snow") +
       '<div class="fz-label">冰凍中</div><div class="fz-count">3</div></div>');
@@ -3279,7 +3830,8 @@
       combo:combo, koBadge:koBadge,
       pipEls:pipEls, pipFills:pipFills, ultBtn:ultBtn, ultName:$(".ult-name", ultBtn), summonBtn:summonBtn,
       itemsBox:itemsBox, evoBadge:evoBadge, shieldBadge:shieldBadge, doubleBadge:doubleBadge, superBadge:superBadge,
-      tauntBubble:tauntBubble, qTimer:qTimer,
+      tauntBubble:tauntBubble, qTimer:qTimer, collectionMini:$(".collection-mini", fInfo),
+      cardPop:cardPop, guardBtn:guardBtn, guardSub:$(".g-sub", guardBtn),
       qTimerFill:$(".qt-bar i", qTimer), qTimerNum:$(".qt-num", qTimer),
       freezeOverlay:freezeOverlay, freezeLabel:$(".fz-label", freezeOverlay),
       freezeCount:$(".fz-count", freezeOverlay)
@@ -3288,6 +3840,7 @@
     comebackBtn.addEventListener("click", function(){ castComeback(side); });
     summonBtn.addEventListener("click", function(){ openSummonPicker(side); });
     betBtn.addEventListener("click", function(){ toggleBet(side); });
+    guardBtn.addEventListener("click", function(){ resolveGuard(side, true); });
 
     backBtn.addEventListener("click", function(){ undoCard(side); });
     clearBtn.addEventListener("click", function(){ clearCards(side); });
@@ -3358,6 +3911,8 @@
   }
   function setupGame(){
     gameGen++;
+    newBadgesThisGame = [];
+    sides.forEach(function(side){ cancelGuard(side); });
     cancelMini();
     cancelChest(); chestCount = 0;
     miniPending = false; clearedTotal = 0; nextMiniAt = 2;
@@ -3388,6 +3943,13 @@
       side.combo = 0;
       side.evo = 0; side.evoStreak = 0;
       side.comebackUsed = false; side.chestOpened = 0;
+      side.cardsDropped = 0; side.lastCardName = "";
+      side.blocksThisGame = 0; side.perfectBlocksThisGame = 0;
+      side.guard = null; side.guardCooldownUntil = 0;
+      if (side.cardPopTimer){ clearTimeout(side.cardPopTimer); side.cardPopTimer = null; }
+      side.el.cardPop.classList.remove("show");
+      side.el.guardBtn.classList.remove("show");
+      side.el.fighter.classList.remove("guarding");
       side.energy = 0;
       side.summonVal = 0;
       side.summonCdUntil = 0;
@@ -3449,7 +4011,8 @@
     renderStage(side); renderCards(side); renderAction(side);
   }
   function renderFighter(side){
-    side.el.avatar.innerHTML = charSVG(side.char.id);
+    side.el.avatar.innerHTML = charArt(side.char.id, side.id);
+    side.el.avatar.style.setProperty("--outfit", outfitColorValue(outfitOf(side.id).color));
     side.el.avatar.appendChild(side.el.evoBadge);
     side.el.avatar.appendChild(side.el.shieldBadge);
     side.el.avatar.appendChild(side.el.doubleBadge);
@@ -3457,7 +4020,7 @@
     side.el.fChar.textContent = side.char.name + " Lv." + charLevel(side.char.id);
     side.el.fMove.textContent = "招式：" + side.char.move + (ultBonus(side) ? "・絕招+" + ultBonus(side) : "");
     renderEvo(side);
-    renderHP(side); renderCombo(side); renderStatus(side);
+    renderHP(side); renderCombo(side); renderStatus(side); renderCollectionMini(side);
   }
   function renderStatus(side){
     side.el.shieldBadge.classList.toggle("on", !!side.shield);
@@ -3793,6 +4356,7 @@
     weatherCorrectHeal(side);
     speakTaunt(side, matchEvolved ? "evolve" : "correct");
     showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
+    maybeDropCard(side, 1);
     noteStageCleared(side);
     setTimeout(function(){
       side.locked = false;
@@ -3990,10 +4554,101 @@
     f.classList.add(isSelf ? "shocked" : "hit");
     setTimeout(function(){ f.classList.remove("hit", "shocked"); }, 600);
   }
-  function applyDamage(target, dmg, fxColor, isSelf){
-    if (gameOver) return;
-    dmg = weatherDamage(dmg, isSelf);
-    if (!isSelf && dmg > 0 && target.shield){
+  /* ---------- guard: big attacks give the defender a short reaction window ---------- */
+  var GUARD_WINDOW_MS = 1250, GUARD_PERFECT_MS = 430, GUARD_REFLECT = 6;
+  function cancelGuard(side){
+    if (!side) return;
+    if (side.guard && side.guard.timer) clearTimeout(side.guard.timer);
+    side.guard = null;
+    if (side.el && side.el.guardBtn) side.el.guardBtn.classList.remove("show");
+    if (side.el && side.el.fighter) side.el.fighter.classList.remove("guarding");
+  }
+  function guardAvailable(target, dmg, opts){
+    return !!(opts && opts.guardable && running && !gameOver && !mini &&
+      dmg > 0 && target.hp > 0 && !target.shield && !isFrozen(target) &&
+      !eventBlocking(target) && !summonBlocking(target) &&
+      performance.now() >= (target.guardCooldownUntil || 0));
+  }
+  function startGuard(target, dmg, fxColor, opts){
+    var gen = gameGen;
+    var pending = {
+      dmg:dmg, fxColor:fxColor, attacker:opts.attacker || opponent(target),
+      label:opts.label || "大攻擊", onResolve:opts.onResolve || null,
+      startedAt:performance.now(), queue:[], timer:null
+    };
+    target.guard = pending;
+    target.el.guardSub.textContent = pending.label + " -" + (opts.displayDmg || dmg) +
+      " HP・快按完美格擋反彈，慢一點傷害減半";
+    target.el.guardBtn.classList.remove("show");
+    void target.el.guardBtn.offsetWidth;
+    target.el.guardBtn.classList.add("show");
+    target.el.fighter.classList.add("guarding");
+    sfx.guardWarn(target);
+    pending.timer = setTimeout(function(){
+      if (gen !== gameGen) return;
+      resolveGuard(target, false);
+    }, GUARD_WINDOW_MS);
+    return "guard";
+  }
+  function resolveGuard(target, pressed){
+    var pending = target.guard;
+    if (!pending) return;
+    clearTimeout(pending.timer);
+    target.guard = null;
+    target.guardCooldownUntil = performance.now() + 2200;
+    target.el.guardBtn.classList.remove("show");
+    var elapsed = performance.now() - pending.startedAt;
+    var perfect = !!pressed && elapsed <= GUARD_PERFECT_MS;
+    var blocked = !!pressed;
+    var factor = perfect ? 0 : blocked ? 0.5 : 1;
+    var finalDmg = perfect ? 0 : blocked ? Math.ceil(pending.dmg / 2) : pending.dmg;
+    if (pending.onResolve) pending.onResolve(factor, perfect, blocked);
+    if (gameOver){
+      target.el.fighter.classList.remove("guarding");
+      return;
+    }
+    var c = centerOf(target.el.avatar);
+    if (blocked){
+      target.blocksThisGame = (target.blocksThisGame || 0) + 1;
+      progress.stats.blocks = (progress.stats.blocks || 0) + 1;
+      if (perfect){
+        target.perfectBlocksThisGame = (target.perfectBlocksThisGame || 0) + 1;
+        progress.stats.perfectBlocks = (progress.stats.perfectBlocks || 0) + 1;
+      }
+      saveProgress();
+      sfx.guardBlock(target, perfect);
+      var burst = el("div", "burst");
+      burst.style.left = c.x + "px"; burst.style.top = c.y + "px";
+      burst.style.setProperty("--fx", perfect ? "#ffe082" : "#37e6ff");
+      $("#fxLayer").appendChild(burst);
+      setTimeout(function(){ burst.remove(); }, 520);
+      floatText(c.x, c.y - 92,
+        perfect ? "完美格擋！反彈 " + GUARD_REFLECT : "格擋成功！傷害減半",
+        "", perfect ? "#ffe082" : "#7deeff", "clamp(22px,3.4vw,38px)");
+      showToast(target, perfect
+        ? "<b>完美格擋！</b>完全擋下，反彈 <b>" + GUARD_REFLECT + " HP</b> 給對手"
+        : "<b>格擋成功！</b>" + pending.label + "傷害減半，只扣 <b>" + finalDmg + " HP</b>", 2400);
+      if (pending.attacker)
+        showToast(pending.attacker, perfect
+          ? "對方<b>完美格擋</b>，還反彈 " + GUARD_REFLECT + " HP！"
+          : "對方格擋成功，傷害減半", 2000);
+      if (perfect) unlockBadge("perfectBlock", target);
+      if (progress.stats.blocks >= 5) unlockBadge("guardMaster", target);
+    } else {
+      showToast(target, "沒格擋到！" + pending.label + "命中 <b>-" + finalDmg + " HP</b>", 1800);
+    }
+    setTimeout(function(){ target.el.fighter.classList.remove("guarding"); }, blocked ? 650 : 120);
+    if (finalDmg > 0) applyDamageNow(target, finalDmg, pending.fxColor, false);
+    if (perfect && !gameOver && pending.attacker && pending.attacker.hp > 0){
+      applyDamageNow(pending.attacker, GUARD_REFLECT, "#37e6ff", false);
+    }
+    pending.queue.forEach(function(q){
+      if (!gameOver) applyDamageNow(target, q.dmg, q.fxColor, false);
+    });
+  }
+  function applyDamageNow(target, dmg, fxColor, isSelf){
+    if (gameOver || dmg <= 0) return "none";
+    if (!isSelf && target.shield){
       target.shield = false;
       renderStatus(target);
       var c = centerOf(target.el.avatar);
@@ -4005,7 +4660,7 @@
       floatText(c.x, c.y - 40, "護盾擋下！", "", "#7deeff", "clamp(22px,3.2vw,36px)");
       showToast(target, "護盾擋下了這次攻擊！", 1800);
       sfx.block(target);
-      return;
+      return "shield";
     }
     var hpBefore = target.hp;
     target.hp = Math.max(0, target.hp - dmg);
@@ -4015,6 +4670,68 @@
     hitFx(target, dmg, fxColor, isSelf);
     if (isSelf) sfx.shock(target); else sfx.hit(target, dmg);
     if (target.hp <= 0) koFinish(target);
+    return "hit";
+  }
+  function applyDamage(target, dmg, fxColor, isSelf, opts){
+    if (gameOver) return "none";
+    dmg = weatherDamage(dmg, isSelf);
+    if (!isSelf && target.guard){
+      target.guard.queue.push({ dmg:dmg, fxColor:fxColor });
+      return "queued";
+    }
+    if (!isSelf && guardAvailable(target, dmg, opts)){
+      return startGuard(target, dmg, fxColor, opts || {});
+    }
+    if (opts && opts.onResolve) opts.onResolve(1, false, false);
+    return applyDamageNow(target, dmg, fxColor, isSelf);
+  }
+
+  /* ---------- science card drops ---------- */
+  function showCardPop(side, card, isNew, setComplete){
+    var pop = side.el.cardPop;
+    pop.innerHTML = '<span class="cp-head">' + icon(card.icon) + card.name +
+      '<span class="cp-new' + (isNew ? "" : " dup") + '">' +
+      (setComplete ? "集滿一套！" : isNew ? "新卡片" : "重複 +30 分") + "</span></span>" +
+      '<span class="cp-know">' + card.know + "</span>" +
+      '<span class="cp-prog">科學卡收集 ' + collectionProgress() + " / " + SCIENCE_CARDS.length +
+      (setComplete ? "・回血 +25・召喚值 +2・+150 分" : "") + "</span>";
+    pop.classList.remove("show");
+    void pop.offsetWidth;
+    pop.classList.add("show");
+    clearTimeout(side.cardPopTimer);
+    side.cardPopTimer = setTimeout(function(){ pop.classList.remove("show"); }, setComplete ? 3600 : 2400);
+  }
+  function maybeDropCard(side, chance){
+    if (!running || gameOver || Math.random() > chance) return null;
+    var missing = SCIENCE_CARDS.filter(function(card){ return !cardInCurrentSet(card); });
+    var pool = (missing.length && Math.random() < 0.86) ? missing : SCIENCE_CARDS;
+    var card = pool[Math.floor(Math.random() * pool.length)];
+    var isNew = !cardInCurrentSet(card);
+    progress.cards[card.id] = cardCount(card.id) + 1;
+    side.cardsDropped = (side.cardsDropped || 0) + 1;
+    side.lastCardName = card.name;
+    if (!isNew){
+      side.score += 30;
+      renderScore(side, true);
+    }
+    var setComplete = SCIENCE_CARDS.every(function(c){ return cardCount(c.id) > (progress.sets || 0); });
+    if (setComplete){
+      progress.sets = (progress.sets || 0) + 1;
+      side.score += 150;
+      renderScore(side, true);
+    }
+    saveProgress();
+    sfx.cardDrop(side, isNew || setComplete);
+    showCardPop(side, card, isNew, setComplete);
+    sides.forEach(renderCollectionMini);
+    renderCollectionWall();
+    if (setComplete){
+      healSide(side, 25);
+      gainSummon(side, 2);
+      showToast(side, "科學卡<b>集滿一套</b>！回血 +25、召喚值 +2、+150 分，星星眼鏡造型解鎖！", 3400);
+      unlockBadge("collector", side);
+    }
+    return card;
   }
   function attack(attacker, dmg, small, instant){
     var defender = opponent(attacker);
@@ -4028,14 +4745,15 @@
       if (superUsed) updateEventChip();
     }
     var gen = gameGen;
+    var guardOpts = { guardable:dmg >= 24, label:"大攻擊", attacker:attacker };
     var from = centerOf(attacker.el.avatar);
     var to = centerOf(defender.el.avatar);
     sfx.shoot(attacker);
     floatText(from.x, from.y - 52, attacker.char.move + "！", "", attacker.char.fx, "clamp(19px,2.6vw,30px)");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced){
-      if (instant) applyDamage(defender, dmg, attacker.char.fx, false);
-      else setTimeout(function(){ if (gen === gameGen) applyDamage(defender, dmg, attacker.char.fx, false); }, 60);
+      if (instant) applyDamage(defender, dmg, attacker.char.fx, false, guardOpts);
+      else setTimeout(function(){ if (gen === gameGen) applyDamage(defender, dmg, attacker.char.fx, false, guardOpts); }, 60);
       return;
     }
     var comboBoost = Math.min(attacker.combo || 0, 8);
@@ -4074,11 +4792,11 @@
     function land(){
       proj.remove();
       if (landed) return; landed = true;
-      if (gen === gameGen) applyDamage(defender, dmg, attacker.char.fx, false);
+      if (gen === gameGen) applyDamage(defender, dmg, attacker.char.fx, false, guardOpts);
     }
     if (anim) anim.onfinish = land;
     setTimeout(land, 480);
-    if (instant){ landed = true; applyDamage(defender, dmg, attacker.char.fx, false); }
+    if (instant){ landed = true; applyDamage(defender, dmg, attacker.char.fx, false, guardOpts); }
   }
   function selfDamage(side, dmg){
     applyDamage(side, dmg, "#ffd83d", true);
@@ -4218,7 +4936,7 @@
         ring.style.width = size + "px"; ring.style.height = size + "px";
         fx.appendChild(ring);
       });
-      var big = el("div", "ult-bigicon", charSVG(id));
+      var big = el("div", "ult-bigicon", charArt(id, side.id));
       fx.appendChild(big);
     } else if (id === "mouse"){
       fx.appendChild(el("div", "ult-flash"));
@@ -4242,7 +4960,7 @@
       beam.style.width = Math.sqrt(dx * dx + dy * dy) + "px";
       beam.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
       fx.appendChild(beam);
-      var big2 = el("div", "ult-bigicon", charSVG(id));
+      var big2 = el("div", "ult-bigicon", charArt(id, side.id));
       big2.style.left = from.x + "px"; big2.style.top = from.y + "px";
       big2.style.width = "150px"; big2.style.height = "150px";
       fx.appendChild(big2);
@@ -4266,19 +4984,32 @@
       if (gen !== gameGen || gameOver) return;
       var id = side.char.id;
       if (id === "magnet"){
-        applyDamage(opp, ultDamage(side), side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false, { guardable:true, label:"絕招「" + side.char.ult + "」", attacker:side });
       } else if (id === "mouse"){
-        freezeSide(opp, 2, "雷霆冰凍");
-        applyDamage(opp, ultDamage(side), side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false,
+          { guardable:true, label:"絕招「" + side.char.ult + "」", attacker:side,
+            onResolve:function(factor){
+              if (gameOver) return;
+              if (factor === 0) showToast(opp, "完美格擋，連雷霆冰凍都擋下了！", 2200);
+              else freezeSide(opp, factor === 0.5 ? 1 : 2, "雷霆冰凍");
+            } });
       } else if (id === "compass"){
-        shuffleOpponent(opp);
-        freezeSide(opp, 3, "磁場混亂");
-        applyDamage(opp, ultDamage(side), side.char.fx, false);
-        if (!gameOver) showToast(opp, "磁場混亂！選項被洗牌了！", 2200);
+        applyDamage(opp, ultDamage(side), side.char.fx, false,
+          { guardable:true, label:"絕招「" + side.char.ult + "」", attacker:side,
+            onResolve:function(factor){
+              if (gameOver) return;
+              if (factor === 0){
+                showToast(opp, "完美格擋，磁場混亂沒有生效！", 2200);
+                return;
+              }
+              shuffleOpponent(opp);
+              freezeSide(opp, factor === 0.5 ? 2 : 3, "磁場混亂");
+              showToast(opp, "磁場混亂！選項被洗牌了！", 2200);
+            } });
       } else if (id === "robot"){
         side.shield = true;
         renderStatus(side);
-        applyDamage(opp, ultDamage(side), side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false, { guardable:true, label:"絕招「" + side.char.ult + "」", attacker:side });
         if (!gameOver) showToast(side, "電磁砲命中，自己獲得護盾！", 2200);
       }
     }, 560);
@@ -4376,7 +5107,7 @@
       ring.style.width = size + "px"; ring.style.height = size + "px";
       fx.appendChild(ring);
     });
-    fx.appendChild(el("div", "ult-bigicon", charSVG(side.char.id)));
+    fx.appendChild(el("div", "ult-bigicon", charArt(side.char.id, side.id)));
     fx.appendChild(el("div", "ult-banner", side.name + "・超導磁暴逆轉！"));
     $("#ultFx").appendChild(fx);
     setTimeout(function(){ fx.remove(); }, 1500);
@@ -4397,7 +5128,7 @@
     setTimeout(function(){
       if (gen !== gameGen || gameOver) return;
       shakePanel(opp);
-      applyDamage(opp, COMEBACK_DMG, "#b18cff", false);
+      applyDamage(opp, COMEBACK_DMG, "#b18cff", false, { guardable:true, label:"逆轉絕招", attacker:side });
     }, 780);
     setTimeout(function(){
       if (gen !== gameGen) return;
@@ -4682,6 +5413,7 @@
   });
   function summonImpact(side, beast){
     var opp = opponent(side);
+    var guardOpts = { guardable:true, label:"召喚獸「" + beast.name + "」", attacker:side };
     if (beast.id === "magnet"){
       var stolen = (opp.items || []).length ? opp.items.splice(0, 1)[0] : null;
       if (stolen){
@@ -4694,32 +5426,42 @@
       } else {
         showToast(side, "對手沒有道具可吸，電磁鐵怪直接撞上去！", 2200);
       }
-      applyDamage(opp, beast.dmg, beast.fx, false);
+      applyDamage(opp, beast.dmg, beast.fx, false, guardOpts);
     } else if (beast.id === "eel"){
-      applyDamage(opp, 7, beast.fx, false);
+      opp.eelGuardFactor = 1;
+      var eelOpts = { guardable:true, label:"召喚獸「閃電鰻王」三段", attacker:side, displayDmg:21,
+        onResolve:function(factor){ opp.eelGuardFactor = factor; } };
+      var eelResult = applyDamage(opp, 7, beast.fx, false, eelOpts);
       var gen = gameGen;
-      [280, 560].forEach(function(delay, i){
+      (eelResult === "guard" ? [1420, 1760] : [280, 560]).forEach(function(delay, i){
         setTimeout(function(){
           if (gen !== gameGen || gameOver) return;
           var c = centerOf(opp.el.avatar);
           floatText(c.x, c.y - 92, "連鎖閃電 " + (i + 2) + " 段！", "", "#ffd83d", "clamp(20px,3.2vw,36px)");
-          applyDamage(opp, 7, beast.fx, false);
+          var segDmg = Math.ceil(7 * (opp.eelGuardFactor == null ? 1 : opp.eelGuardFactor));
+          if (segDmg > 0) applyDamageNow(opp, weatherDamage(segDmg, false), beast.fx, false);
         }, delay);
       });
     } else if (beast.id === "bird"){
-      shuffleOpponent(opp);
-      applyDamage(opp, beast.dmg, beast.fx, false);
-      if (!gameOver){
-        showToast(opp, "指北針巨鳥磁針亂舞！選項被洗牌了！", 2400);
-        showToast(side, "指北針巨鳥洗亂了對手的選項！", 2200);
-      }
+      applyDamage(opp, beast.dmg, beast.fx, false,
+        { guardable:true, label:"召喚獸「指北針巨鳥」", attacker:side,
+          onResolve:function(factor){
+            if (gameOver) return;
+            if (factor === 0){
+              showToast(opp, "完美格擋，磁針亂舞沒有洗到你的選項！", 2200);
+              return;
+            }
+            shuffleOpponent(opp);
+            showToast(opp, "指北針巨鳥磁針亂舞！選項被洗牌了！", 2400);
+            showToast(side, "指北針巨鳥洗亂了對手的選項！", 2200);
+          } });
     } else if (beast.id === "generator"){
       healSide(side, 20);
-      applyDamage(opp, beast.dmg, beast.fx, false);
+      applyDamage(opp, beast.dmg, beast.fx, false, guardOpts);
       if (!gameOver) showToast(side, "發電機巨人充電完成：<b>+20 HP</b> 並重拳命中！", 2400);
     } else if (beast.id === "dragon"){
       shakePanel(opp);
-      applyDamage(opp, beast.dmg, beast.fx, false);
+      applyDamage(opp, beast.dmg, beast.fx, false, guardOpts);
       if (!gameOver) showToast(side, "磁浮列車龍高速衝撞命中！", 2200);
     }
   }
@@ -4728,6 +5470,9 @@
     if ((side.summonVal || 0) >= SUMMON_NEED) side.summonVal = 0;
     else side.energy = 0;
     side.summonCount = (side.summonCount || 0) + 1;
+    progress.stats.summons = (progress.stats.summons || 0) + 1;
+    saveProgress();
+    if (progress.stats.summons >= 5) unlockBadge("summonMaster", side);
     $("#summonPicker").hidden = true;
     startSummonCooldown(side);
     sides.forEach(function(s){ renderAction(s); renderBet(s); });
@@ -4924,6 +5669,8 @@
       }
       claimTreasure(side);
       attack(side, (side.combo >= 3 ? 18 : 12) + evoAttackBonus(side), false);
+      if (side.combo >= 6) unlockBadge("comboMaster", side);
+      maybeDropCard(side, 0.72);
       /* 對方正被鎖定時答對＝搶走這次攻擊，對方這題作廢換新題 */
       tryStealAttack(side);
       renderScore(side, true);
@@ -5770,12 +6517,13 @@
       if (winner && running && !gameOver){
         gainEnergy(winner, 1);
         gainSummon(winner, 1);
+        maybeDropCard(winner, 0.8);
         showToast(winner, "操作小遊戲獲勝！額外攻擊 <b>-" + MINI_DAMAGE + " HP</b>", 2200);
         showToast(opponent(winner), "對方贏了操作小遊戲，額外攻擊來了！", 2200);
         var from = centerOf(winner.el.avatar);
         floatText(from.x, from.y - 58, "小遊戲攻擊！", "", winner.char.fx, "clamp(20px,3vw,34px)");
         sfx.shoot(winner);
-        applyDamage(opponent(winner), MINI_DAMAGE, winner.char.fx, false);
+        applyDamage(opponent(winner), MINI_DAMAGE, winner.char.fx, false, { guardable:true, label:"操作小遊戲攻擊", attacker:winner });
       }
     }, 1550);
   }
@@ -6050,6 +6798,7 @@
   function finishGame(side, method, loser){
     if (gameOver) return;
     gameOver = true;
+    sides.forEach(function(x){ cancelGuard(x); x.el.cardPop.classList.remove("show"); });
     $("#summonPicker").hidden = true;
     miniPending = false;
     eventPending = false;
@@ -6083,8 +6832,8 @@
     var winLine = speakTaunt(side, "victory") || pickTauntLine("victory");
     var loseLine = speakTaunt(loserSide, "lose") || pickTauntLine("lose");
 
-    $("#winChar").innerHTML = charSVG(side.char.id);
-    $("#loseChar").innerHTML = charSVG(loserSide.char.id);
+    $("#winChar").innerHTML = charArt(side.char.id, side.id);
+    $("#loseChar").innerHTML = charArt(loserSide.char.id, loserSide.id);
     var winBubble = $("#winBubble"), loseBubble = $("#loseBubble");
     winBubble.textContent = winLine;
     winBubble.className = "win-bubble " + side.cls;
@@ -6111,6 +6860,8 @@
       card.appendChild(el("div", "rc-row", "<span>召喚獸</span><b>召喚 " + (s.summonCount || 0) + " 次</b>"));
       card.appendChild(el("div", "rc-row", "<span>寶箱・逆轉・進化</span><b>開箱 " + (s.chestOpened || 0) +
         " 次・逆轉" + (s.comebackUsed ? "已用" : "未用") + "・" + (evoLabel(s) || "未進化") + "</b>"));
+      card.appendChild(el("div", "rc-row", "<span>格擋・科學卡</span><b>格擋 " + (s.blocksThisGame || 0) +
+        " 次（完美 " + (s.perfectBlocksThisGame || 0) + "）・掉卡 " + (s.cardsDropped || 0) + " 張</b>"));
       box.appendChild(card);
     });
 
@@ -6120,8 +6871,14 @@
     CHARACTERS.forEach(function(ch){
       beforeLv[ch.id] = charLevel(ch.id);
     });
+    var firstWinEver = progress.wins === 0;
+    if (progress.stats.winStreakSide === side.id) progress.stats.winStreak += 1;
+    else { progress.stats.winStreakSide = side.id; progress.stats.winStreak = 1; }
     progress.games += 1;
     progress.wins += 1;
+    if (firstWinEver) unlockBadge("firstWin", side);
+    if (progress.stats.winStreak >= 3) unlockBadge("winStreak", side);
+    if (side.comebackUsed) unlockBadge("comeback", side);
     progress.chars[side.char.id].xp += 40;
     progress.chars[side.char.id].wins += 1;
     progress.chars[other.char.id].xp += 15;
@@ -6133,7 +6890,17 @@
       if (charLevel(ch.id) > beforeLv[ch.id])
         notes.push("「" + ch.name + "」升級到 <b>Lv." + charLevel(ch.id) + "</b>，絕招傷害 +3！");
     });
+    if (firstWinEver) notes.push("新造型<b>「皇冠」</b>已解鎖，回選角畫面換上");
+    if (progress.wins === 3) notes.push("新造型<b>「金披風」</b>已解鎖");
     $("#progressBox").innerHTML = "角色養成：" + notes.join("・");
+    var newBadgeNames = newBadgesThisGame.map(function(id){
+      var b = badgeById(id); return b ? "「" + b.name + "」" : "";
+    }).filter(Boolean);
+    $("#collectionResult").innerHTML =
+      "科學卡收集 <b>" + collectionProgress() + " / " + SCIENCE_CARDS.length + "</b>（已集滿 <b>" +
+      (progress.sets || 0) + " 套</b>）・成就徽章 <b>" + badgeCount() + " / " + BADGES.length + "</b>" +
+      (newBadgeNames.length ? "<br>本場新徽章：<b>" + newBadgeNames.join("、") + "</b>" : "") +
+      badgeWallHTML();
     if (notes.length > 2) setTimeout(function(){ sfx.levelUp(side); }, 900);
     refreshPickCards();
     var gen = gameGen;
@@ -6242,6 +7009,8 @@
         "選一隻角色（4 隻全開放，兩組可以選同一隻）";
     }
     renderPickSlots();
+    renderOutfitControls();
+    renderCollectionWall();
   }
   function buildPick(){
     var grid = $("#charGrid");
@@ -6256,9 +7025,10 @@
         ? '<span class="pick-badges">' + (byRed ? '<span class="pick-badge r">紅</span>' : "") +
           (byBlue ? '<span class="pick-badge b">藍</span>' : "") + "</span>"
         : "";
+      var outfitSide = byRed && !byBlue ? "red" : byBlue && !byRed ? "blue" : activePickSide;
       var b = el("button", "char-card" +
         (byRed ? " picked-red" : "") + (byBlue ? " picked-blue" : ""),
-        badges + charSVG(ch.id) +
+        badges + charArt(ch.id, outfitSide) +
         '<span class="c-name">' + ch.name + '</span>' +
         '<span class="c-meta">Lv.' + lv + "・攻擊：" + ch.move + "</span>");
       b.type = "button";
@@ -6290,8 +7060,9 @@
     row.innerHTML = "";
     row.appendChild(el("span", "",
       "養成進度：勝場 <b>" + progress.wins + "</b>・已打 <b>" + progress.games +
-      "</b> 場・<b>4 隻角色全開放</b>，升級絕招變強"));
-    var reset = el("button", "reset-progress", "清除養成進度");
+      "</b> 場・科學卡 <b>" + collectionProgress() + "/" + SCIENCE_CARDS.length +
+      "</b>・徽章 <b>" + badgeCount() + "/" + BADGES.length + "</b>・<b>4 隻角色全開放</b>"));
+    var reset = el("button", "reset-progress", "清除養成・卡片・徽章・造型");
     reset.type = "button";
     reset.addEventListener("click", function(){
       if (!reset.classList.contains("arm")){
@@ -6299,7 +7070,7 @@
         reset.textContent = "確定清除？再點一次";
         setTimeout(function(){
           reset.classList.remove("arm");
-          reset.textContent = "清除養成進度";
+          reset.textContent = "清除養成・卡片・徽章・造型";
         }, 2600);
         return;
       }
@@ -6327,6 +7098,7 @@
   }
   function backToSelect(){
     running = false; gameOver = true; stopTimer();
+    sides.forEach(function(x){ cancelGuard(x); });
     miniPending = false;
     eventPending = false;
     treasureActive = false;
@@ -6398,6 +7170,12 @@
       activePickSide = sideId;
       buildPick();
       updateStartBtn();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-outfit-kind]"), function(btn){
+    btn.addEventListener("click", function(){
+      ensureAudio();
+      cycleOutfit(btn.dataset.outfitKind);
     });
   });
   buildPick();
