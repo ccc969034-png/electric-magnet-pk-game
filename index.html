@@ -1182,9 +1182,155 @@
     #startScreen .progress-row{ font-size:12.5px; gap:7px; }
     .reset-progress{ min-height:32px; font-size:12px; padding:3px 10px; }
   }
+
+  /* ---------- terrain scenes (background changes with level) ---------- */
+  #topbar,#game{ position:relative; z-index:1; }
+  #sceneLayer{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .scene{ position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease; }
+  body[data-scene="lab"] .scene-lab, body[data-scene="power"] .scene-power,
+  body[data-scene="mountain"] .scene-mountain, body[data-scene="space"] .scene-space{ opacity:1; }
+  body[data-scene="lab"]{ background:radial-gradient(900px 500px at 12% -10%, rgba(46,230,201,.20), transparent 60%),radial-gradient(900px 500px at 88% -10%, rgba(61,155,255,.20), transparent 60%),linear-gradient(180deg,#0a1a24,#0a0f24 70%); }
+  body[data-scene="power"]{ background:radial-gradient(900px 520px at 50% -12%, rgba(255,160,40,.26), transparent 62%),radial-gradient(800px 500px at 90% 110%, rgba(255,77,94,.16), transparent 60%),linear-gradient(180deg,#1c1206,#0d0a1e 72%); }
+  body[data-scene="mountain"]{ background:radial-gradient(900px 520px at 15% -10%, rgba(255,77,110,.24), transparent 60%),radial-gradient(900px 520px at 85% -10%, rgba(61,155,255,.24), transparent 60%),linear-gradient(180deg,#160d2e,#0a0f24 72%); }
+  body[data-scene="space"]{ background:radial-gradient(800px 500px at 80% -10%, rgba(177,140,255,.26), transparent 60%),radial-gradient(700px 500px at 10% 115%, rgba(46,230,201,.14), transparent 60%),linear-gradient(180deg,#05030f,#0a0f24 75%); }
+  body{ transition:background 1s ease; }
+  .scene i,.scene b{ position:absolute; display:block; }
+  /* lab: grid + flasks + rising bubbles */
+  .scene-lab{ background:linear-gradient(rgba(125,220,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,220,255,.07) 1px,transparent 1px); background-size:54px 54px; }
+  .flask{ bottom:4%; width:74px; height:104px; clip-path:polygon(38% 0,62% 0,62% 26%,96% 100%,4% 100%,38% 26%); background:linear-gradient(180deg,rgba(190,240,255,.14) 42%,rgba(46,230,201,.55) 43%,rgba(18,183,106,.65)); animation:flaskBob 3.4s ease-in-out infinite; }
+  .flask.f1{ left:1.2%; } .flask.f2{ right:1.2%; animation-delay:1.4s; background:linear-gradient(180deg,rgba(190,240,255,.14) 50%,rgba(255,140,200,.5) 51%,rgba(200,30,90,.6)); }
+  @keyframes flaskBob{ 50%{ transform:translateY(-9px) rotate(-2deg); } }
+  .bubble{ border-radius:50%; border:2px solid rgba(165,235,255,.75); background:rgba(165,235,255,.16); animation:bubbleRise 4.6s linear infinite; }
+  @keyframes bubbleRise{ 0%{ transform:translateY(0); opacity:0; } 14%{ opacity:1; } 100%{ transform:translateY(-46vh); opacity:0; } }
+  /* power plant: cooling towers + spinning turbine + flickering bolt */
+  .tower{ bottom:0; width:150px; height:34vh; clip-path:polygon(24% 0,76% 0,100% 100%,0 100%); background:linear-gradient(180deg,rgba(255,190,90,.34),rgba(120,70,20,.20)); }
+  .tower.t1{ left:-34px; } .tower.t2{ right:-34px; height:28vh; }
+  .steam{ width:34px; height:34px; border-radius:50%; background:rgba(255,240,220,.35); filter:blur(7px); animation:steamUp 4.2s ease-out infinite; }
+  @keyframes steamUp{ 0%{ transform:translateY(0) scale(.6); opacity:0; } 25%{ opacity:.85; } 100%{ transform:translateY(-24vh) translateX(38px) scale(2.1); opacity:0; } }
+  .turbine{ top:9%; left:50%; width:6px; height:120px; margin-left:-3px; background:rgba(255,220,170,.5); border-radius:3px; }
+  .turbine::before{ content:""; position:absolute; left:50%; top:-6px; width:118px; height:118px; margin-left:-59px; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(255,225,180,.85) 0 9deg, transparent 9deg 120deg, rgba(255,225,180,.85) 120deg 129deg, transparent 129deg 240deg, rgba(255,225,180,.85) 240deg 249deg, transparent 249deg);
+    -webkit-mask:radial-gradient(circle, transparent 13%, #000 14%); mask:radial-gradient(circle, transparent 13%, #000 14%);
+    animation:turbineSpin 3.6s linear infinite; }
+  @keyframes turbineSpin{ to{ transform:rotate(360deg); } }
+  .scene-bolt{ top:6%; color:#ffd83d; filter:drop-shadow(0 0 16px rgba(255,216,61,.9)); animation:boltFlicker 2.8s ease-in-out infinite; }
+  .scene-bolt svg{ width:52px; height:52px; }
+  @keyframes boltFlicker{ 0%,100%{ opacity:.35; transform:translateY(0); } 12%,20%{ opacity:1; } 16%{ opacity:.4; } 55%{ opacity:.9; transform:translateY(7px); } }
+  /* magnet mountain: peaks + floating magnet + field rings */
+  .peak{ bottom:0; clip-path:polygon(50% 0,100% 100%,0 100%); background:linear-gradient(180deg,rgba(177,140,255,.42),rgba(40,30,90,.24)); }
+  .peak.p1{ left:-70px; width:340px; height:40vh; } .peak.p2{ right:-80px; width:390px; height:46vh; }
+  .peak.p3{ left:38%; width:300px; height:26vh; opacity:.55; }
+  .snowcap{ bottom:calc(46vh - 52px); right:56px; width:118px; height:56px; clip-path:polygon(50% 0,100% 100%,0 100%); background:rgba(255,255,255,.8); }
+  .float-magnet{ top:7%; left:50%; margin-left:-42px; color:#ff4d6e; filter:drop-shadow(0 0 22px rgba(255,77,110,.8)); animation:magnetFloat 3.2s ease-in-out infinite; }
+  .float-magnet svg{ width:84px; height:84px; }
+  @keyframes magnetFloat{ 50%{ transform:translateY(-15px) rotate(-7deg); } }
+  .field-ring{ top:7%; left:50%; border:3px dashed rgba(125,220,255,.5); border-radius:50%; animation:ringPulse 3.2s ease-out infinite; }
+  @keyframes ringPulse{ 0%{ width:90px; height:90px; margin:-45px 0 0 -45px; opacity:.9; } 100%{ width:330px; height:330px; margin:-165px 0 0 -165px; opacity:0; } }
+  /* space station: stars + planet + orbiting satellite */
+  .stars{ inset:0; background-image:radial-gradient(2px 2px at 8% 18%,#fff,transparent),radial-gradient(1.6px 1.6px at 22% 64%,#cfe6ff,transparent),radial-gradient(2.2px 2.2px at 36% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 52% 38%,#ffe9a8,transparent),radial-gradient(2px 2px at 66% 16%,#fff,transparent),radial-gradient(1.6px 1.6px at 78% 58%,#cfe6ff,transparent),radial-gradient(2.2px 2.2px at 90% 26%,#fff,transparent),radial-gradient(1.6px 1.6px at 14% 84%,#fff,transparent),radial-gradient(2px 2px at 46% 82%,#cfe6ff,transparent),radial-gradient(1.6px 1.6px at 94% 78%,#ffe9a8,transparent); animation:starTwinkle 2.6s ease-in-out infinite alternate; }
+  @keyframes starTwinkle{ from{ opacity:.45; } to{ opacity:1; } }
+  .planet{ top:5%; right:4%; width:104px; height:104px; border-radius:50%; background:radial-gradient(circle at 34% 30%,#b18cff,#5b3df0 55%,#241257); box-shadow:0 0 44px rgba(140,110,255,.65); animation:flaskBob 5s ease-in-out infinite; }
+  .planet::after{ content:""; position:absolute; left:-34px; right:-34px; top:56%; height:22px; border:5px solid rgba(255,220,150,.75); border-top-color:transparent; border-radius:50%; transform:rotate(-14deg); }
+  .orbit{ top:16%; left:9%; width:170px; height:170px; border:2px dashed rgba(165,235,255,.35); border-radius:50%; animation:turbineSpin 9s linear infinite; }
+  .orbit::before{ content:""; position:absolute; left:50%; top:-11px; width:22px; height:22px; margin-left:-11px; border-radius:6px; background:linear-gradient(180deg,#ffe082,#f59e0b); box-shadow:0 0 18px rgba(255,201,60,.95); }
+  .earth-curve{ left:-20%; right:-20%; bottom:-46vh; height:56vh; border-radius:50%; background:radial-gradient(ellipse at 50% 0%,rgba(61,155,255,.55),rgba(10,40,110,.18) 62%,transparent 72%); }
+  /* panel tint per scene */
+  .panel::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none; transition:opacity 1s ease; }
+  .panel>*:not(.toast):not(.freeze-overlay):not(.ko-badge){ position:relative; z-index:1; }
+  body[data-scene="lab"] .panel::before{ background:linear-gradient(rgba(125,220,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,220,255,.05) 1px,transparent 1px); background-size:38px 38px; }
+  body[data-scene="power"] .panel::before{ background:radial-gradient(520px 240px at 50% 112%,rgba(255,150,40,.20),transparent 65%); }
+  body[data-scene="mountain"] .panel::before{ background:linear-gradient(180deg,transparent 62%,rgba(120,90,230,.16)); }
+  body[data-scene="space"] .panel::before{ background-image:radial-gradient(1.8px 1.8px at 16% 22%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 72% 14%,rgba(207,230,255,.8),transparent),radial-gradient(1.8px 1.8px at 86% 66%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 30% 78%,rgba(255,233,168,.8),transparent); }
+  .panel.event-shake{ animation:eventShake .6s ease; }
+  @keyframes eventShake{ 15%{ transform:translateX(-8px) rotate(-.5deg); } 35%{ transform:translateX(7px); } 55%{ transform:translateX(-5px); } 75%{ transform:translateX(4px); } }
+  .fighter.heal-glow .avatar{ border-color:#2ee59d; box-shadow:0 0 0 3px rgba(46,229,157,.5),0 0 28px rgba(46,229,157,.95); }
+  .super-badge{ top:2px; left:2px; background:#4a3200; color:#ffd83d; border:2px solid var(--gold); box-shadow:0 0 12px rgba(255,201,60,.9); }
+  /* topbar scene badge + active-event chip */
+  .scene-badge,.event-chip{ flex:none; display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:999px; font-weight:900; font-size:clamp(12.5px,1.6vw,16px); letter-spacing:.05em; white-space:nowrap; }
+  .scene-badge{ background:rgba(255,201,60,.14); border:1.5px solid var(--gold-deep); color:var(--gold); }
+  .scene-badge svg{ font-size:17px; }
+  .event-chip{ background:linear-gradient(180deg,#ffe082,var(--gold)); color:#241a00; box-shadow:0 0 18px rgba(255,201,60,.7); animation:ultGlow .6s ease-in-out infinite alternate; }
+  .event-chip[hidden]{ display:none; }
+  #sceneBanner{ position:fixed; left:50%; top:56px; transform:translate(-50%,-18px); z-index:44; pointer-events:none;
+    padding:10px 30px; border-radius:999px; font-weight:900; font-size:clamp(19px,3.4vw,30px); letter-spacing:.1em; color:#241a00;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep)); box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 44px rgba(255,201,60,.7);
+    opacity:0; transition:opacity .3s ease,transform .3s ease; white-space:nowrap; }
+  #sceneBanner.show{ opacity:1; transform:translate(-50%,0); }
+  /* blackout dim layer (inputs stay live: answering in the dark is the challenge) */
+  #blackout{ position:fixed; inset:0; z-index:43; pointer-events:none; opacity:0; transition:opacity .45s ease;
+    background:radial-gradient(340px 260px at 25% 55%,rgba(255,240,190,.16),transparent 70%),radial-gradient(340px 260px at 75% 55%,rgba(255,240,190,.16),transparent 70%),rgba(2,3,14,.62); }
+  #blackout.on{ opacity:1; animation:blackoutFlicker .5s steps(2) 3; }
+  @keyframes blackoutFlicker{ 50%{ opacity:.72; } }
+  /* ---------- random event card ---------- */
+  #eventCard{ z-index:53; background:rgba(4,6,20,.72); backdrop-filter:blur(4px); cursor:pointer; }
+  .event-sheet{ --ev:#ffc93c; width:min(560px,94vw); text-align:center; border-radius:28px; padding:clamp(20px,4.5vh,38px) clamp(18px,4vw,42px);
+    background:radial-gradient(420px 240px at 50% -8%,color-mix(in srgb,var(--ev) 42%,transparent),transparent 66%),linear-gradient(180deg,#1d2650,#10162f);
+    border:3px solid var(--ev); box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 54px color-mix(in srgb,var(--ev) 65%,transparent);
+    animation:eventCardIn .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes eventCardIn{ 0%{ transform:perspective(700px) rotateY(88deg) scale(.7); opacity:0; } 60%{ transform:perspective(700px) rotateY(-9deg) scale(1.05); opacity:1; } 100%{ transform:none; } }
+  .event-tag{ display:inline-block; padding:4px 18px; border-radius:999px; background:var(--ev); color:#141b3a; font-weight:900; letter-spacing:.3em; font-size:14px; }
+  .event-icon{ width:clamp(92px,17vh,132px); height:clamp(92px,17vh,132px); margin:14px auto 4px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 40% 32%,#fff8,#0000 55%),color-mix(in srgb,var(--ev) 30%,#141b3a);
+    border:3.5px solid var(--ev); color:var(--ev); box-shadow:0 0 38px color-mix(in srgb,var(--ev) 75%,transparent); }
+  .event-icon svg{ width:62%; height:62%; }
+  .event-sheet[data-event="storm"] .event-icon svg{ animation:turbineSpin 1.1s linear infinite; }
+  .event-sheet[data-event="treasure"] .event-icon{ animation:flaskBob 1.1s ease-in-out infinite; }
+  .event-sheet[data-event="blackout"] .event-icon svg{ animation:boltFlicker 1s ease-in-out infinite; }
+  .event-sheet[data-event="super"] .event-icon{ animation:ultGlow .45s ease-in-out infinite alternate; }
+  .event-name{ margin:6px 0 4px; font-size:clamp(38px,8vw,58px); font-weight:900; letter-spacing:.14em; line-height:1.15; color:#fff; text-shadow:0 0 34px var(--ev); }
+  .event-desc{ margin:0 auto; max-width:440px; color:var(--ink); font-weight:700; font-size:clamp(16px,2.6vw,20px); line-height:1.55; }
+  .event-effect{ margin:14px auto 0; max-width:460px; padding:10px 18px; border-radius:16px; background:rgba(0,0,0,.38); border:2px dashed var(--ev);
+    color:#ffe9a8; font-weight:900; font-size:clamp(16px,2.7vw,21px); line-height:1.5; }
+  .event-hint{ margin:14px 0 0; color:var(--muted); font-weight:700; font-size:14px; letter-spacing:.12em; }
+  @media (max-width:760px) and (orientation:portrait){
+    .scene-badge{ padding:3px 9px; font-size:12px; }
+    .event-chip{ padding:3px 9px; font-size:12px; }
+    #topbar .unit{ font-size:13.5px; }
+    #sceneBanner{ top:44px; padding:7px 20px; }
+    .flask{ width:46px; height:66px; } .tower{ width:96px; } .peak.p1{ width:210px; } .peak.p2{ width:240px; }
+    .planet{ width:66px; height:66px; } .orbit{ width:104px; height:104px; }
+    .float-magnet svg{ width:56px; height:56px; } .float-magnet{ margin-left:-28px; }
+  }
+  @media (max-width:980px){ #topbar .unit small{ display:none; } }
+  @media (max-width:760px) and (orientation:portrait){
+    .event-chip{ position:fixed; left:50%; top:42px; transform:translateX(-50%); z-index:44; }
+    #topbar{ gap:6px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flask,.bubble,.steam,.turbine::before,.scene-bolt,.float-magnet,.field-ring,.stars,.planet,.orbit,
+    .event-sheet,.event-icon,.event-icon svg,.event-chip{ animation:none; }
+  }
 </style>
 </head>
-<body>
+<body data-scene="lab">
+<div id="sceneLayer" aria-hidden="true">
+  <div class="scene scene-lab">
+    <i class="flask f1"></i><i class="flask f2"></i>
+    <i class="bubble" style="left:2.4%;bottom:12%;width:17px;height:17px"></i>
+    <i class="bubble" style="left:3.6%;bottom:9%;width:11px;height:11px;animation-delay:1.5s"></i>
+    <i class="bubble" style="right:2.6%;bottom:13%;width:14px;height:14px;animation-delay:.7s"></i>
+    <i class="bubble" style="right:4%;bottom:9%;width:10px;height:10px;animation-delay:2.4s"></i>
+  </div>
+  <div class="scene scene-power">
+    <i class="tower t1"></i><i class="tower t2"></i>
+    <i class="steam" style="left:26px;bottom:35vh"></i>
+    <i class="steam" style="left:44px;bottom:35vh;animation-delay:1.6s"></i>
+    <i class="steam" style="right:30px;bottom:29vh;animation-delay:.8s"></i>
+    <i class="turbine"></i>
+    <b class="scene-bolt" style="left:16%"><svg><use href="#i-bolt"/></svg></b>
+    <b class="scene-bolt" style="right:16%;animation-delay:1.3s"><svg><use href="#i-bolt"/></svg></b>
+  </div>
+  <div class="scene scene-mountain">
+    <i class="peak p3"></i><i class="peak p1"></i><i class="peak p2"></i><i class="snowcap"></i>
+    <i class="field-ring"></i>
+    <b class="float-magnet"><svg><use href="#i-magnet"/></svg></b>
+  </div>
+  <div class="scene scene-space">
+    <i class="stars"></i><i class="earth-curve"></i><i class="planet"></i><i class="orbit"></i>
+  </div>
+</div>
+<div id="sceneBanner" aria-hidden="true"></div>
+<div id="blackout" aria-hidden="true"></div>
 
 <!-- SVG icon library -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1231,6 +1377,31 @@
     </symbol>
     <symbol id="i-eye" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 5C6 5 2.4 9.3 1 12c1.4 2.7 5 7 11 7s9.6-4.3 11-7c-1.4-2.7-5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z"/>
+    </symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <rect x="2.5" y="8" width="16" height="8.5" rx="2"/><path d="M21.5 11v2.5" stroke-linecap="round"/>
+      </g>
+      <path d="M11.6 9.4 8.7 12.7h2l-1 2.4 3.1-3.6h-2.1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M7 3.5h10L21 9l-9 11.5L3 9z"/><path d="M3 9h18M12 20.5 8.4 9l2-5.5M12 20.5 15.6 9l-2-5.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.6 8.6 0 0 1 9.5 4 8.8 8.8 0 1 0 20 14.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3v5M16 3v5M5.5 8h13v3.5a6.5 6.5 0 0 1-13 0zM12 18v3"/>
+      </g>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 3h4M10.8 3v5.2L5 18.4A1.8 1.8 0 0 0 6.6 21h10.8A1.8 1.8 0 0 0 19 18.4L13.2 8.2V3"/>
+        <path d="M7.6 14.5h8.8"/>
+      </g>
     </symbol>
     <symbol id="i-flame" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 2s1 3.2-1.2 5.6C9 9.5 7.5 11 7.5 13.5a4.5 4.5 0 0 0 9 0c0-1.8-.8-3-1.7-4.2-.3 1-.9 1.7-1.8 2.1.3-3.2-.3-6.7-1-9.4ZM12 22a7 7 0 0 1-7-7c0-2.5 1.2-4.6 2.6-6.4C9.2 6.6 10.5 5 11 2.6c2.9 1.9 4.4 4.7 4.6 7.6.7-.5 1.3-1.2 1.8-2.1 1.6 1.9 2.6 4.2 2.6 6.9a7 7 0 0 1-8 7Z"/>
@@ -1316,6 +1487,8 @@
     電與磁 PK 闖關
     <small>六上自然・南一第四單元「奇妙的電磁世界」</small>
   </div>
+  <span class="scene-badge" id="sceneBadge" title="目前場景：隨關卡變化"></span>
+  <span class="event-chip" id="eventChip" hidden></span>
   <div class="spacer"></div>
   <button class="icon-btn" id="restartBtn" type="button" aria-label="重新開始">重新開始</button>
   <button class="icon-btn" id="muteBtn" type="button" aria-label="音效開關" aria-pressed="false" title="音效開／關">
@@ -1329,7 +1502,7 @@
 <div class="overlay" id="startScreen">
   <div class="sheet">
     <h1 class="title">電與磁雙人 PK 闖關</h1>
-    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 答對就攻擊，答錯扣血又鎖定！</p>
+    <p class="subtitle">六上自然・南一第四單元「奇妙的電磁世界」— 答對就攻擊，答錯扣血又鎖定，還有隨機事件與場景變化！</p>
     <div class="pick-wrap">
       <div class="pick-side red" id="pick-red">
         <div class="pick-head"><span class="vs-chip r">紅組</span><span class="hint">點選你的角色</span><span class="picked-name"></span></div>
@@ -1355,7 +1528,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>獲勝方式・角色養成解鎖</b><span>闖 10 關（第 3、6、9 關配對題）集鑰匙拼 10 字密碼開門，或把對手 HP 180 打到歸零 KO，都能獲勝。贏的角色得經驗升級、絕招變強；升到 Lv.2 解鎖指北針船長，Lv.3 解鎖電磁鐵機器人，進度存在這台裝置。</span></div>
+        <div><b>場景・事件・獲勝方式</b><span>場景隨關卡變：實驗室→發電廠→磁鐵山→太空站。兩邊合計每過 4 關抽事件卡（磁暴洗牌、短路扣領先者、充電站補落後者、寶藏線圈搶答、停電變暗、超導體雙倍），落後有逆轉機會。闖 10 關拼密碼開門，或 KO 對手獲勝，贏家得經驗升級解鎖角色。</span></div>
       </div>
     </div>
     <div class="progress-row" id="progressRow"></div>
@@ -1389,6 +1562,16 @@
     </div>
     <div class="mini-timebar"><i id="miniTimeFill"></i></div>
     <div class="mini-arena" id="miniArena"></div>
+  </div>
+</div>
+<div class="overlay" id="eventCard" hidden role="alertdialog" aria-label="隨機事件">
+  <div class="event-sheet" id="eventSheet">
+    <span class="event-tag">隨機事件</span>
+    <div class="event-icon" id="eventIcon"></div>
+    <h2 class="event-name" id="eventName">磁暴</h2>
+    <p class="event-desc" id="eventDesc"></p>
+    <div class="event-effect" id="eventEffect"></div>
+    <p class="event-hint">點一下繼續</p>
   </div>
 </div>
 <canvas id="confetti" hidden></canvas>
@@ -1996,6 +2179,48 @@
     [523, 659, 784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.1, 0.17, pan); });
     noiseHit(0.5, 0.1, 0.08, pan, 4800, 2, "bandpass", 7600);
   };
+  /* random-event / scene sounds */
+  sfx.eventDraw = function(){
+    noiseHit(0.3, 0, 0.12, 0, 900, 1.2, "bandpass", 4200);
+    [659, 880, 1175].forEach(function(f, i){ tone(f, 0.22, "triangle", 0.08 + i * 0.09, 0.17, 0); });
+    thump(0.34, 0.22, 0, 140, 55);
+  };
+  sfx.eventFx = function(id){
+    if (id === "storm"){
+      tone(440, 0.85, "sine", 0, 0.15, -0.4, 1320);
+      tone(1320, 0.7, "sine", 0.25, 0.12, 0.4, 520);
+      noiseHit(0.8, 0, 0.12, 0, 2400, 2.6, "bandpass", 700);
+    } else if (id === "short"){
+      [0, 0.09, 0.2, 0.34].forEach(function(t, i){
+        noiseHit(0.09, t, 0.2, 0, 4600 - i * 600, 1.1, "highpass");
+        tone(1500 - i * 300, 0.1, "sawtooth", t, 0.1, 0, 700 - i * 130);
+      });
+      thump(0.05, 0.3, 0, 130, 42);
+    } else if (id === "charge"){
+      [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f, 0.3, "triangle", i * 0.11, 0.17, 0); });
+      noiseHit(0.55, 0, 0.07, 0, 1500, 1.8, "bandpass", 5200);
+    } else if (id === "treasure"){
+      [1047, 1319, 1568, 2093, 2637].forEach(function(f, i){ tone(f, 0.24, "sine", i * 0.08, 0.16, 0); });
+      noiseHit(0.35, 0.05, 0.08, 0, 6400, 2.4, "bandpass", 8600);
+    } else if (id === "blackout"){
+      tone(880, 0.75, "sawtooth", 0, 0.1, 0, 110);
+      tone(440, 0.8, "triangle", 0.05, 0.12, 0, 82);
+      noiseHit(0.5, 0, 0.09, 0, 900, 0.8, "lowpass", 160);
+    } else if (id === "super"){
+      tone(392, 0.55, "sawtooth", 0, 0.1, 0, 1568);
+      [1175, 1568, 2093].forEach(function(f, i){ tone(f, 0.3, "triangle", 0.3 + i * 0.1, 0.16, 0); });
+      noiseHit(0.6, 0, 0.1, 0, 800, 1.4, "bandpass", 4600);
+    }
+  };
+  sfx.heal = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [659, 880, 1175].forEach(function(f, i){ tone(f * m, 0.3, "sine", i * 0.1, 0.16, pan); });
+    noiseHit(0.35, 0, 0.06, pan, 3200, 2, "bandpass", 6200);
+  };
+  sfx.scene = function(){
+    [523, 784, 1047].forEach(function(f, i){ tone(f, 0.34, "triangle", i * 0.12, 0.16, 0); });
+    noiseHit(0.55, 0, 0.1, 0, 700, 0.9, "bandpass", 3400);
+  };
   /* unlock audio on the very first interaction (browser autoplay rule),
      and give every enabled button a short tactile click */
   document.addEventListener("pointerdown", function(ev){
@@ -2038,6 +2263,8 @@
     shieldBadge.title = "護盾：擋下一次攻擊";
     var doubleBadge = el("span", "status-badge double-badge", "×2");
     doubleBadge.title = "雙倍傷害：下一次攻擊 ×2";
+    var superBadge = el("span", "status-badge super-badge", icon("bolt"));
+    superBadge.title = "超導體：下一次答對攻擊 ×2";
     fighter.appendChild(avatar); fighter.appendChild(fInfo); fighter.appendChild(combo);
     p.appendChild(fighter);
 
@@ -2146,7 +2373,7 @@
       hpBar:$(".hp-bar", fInfo), hpFill:$(".hp-bar i", fInfo), hpNum:$(".hp-num", fInfo),
       combo:combo, koBadge:koBadge,
       pipEls:pipEls, pipFills:pipFills, ultBtn:ultBtn, ultName:$(".ult-name", ultBtn),
-      itemsBox:itemsBox, shieldBadge:shieldBadge, doubleBadge:doubleBadge,
+      itemsBox:itemsBox, shieldBadge:shieldBadge, doubleBadge:doubleBadge, superBadge:superBadge,
       freezeOverlay:freezeOverlay, freezeLabel:$(".fz-label", freezeOverlay),
       freezeCount:$(".fz-count", freezeOverlay)
     };
@@ -2166,6 +2393,13 @@
   var clearedTotal = 0;       /* stages cleared by both sides combined */
   var nextMiniAt = 2;         /* every 2 combined clears -> mini-game */
   var miniTypeIdx = 0;        /* rotates wire -> compass -> coil */
+  var eventActive = false;    /* event card on screen: inputs paused */
+  var eventPending = false;   /* milestone reached, waiting for a calm moment */
+  var nextEventAt = 3;        /* combined clears 3,7,11,... (avg. every 2 questions each) */
+  var lastEventId = null, eventCount = 0;
+  var treasureActive = false; /* treasure coil: first correct answer +150 */
+  var blackoutTimer = null, eventTimer = null, eventShownAt = 0;
+  var currentScene = "lab";
   var raceStart = 0, frozenMs = 0, timerId = null, gameGen = 0;
   function opponent(side){ return sides[0] === side ? sides[1] : sides[0]; }
 
@@ -2211,6 +2445,10 @@
     gameGen++;
     cancelMini();
     miniPending = false; clearedTotal = 0; nextMiniAt = 2;
+    cancelEvent();
+    eventPending = false; nextEventAt = 3; lastEventId = null; eventCount = 0;
+    treasureActive = false; updateEventChip();
+    currentScene = "lab"; document.body.dataset.scene = "lab"; renderSceneBadge();
     $("#fxLayer").innerHTML = "";
     $("#ultFx").innerHTML = "";
     var drawnMc = drawFresh(BANK.length, 7, lastMcDraw);
@@ -2231,6 +2469,8 @@
       side.items = [];
       side.shield = false;
       side.doubleNext = false;
+      side.superNext = false;
+      side.treasureWins = 0;
       side.freezeUntil = 0;
       side.bet = false;
       side.miniWins = 0;
@@ -2259,8 +2499,8 @@
         else side.stages.push(mcStages[mcI++]);
       }
       side.cards = shuffle(PASSWORD.split("").map(function(ch, i){ return { ch:ch, idx:i }; }));
-      side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash");
-      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3");
+      side.el.panel.classList.remove("in-door", "in-match", "locked", "winner-flash", "event-shake");
+      side.el.fighter.classList.remove("hit", "shocked", "ko", "shielded", "fire-1", "fire-2", "fire-3", "heal-glow");
       side.el.koBadge.classList.remove("show");
       side.el.lock.classList.remove("open");
       side.el.lock.innerHTML = icon("lock");
@@ -2268,6 +2508,7 @@
       hideToast(side);
       renderAll(side);
     });
+    updateEventChip();
     gameOver = false; running = false; frozenMs = 0;
     stopTimer();
     sides.forEach(function(side){ side.el.timeVal.textContent = "0:00.0"; });
@@ -2282,6 +2523,7 @@
     side.el.avatar.innerHTML = charSVG(side.char.id);
     side.el.avatar.appendChild(side.el.shieldBadge);
     side.el.avatar.appendChild(side.el.doubleBadge);
+    side.el.avatar.appendChild(side.el.superBadge);
     side.el.fChar.textContent = side.char.name + " Lv." + charLevel(side.char.id);
     side.el.fMove.textContent = "招式：" + side.char.move + (ultBonus(side) ? "・絕招+" + ultBonus(side) : "");
     renderHP(side); renderCombo(side); renderStatus(side);
@@ -2289,6 +2531,7 @@
   function renderStatus(side){
     side.el.shieldBadge.classList.toggle("on", !!side.shield);
     side.el.doubleBadge.classList.toggle("on", !!side.doubleNext);
+    side.el.superBadge.classList.toggle("on", !!side.superNext);
     side.el.fighter.classList.toggle("shielded", !!side.shield);
   }
   function isFrozen(side){ return performance.now() < (side.freezeUntil || 0); }
@@ -2300,8 +2543,8 @@
       side.el.pipEls[i].classList.toggle("full", v >= 1);
     });
     var ready = energy >= 5;
-    side.el.ultBtn.classList.toggle("ready", ready && running && !gameOver && !mini);
-    side.el.ultBtn.disabled = !ready || !running || gameOver || isFrozen(side) || !!mini;
+    side.el.ultBtn.classList.toggle("ready", ready && running && !gameOver && !mini && !eventActive);
+    side.el.ultBtn.disabled = !ready || !running || gameOver || isFrozen(side) || !!mini || eventActive;
     side.el.ultName.textContent = side.char ? side.char.ult : "";
     side.el.ultBtn.setAttribute("aria-label",
       side.name + "絕招" + (side.char ? "「" + side.char.ult + "」" + side.char.ultDesc : "") +
@@ -2315,7 +2558,7 @@
       b.type = "button";
       b.title = item.full;
       b.setAttribute("aria-label", side.name + "使用道具：" + item.full);
-      b.disabled = !running || gameOver || isFrozen(side) || !!mini;
+      b.disabled = !running || gameOver || isFrozen(side) || !!mini || eventActive;
       b.addEventListener("click", function(){ useItem(side, idx); });
       box.appendChild(b);
     });
@@ -2387,6 +2630,7 @@
       side.el.lvLabel.textContent = stage && stage.type === "match" ? "配對題" : "選擇題";
       side.el.lvNum.innerHTML = cur + " <small>/ 10</small>";
     }
+    updateScene();
   }
   function renderScore(side, pop){
     side.el.scoreVal.textContent = side.score;
@@ -2470,7 +2714,7 @@
   }
   function renderBet(side){
     var q = side.stages && side.stages[side.level];
-    var canBet = running && !gameOver && !mini && side.phase === "quiz" &&
+    var canBet = running && !gameOver && !mini && !eventActive && side.phase === "quiz" &&
       q && q.type === "mc" && (q.attempts || 0) === 0 &&
       !side.locked && !isFrozen(side) && !isPenaltyLocked(side);
     side.el.betBtn.disabled = !canBet;
@@ -2485,7 +2729,7 @@
       : "答題前押注：第一答答對 <b>+100 分</b>，答錯 <b>-50 分</b>";
   }
   function toggleBet(side){
-    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || eventActive || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     var q = side.stages[side.level];
     if (!q || q.type !== "mc" || (q.attempts || 0) > 0) return;
     side.bet = !side.bet;
@@ -2551,14 +2795,14 @@
     });
   }
   function tapMatchLeft(side, stage, pairIdx){
-    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || eventActive || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     stage.selectedLeft = stage.selectedLeft === pairIdx ? null : pairIdx;
     syncMatchSelection(side, stage);
     sfx.tap(side);
   }
   function tapMatchRight(side, stage, pairIdx){
-    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || eventActive || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     if (stage.selectedLeft === null){
       showToast(side, "先點左邊的詞卡！", 1200);
@@ -2584,6 +2828,7 @@
       renderScore(side, true);
       sfx.card(side, stage.matchedCount);
       gainEnergy(side, 0.25);
+      claimTreasure(side);
       attack(side, 3, true);
       if (stage.matchedCount >= 4) completeMatchStage(side);
     } else {
@@ -2706,12 +2951,14 @@
   }
   function attack(attacker, dmg, small, instant){
     var defender = opponent(attacker);
-    if (attacker.doubleNext && dmg > 0){
-      attacker.doubleNext = false;
+    if (dmg > 0 && (attacker.doubleNext || attacker.superNext)){
+      var superUsed = !attacker.doubleNext && !!attacker.superNext;
+      if (attacker.doubleNext) attacker.doubleNext = false; else attacker.superNext = false;
       renderStatus(attacker);
       dmg = dmg * 2;
       var ac = centerOf(attacker.el.avatar);
-      floatText(ac.x, ac.y - 86, "雙倍傷害 ×2！", "", "#ffd83d", "clamp(20px,3vw,34px)");
+      floatText(ac.x, ac.y - 86, superUsed ? "超導體 ×2！" : "雙倍傷害 ×2！", "", "#ffd83d", "clamp(20px,3vw,34px)");
+      if (superUsed) updateEventChip();
     }
     var gen = gameGen;
     var from = centerOf(attacker.el.avatar);
@@ -2785,6 +3032,7 @@
     if (side.freezeTimer) clearInterval(side.freezeTimer);
     function tick(){
       if (gen !== gameGen){ clearInterval(side.freezeTimer); side.freezeTimer = null; return; }
+      if (eventActive){ side.freezeUntil += 100; return; }
       var remain = side.freezeUntil - performance.now();
       if (remain <= 0){
         clearInterval(side.freezeTimer); side.freezeTimer = null;
@@ -2837,7 +3085,7 @@
     }
   }
   function useItem(side, idx){
-    if (!running || gameOver || mini || isFrozen(side)) return;
+    if (!running || gameOver || mini || eventActive || isFrozen(side)) return;
     var item = (side.items || [])[idx];
     if (!item) return;
     if (item.id === "shield" && side.shield){ showToast(side, "已經有護盾了，先留著！", 1600); return; }
@@ -2935,7 +3183,7 @@
     setTimeout(function(){ fx.remove(); }, 1250);
   }
   function castUlt(side){
-    if (!running || gameOver || mini || isFrozen(side)) return;
+    if (!running || gameOver || mini || eventActive || isFrozen(side)) return;
     if ((side.energy || 0) < 5) return;
     if (side.locked){ showToast(side, "鎖定中不能放絕招！", 1200); return; }
     side.energy = 0;
@@ -2993,6 +3241,7 @@
       if (gen !== gameGen){
         clearInterval(side.penaltyTimer); side.penaltyTimer = null; return;
       }
+      if (eventActive){ side.penaltyUntil += 80; return; }
       var remain = side.penaltyUntil - performance.now();
       if (remain <= 0) endPenaltyLock(side);
       else side.el.lockCount.textContent = Math.ceil(remain / 1000);
@@ -3044,7 +3293,7 @@
 
   /* ---------- quiz flow ---------- */
   function answer(side, btn, optText){
-    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || eventActive || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
     if ((q.attempts || 0) >= MAX_ATTEMPTS) return;
@@ -3081,6 +3330,7 @@
           }, 500);
         }
       }
+      claimTreasure(side);
       attack(side, side.combo >= 3 ? 18 : 12, false);
       /* 對方正被鎖定時答對＝搶走這次攻擊，對方這題作廢換新題 */
       tryStealAttack(side);
@@ -3154,7 +3404,7 @@
 
   /* ---------- door flow ---------- */
   function tapCard(side, card, btn){
-    if (!running || gameOver || mini || isFrozen(side) || side.phase !== "door") return;
+    if (!running || gameOver || mini || eventActive || isFrozen(side) || side.phase !== "door") return;
     var pos = side.cards.indexOf(card);
     if (side.entered.indexOf(pos) !== -1) return;
     var need = PASSWORD[side.entered.length];
@@ -3176,17 +3426,17 @@
     }
   }
   function undoCard(side){
-    if (!running || gameOver || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
+    if (!running || gameOver || eventActive || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
     side.entered.pop();
     renderPassword(side); syncDoorBtns(side);
   }
   function clearCards(side){
-    if (!running || gameOver || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
+    if (!running || gameOver || eventActive || isFrozen(side) || side.phase !== "door" || !side.entered.length) return;
     side.entered = [];
     renderPassword(side); syncDoorBtns(side);
   }
   function useHint(side){
-    if (!running || gameOver || isFrozen(side) || side.phase !== "door") return;
+    if (!running || gameOver || eventActive || isFrozen(side) || side.phase !== "door") return;
     var pos = side.entered.length;
     if (pos >= 10) return;
     if (side.hintFor !== pos){
@@ -3196,6 +3446,263 @@
     }
     showToast(side, "提示：下一個字是 <b>「" + PASSWORD[pos] + "」</b>", 2600);
   }
+
+
+  /* ---------- terrain scenes: lab -> power plant -> magnet mountain -> space ---------- */
+  var SCENES = [
+    { id:"lab",      name:"實驗室",   icon:"flask"   },
+    { id:"power",    name:"發電廠",   icon:"bolt"    },
+    { id:"mountain", name:"磁鐵山",   icon:"magnet"  },
+    { id:"space",    name:"太空站",   icon:"compass" }
+  ];
+  var sceneBannerTimer = null;
+  function sceneIndexNow(){
+    var top = Math.max(sides[0].level || 0, sides[1].level || 0);
+    if (sides.some(function(x){ return x.phase === "door" || x.phase === "done"; })) return 3;
+    if (top >= 8) return 3;        /* stages 9-10 */
+    if (top >= 6) return 2;        /* stages 7-8 */
+    if (top >= 3) return 1;        /* stages 4-6 */
+    return 0;                      /* stages 1-3 */
+  }
+  function renderSceneBadge(){
+    var sc = SCENES[sceneIndexNow()];
+    var badge = $("#sceneBadge");
+    if (badge) badge.innerHTML = icon(sc.icon) + "場景・" + sc.name;
+  }
+  function updateScene(){
+    var sc = SCENES[sceneIndexNow()];
+    renderSceneBadge();
+    if (sc.id === currentScene) return;
+    currentScene = sc.id;
+    document.body.dataset.scene = sc.id;
+    if (!running || gameOver) return;
+    var banner = $("#sceneBanner");
+    banner.textContent = "場景變化：" + sc.name + "！";
+    banner.classList.add("show");
+    sfx.scene();
+    clearTimeout(sceneBannerTimer);
+    sceneBannerTimer = setTimeout(function(){ banner.classList.remove("show"); }, 2100);
+  }
+
+  /* ---------- random events (comeback-weighted, never twice in a row) ---------- */
+  var EVENTS = [
+    { id:"storm",    name:"磁暴",     icon:"compass", color:"#2ee6c8",
+      desc:"磁暴來襲！磁場大亂，指北針瘋狂亂轉，兩邊的選項位置都被攪亂了。" },
+    { id:"short",    name:"短路",     icon:"plug",    color:"#ffd83d",
+      desc:"電線短路冒火花！跑在前面的人先被電到，局勢可能就此翻盤。" },
+    { id:"charge",   name:"充電站",   icon:"battery", color:"#2ee59d",
+      desc:"路邊出現一座充電站！落後的一方趕快充電補血，把差距追回來。" },
+    { id:"treasure", name:"寶藏線圈", icon:"gem",     color:"#ffc93c",
+      desc:"地上出現一捲發亮的寶藏線圈！兩邊搶答，先答對的人抱走獎勵。" },
+    { id:"blackout", name:"停電",     icon:"moon",    color:"#b18cff",
+      desc:"啪！停電了！燈光熄滅幾秒鐘，靠記憶和膽量摸黑繼續作答。" },
+    { id:"super",    name:"超導體",   icon:"bolt",    color:"#ff8a3d",
+      desc:"線圈變成超導體，電流暢通無阻、幾乎沒有損耗！下一擊威力加倍。" }
+  ];
+  var pendingEvent = null;
+  function leaderSide(){
+    var a = sides[0], b = sides[1];
+    if (a.level !== b.level) return a.level > b.level ? a : b;
+    if (a.hp !== b.hp) return a.hp > b.hp ? a : b;
+    return a.score >= b.score ? a : b;
+  }
+  function isTied(){
+    var a = sides[0], b = sides[1];
+    return a.level === b.level && a.hp === b.hp && a.score === b.score;
+  }
+  function pickEvent(){
+    var leader = leaderSide(), trailer = opponent(leader);
+    var behind = (leader.hp - trailer.hp >= 28) || (leader.level - trailer.level >= 2);
+    var w = { storm:1, short:behind ? 2.4 : 1, charge:behind ? 3 : 1,
+              treasure:1.15, blackout:0.9, super:1.1 };
+    if (trailer.hp >= MAX_HP - 6) w.charge = 0.15;   /* nearly full: healing would waste */
+    if (leader.hp <= 14) w.short = 0.15;             /* never let an event finish someone */
+    if (treasureActive) w.treasure = 0;
+    if (sides.every(function(x){ return x.superNext; })) w.super = 0;
+    var pool = EVENTS.filter(function(ev){ return ev.id !== lastEventId && w[ev.id] > 0; });
+    var total = 0;
+    pool.forEach(function(ev){ total += w[ev.id]; });
+    var roll = Math.random() * total;
+    for (var i = 0; i < pool.length; i++){
+      roll -= w[pool[i].id];
+      if (roll <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+  function eventEffectText(ev, ctx){
+    if (ev.id === "storm") return "雙方選項立刻洗牌，重新找答案！";
+    if (ev.id === "short") return ctx.tied ? "雙方平手，各被電 -5 HP！"
+      : ctx.leader.name + "領先中，短路電擊 -10 HP！";
+    if (ev.id === "charge") return ctx.tied ? "雙方平手，各回復 +9 HP！"
+      : ctx.trailer.name + "落後中，充電回復 +18 HP！";
+    if (ev.id === "treasure") return "先答對一題（或配對一組）的人 +150 分！";
+    if (ev.id === "blackout") return "畫面變暗 3 秒，摸黑繼續答！";
+    return "雙方下一次答對攻擊 ×2（不與雙倍道具疊加）";
+  }
+  function updateEventChip(){
+    var chip = $("#eventChip");
+    if (!chip) return;
+    var parts = [];
+    if (!running || gameOver){ chip.hidden = true; chip.textContent = ""; return; }
+    if ($("#blackout").classList.contains("on")) parts.push("停電中…");
+    if (treasureActive) parts.push("寶藏線圈：先答對 +150 分");
+    if (sides.some(function(x){ return x.superNext; })) parts.push("超導體：下一擊 ×2");
+    chip.textContent = parts.join("・");
+    chip.hidden = !parts.length;
+  }
+  function shakePanel(side){
+    side.el.panel.classList.remove("event-shake");
+    void side.el.panel.offsetWidth;
+    side.el.panel.classList.add("event-shake");
+    setTimeout(function(){ side.el.panel.classList.remove("event-shake"); }, 650);
+  }
+  function healSide(side, amt){
+    var real = Math.min(amt, MAX_HP - side.hp);
+    side.hp += real;
+    renderHP(side);
+    var c = centerOf(side.el.avatar);
+    var burst = el("div", "burst");
+    burst.style.left = c.x + "px"; burst.style.top = c.y + "px";
+    burst.style.setProperty("--fx", "#2ee59d");
+    $("#fxLayer").appendChild(burst);
+    setTimeout(function(){ burst.remove(); }, 500);
+    floatText(c.x, c.y - 40, real > 0 ? "+" + real + " HP" : "HP 已滿",
+      "", "#2ee59d", "clamp(24px,3.6vw,42px)");
+    side.el.fighter.classList.add("heal-glow");
+    setTimeout(function(){ side.el.fighter.classList.remove("heal-glow"); }, 950);
+    sfx.heal(side);
+  }
+  function claimTreasure(side){
+    if (!treasureActive || gameOver) return;
+    treasureActive = false;
+    side.treasureWins = (side.treasureWins || 0) + 1;
+    side.score += 150;
+    renderScore(side, true);
+    var c = centerOf(side.el.avatar);
+    floatText(c.x, c.y - 92, "寶藏線圈 +150 分！", "", "#ffd83d", "clamp(20px,3.2vw,36px)");
+    sfx.eventFx("treasure");
+    showToast(side, "搶到寶藏線圈！<b>+150 分</b>", 2200);
+    showToast(opponent(side), "寶藏線圈被對方搶走了！", 2000);
+    updateEventChip();
+  }
+  function applyEvent(ev, ctx){
+    sfx.eventFx(ev.id);
+    if (ev.id === "storm"){
+      sides.forEach(function(side){
+        shuffleOpponent(side);
+        shakePanel(side);
+        showToast(side, "磁暴！選項被洗牌了，重新找答案！", 2200);
+      });
+    } else if (ev.id === "short"){
+      var targets = ctx.tied ? sides : [ctx.leader];
+      targets.forEach(function(side){
+        shakePanel(side);
+        var dmg = Math.min(ctx.tied ? 5 : 10, Math.max(0, side.hp - 1));
+        if (dmg > 0) applyDamage(side, dmg, "#ffd83d", true);
+        if (!gameOver) showToast(side, "短路電擊！<b>-" + dmg + " HP</b>", 2200);
+      });
+      if (!ctx.tied && !gameOver)
+        showToast(ctx.trailer, "領先的" + ctx.leader.name + "被短路電到了，追上去！", 2200);
+    } else if (ev.id === "charge"){
+      if (ctx.tied) sides.forEach(function(side){ healSide(side, 9); });
+      else {
+        healSide(ctx.trailer, 18);
+        showToast(ctx.trailer, "充電站補血！<b>+18 HP</b>，逆轉機會來了", 2400);
+        showToast(ctx.leader, "落後的" + ctx.trailer.name + "充電回血了，小心！", 2200);
+      }
+    } else if (ev.id === "treasure"){
+      treasureActive = true;
+      sides.forEach(function(side){
+        showToast(side, "寶藏線圈出現！先答對的人 <b>+150 分</b>", 2400);
+      });
+    } else if (ev.id === "blackout"){
+      $("#blackout").classList.add("on");
+      sides.forEach(function(side){ showToast(side, "停電了！摸黑作答 3 秒", 2000); });
+      clearTimeout(blackoutTimer);
+      var gen = gameGen;
+      blackoutTimer = setTimeout(function(){
+        $("#blackout").classList.remove("on");
+        updateEventChip();
+        if (gen === gameGen && running && !gameOver){
+          sfx.charge(null);
+          sides.forEach(function(side){ showToast(side, "燈亮了！繼續 PK", 1300); });
+        }
+      }, 3000);
+    } else if (ev.id === "super"){
+      sides.forEach(function(side){
+        side.superNext = true;
+        renderStatus(side);
+        showToast(side, "超導體！下一次答對攻擊 <b>×2</b>", 2400);
+      });
+    }
+    updateEventChip();
+  }
+  function triggerEvent(){
+    if (!running || gameOver || mini || eventActive) return;
+    eventPending = false;
+    var ev = pickEvent();
+    lastEventId = ev.id;
+    eventCount += 1;
+    var leader = leaderSide();
+    var ctx = { leader:leader, trailer:opponent(leader), tied:isTied() };
+    pendingEvent = { ev:ev, ctx:ctx };
+    var sheet = $("#eventSheet");
+    sheet.dataset.event = ev.id;
+    sheet.style.setProperty("--ev", ev.color);
+    $("#eventIcon").innerHTML = icon(ev.icon);
+    $("#eventName").textContent = ev.name;
+    $("#eventDesc").textContent = ev.desc;
+    $("#eventEffect").textContent = eventEffectText(ev, ctx);
+    /* restart the flip-in animation */
+    sheet.style.animation = "none";
+    void sheet.offsetWidth;
+    sheet.style.animation = "";
+    $("#eventCard").hidden = false;
+    eventActive = true;
+    eventShownAt = performance.now();
+    sfx.eventDraw();
+    sides.forEach(function(side){ renderAction(side); renderBet(side); });
+    clearTimeout(eventTimer);
+    eventTimer = setTimeout(closeEvent, 2700);
+  }
+  function closeEvent(){
+    if (!eventActive) return;
+    clearTimeout(eventTimer);
+    $("#eventCard").hidden = true;
+    eventActive = false;
+    if (running) raceStart += performance.now() - eventShownAt; /* pause the race clock */
+    var p = pendingEvent;
+    pendingEvent = null;
+    if (p && running && !gameOver) applyEvent(p.ev, p.ctx);
+    sides.forEach(function(side){ renderAction(side); renderBet(side); });
+  }
+  function cancelEvent(){
+    clearTimeout(eventTimer);
+    clearTimeout(blackoutTimer);
+    eventActive = false;
+    pendingEvent = null;
+    var card = $("#eventCard");
+    if (card) card.hidden = true;
+    var bo = $("#blackout");
+    if (bo) bo.classList.remove("on");
+    var banner = $("#sceneBanner");
+    if (banner) banner.classList.remove("show");
+  }
+  function scheduleEvent(delay, gen){
+    gen = gen == null ? gameGen : gen;
+    setTimeout(function(){
+      if (gen !== gameGen) return;
+      if (!running || gameOver){ eventPending = false; return; }
+      if (sides.some(function(x){ return x.phase !== "quiz" || x.level >= 10; })){
+        eventPending = false; return;
+      }
+      if (mini || miniPending || eventActive){ scheduleEvent(700, gen); return; }
+      triggerEvent();
+    }, delay);
+  }
+  $("#eventCard").addEventListener("click", function(){
+    if (performance.now() - eventShownAt > 850) closeEvent();
+  });
 
   /* ---------- operation mini-games (both sides at once, 15s race) ---------- */
   var MINI_TYPES = ["wire", "compass", "coil"];
@@ -3223,21 +3730,38 @@
   function noteStageCleared(side){
     if (gameOver || !running) return;
     clearedTotal += 1;
+    updateScene();
+    var doorPhase = sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; });
+    /* random event every 4 combined clears (3,7,11,...): about every 2 questions
+       per player, offset from the mini-game milestones so they never collide */
+    if (clearedTotal >= nextEventAt){
+      if (doorPhase) nextEventAt = clearedTotal + 4;
+      else {
+        nextEventAt += 4;
+        if (!eventPending){ eventPending = true; scheduleEvent(980); }
+      }
+    }
     if (mini || miniPending) return;
     if (clearedTotal < nextMiniAt) return;
-    if (sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; })){
+    if (doorPhase){
       nextMiniAt = clearedTotal + 2;
       return;
     }
     miniPending = true;
     nextMiniAt = clearedTotal + 2;
-    var gen = gameGen;
+    scheduleMini(780);
+  }
+  function scheduleMini(delay, gen){
+    gen = gen == null ? gameGen : gen;
     setTimeout(function(){
+      if (gen !== gameGen) return;
+      if (!running || gameOver){ miniPending = false; return; }
+      if (eventActive){ scheduleMini(650, gen); return; }
       miniPending = false;
-      if (gen !== gameGen || gameOver || !running || mini) return;
+      if (mini) return;
       if (sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; })) return;
       startMini();
-    }, 780);
+    }, delay);
   }
 
   function cancelMini(){
@@ -3697,6 +4221,10 @@
     if (gameOver) return;
     gameOver = true;
     miniPending = false;
+    eventPending = false;
+    treasureActive = false;
+    cancelEvent();
+    updateEventChip();
     cancelMini();
     if (method === "door") side.phase = "done";
     frozenMs = performance.now() - raceStart;
@@ -3737,6 +4265,7 @@
       card.appendChild(el("div", "rc-row", "<span>剩餘 HP</span><b>" + Math.max(0, s.hp) + " / " + MAX_HP + "</b>"));
       card.appendChild(el("div", "rc-row", "<span>進度</span><b>" + progressText(s) + "</b>"));
       card.appendChild(el("div", "rc-row", "<span>操作小遊戲</span><b>贏 " + (s.miniWins || 0) + " 場</b>"));
+      card.appendChild(el("div", "rc-row", "<span>寶藏線圈</span><b>搶到 " + (s.treasureWins || 0) + " 次</b>"));
       box.appendChild(card);
     });
 
@@ -3922,6 +4451,10 @@
   function backToSelect(){
     running = false; gameOver = true; stopTimer();
     miniPending = false;
+    eventPending = false;
+    treasureActive = false;
+    cancelEvent();
+    updateEventChip();
     cancelMini();
     $("#victory").hidden = true;
     $("#countdown").hidden = true;
