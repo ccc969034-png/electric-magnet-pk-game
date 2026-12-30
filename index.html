@@ -867,10 +867,320 @@
   #startScreen .rule span{ font-size:13px; line-height:1.45; }
   #startScreen .start-hint{ margin-bottom:9px; }
   #startScreen .big-btn{ min-height:54px; padding:12px 52px; font-size:26px; }
+
+  /* ---------- bet bar ---------- */
+  .bet-bar{ flex:none; display:flex; align-items:center; gap:9px; }
+  .bet-btn{
+    flex:none; min-height:42px; padding:6px 18px; border-radius:999px;
+    border:2.5px dashed var(--gold-deep); background:rgba(255,201,60,.08); color:var(--gold);
+    font-size:clamp(14px,1.7vw,18px); font-weight:900; letter-spacing:.05em;
+    touch-action:manipulation; user-select:none; transition:transform .08s, background .15s, color .15s, box-shadow .15s;
+  }
+  .bet-btn:active:not(:disabled){ transform:scale(.95); }
+  .bet-btn.on{
+    border-style:solid; border-color:#ffe082; color:#241a00;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep));
+    box-shadow:0 0 18px rgba(255,201,60,.75); animation:ultGlow .55s ease-in-out infinite alternate;
+  }
+  .bet-btn:disabled{ opacity:.4; cursor:default; animation:none; }
+  .bet-hint{ color:var(--muted); font-size:clamp(12px,1.35vw,14.5px); font-weight:700; line-height:1.3; }
+  .bet-hint b{ color:var(--gold); }
+
+  /* ---------- character progression ---------- */
+  .char-card.locked{ opacity:.55; filter:grayscale(.8); cursor:not-allowed; }
+  .char-card .c-level{
+    display:inline-block; margin-top:3px; padding:1px 10px; border-radius:999px;
+    background:rgba(255,201,60,.16); border:1.5px solid var(--gold-deep); color:var(--gold);
+    font-size:clamp(11px,1.3vw,13px); font-weight:900; letter-spacing:.06em;
+  }
+  .char-card .c-lock{
+    position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit;
+    background:rgba(8,11,30,.45); color:#fff; font-weight:900; font-size:clamp(13px,1.6vw,16px);
+    line-height:1.5; padding:8px; text-align:center;
+  }
+  .char-card .c-lock svg{ font-size:30px; color:var(--gold); display:block; margin:0 auto 2px; }
+  .progress-row{
+    display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+    margin:0 0 10px; color:var(--muted); font-weight:700; font-size:14.5px;
+  }
+  .progress-row b{ color:var(--gold); }
+  .reset-progress{
+    min-height:36px; padding:4px 14px; border-radius:999px; font-size:13px; font-weight:700;
+    background:rgba(255,255,255,.05); border:1.5px solid var(--line); color:var(--muted);
+    touch-action:manipulation;
+  }
+  .reset-progress.arm{ border-color:#ff8a94; color:#ffb3ab; }
+  .progress-box{
+    margin:0 auto 18px; max-width:560px; padding:11px 16px; border-radius:16px;
+    border:2px solid var(--gold-deep); background:rgba(255,201,60,.10);
+    font-weight:700; font-size:clamp(14px,2.2vw,17px); line-height:1.65;
+  }
+  .progress-box b{ color:var(--gold); }
+  .progress-box:empty{ display:none; }
+  #startScreen .rules{ grid-template-columns:repeat(2,1fr); }
+
+  /* ---------- mini-game overlay ---------- */
+  #miniGame{ z-index:52; padding:10px; background:rgba(6,9,26,.88); }
+  .mini-sheet{
+    width:min(1180px,100%); height:100%; max-height:calc(100dvh - 20px);
+    display:flex; flex-direction:column; gap:10px;
+    background:linear-gradient(180deg,#1a2249,#10162f); border:2.5px solid var(--gold-deep);
+    border-radius:24px; padding:clamp(10px,2vh,18px) clamp(12px,2vw,24px);
+    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 44px rgba(255,201,60,.28);
+  }
+  .mini-head{ flex:none; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .mini-tag{
+    flex:none; background:linear-gradient(180deg,#ffe082,var(--gold)); color:#241a00;
+    font-weight:900; letter-spacing:.1em; padding:5px 16px; border-radius:999px;
+    font-size:clamp(13px,1.8vw,17px); box-shadow:0 4px 14px rgba(255,201,60,.5);
+  }
+  .mini-title{ font-size:clamp(22px,3.6vw,36px); font-weight:900; letter-spacing:.05em; line-height:1.15; }
+  .mini-how{ flex:1; min-width:200px; color:var(--muted); font-weight:700; font-size:clamp(13.5px,1.9vw,18px); line-height:1.45; }
+  .mini-how b{ color:var(--gold); }
+  .mini-clock{
+    flex:none; min-width:86px; text-align:center; padding:4px 14px; border-radius:16px;
+    background:rgba(0,0,0,.4); border:2px solid var(--line);
+    font-size:clamp(26px,4vw,40px); font-weight:900; font-variant-numeric:tabular-nums; line-height:1.15;
+  }
+  .mini-clock small{ display:block; font-size:11px; letter-spacing:.24em; color:var(--muted); }
+  .mini-clock.urgent{ color:#ff8a94; border-color:#ff4d5e; animation:hpPulse .5s ease-in-out infinite; }
+  .mini-timebar{ flex:none; height:12px; border-radius:99px; background:rgba(255,255,255,.10); border:1.5px solid var(--line); overflow:hidden; }
+  .mini-timebar i{ display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#2ee59d,#ffc93c 65%,#ff5d5d); }
+  .mini-arena{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; position:relative; }
+  .mini-side{
+    --team:var(--red); --team-deep:var(--red-deep);
+    position:relative; min-height:0; display:flex; flex-direction:column; gap:8px;
+    border-radius:20px; border:2.5px solid color-mix(in srgb, var(--team) 70%, transparent);
+    background:radial-gradient(520px 260px at 50% -12%, color-mix(in srgb, var(--team) 26%, transparent), transparent 65%), linear-gradient(180deg,#171f42,#10162f);
+    padding:clamp(8px,1.6vh,16px) clamp(10px,1.6vw,20px); overflow:hidden;
+  }
+  .mini-side.blue{ --team:var(--blue); --team-deep:var(--blue-deep); }
+  .mini-side.won{ animation:winFlash .45s ease 4; border-color:var(--gold); }
+  .mini-side-head{ flex:none; display:flex; align-items:center; gap:10px; }
+  .mini-side-head .vs-chip{ padding:3px 18px; font-size:clamp(15px,2vw,19px); }
+  .mini-status{ margin-left:auto; font-weight:900; font-size:clamp(14px,2vw,19px); color:var(--gold); font-variant-numeric:tabular-nums; text-align:right; }
+  .mini-progress{ flex:none; height:14px; border-radius:99px; background:rgba(0,0,0,.4); border:1.5px solid var(--line); overflow:hidden; }
+  .mini-progress i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--team-deep),var(--team),#fff); transition:width .18s ease; }
+  .mini-play{ flex:1; min-height:0; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  .mini-ready{
+    position:absolute; inset:0; z-index:5; display:grid; place-items:center; pointer-events:none;
+    font-size:clamp(40px,8vw,84px); font-weight:900; letter-spacing:.12em; color:#fff;
+    text-shadow:0 0 50px rgba(255,201,60,.9), 0 8px 0 rgba(0,0,0,.4);
+  }
+  .mini-banner{
+    position:absolute; left:50%; top:50%; z-index:6; transform:translate(-50%,-50%) rotate(-3deg);
+    padding:16px 42px; border-radius:22px; text-align:center; pointer-events:none;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep)); color:#241a00;
+    font-size:clamp(26px,5vw,48px); font-weight:900; letter-spacing:.06em; line-height:1.3;
+    box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 60px rgba(255,201,60,.8);
+    animation:miniBannerIn .45s cubic-bezier(.2,1.6,.4,1);
+  }
+  .mini-banner small{ display:block; font-size:.42em; letter-spacing:.04em; }
+  @keyframes miniBannerIn{ from{ transform:translate(-50%,-50%) rotate(-3deg) scale(2); opacity:0; } }
+
+  /* wire mini-game */
+  .wire-stage{ position:relative; width:min(100%,460px); flex:1; min-height:0; }
+  .wire-lines{ position:absolute; inset:0; width:100%; height:100%; }
+  .wire-lines line{ stroke-width:2.6; stroke-linecap:round; opacity:.95; }
+  .wire-bulb{
+    position:absolute; left:50%; top:0; transform:translateX(-50%); text-align:center;
+    font-weight:900; font-size:clamp(13px,1.8vw,16px); color:var(--muted); line-height:1.2;
+  }
+  .wire-bulb .bulb-globe{
+    width:clamp(52px,9vh,78px); height:clamp(52px,9vh,78px); margin:0 auto 2px; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #3a4470, #1a2249 72%);
+    border:3px solid #525d8c; display:grid; place-items:center; transition:all .25s;
+  }
+  .wire-bulb .bulb-globe svg{ width:58%; height:58%; color:#7c88b8; }
+  .wire-bulb.lit{ color:var(--gold); }
+  .wire-bulb.lit .bulb-globe{
+    background:radial-gradient(circle at 42% 38%, #fffbe8, #ffe082 55%, #f59e0b);
+    border-color:#ffe082; box-shadow:0 0 34px rgba(255,220,90,.95), 0 0 80px rgba(255,180,0,.6);
+  }
+  .wire-bulb.lit .bulb-globe svg{ color:#b45309; }
+  .wire-col-label{ position:absolute; top:24%; font-weight:900; font-size:clamp(12px,1.6vw,15px); color:var(--muted); letter-spacing:.08em; }
+  .wire-node{
+    position:absolute; width:clamp(58px,10.5vh,86px); height:clamp(58px,10.5vh,86px);
+    transform:translate(-50%,-50%); border-radius:50%; z-index:2;
+    border:4px solid #fff; color:#fff; font-weight:900; font-size:clamp(13px,1.8vw,17px);
+    display:grid; place-items:center; line-height:1.15; padding:4px;
+    touch-action:manipulation; user-select:none; box-shadow:0 8px 20px rgba(0,0,0,.45);
+    transition:transform .1s, box-shadow .15s, filter .15s;
+  }
+  .wire-node:active:not(:disabled){ transform:translate(-50%,-50%) scale(.92); }
+  .wire-node.selected{ box-shadow:0 0 0 4px var(--gold), 0 0 30px rgba(255,201,60,.9); transform:translate(-50%,-50%) scale(1.12); }
+  .wire-node.done{ filter:saturate(.55) brightness(1.12); box-shadow:0 0 0 3px #2ee59d, 0 0 22px rgba(46,229,157,.7); }
+  .wire-node.wrong{ animation:shake .4s ease; }
+  .wire-node:disabled{ cursor:default; }
+
+  /* compass mini-game */
+  .compass-wrap{ display:flex; flex-direction:column; align-items:center; gap:8px; min-height:0; flex:1; justify-content:center; width:100%; }
+  .compass-target{ flex:none; font-weight:900; font-size:clamp(16px,2.4vw,23px); }
+  .compass-target b{ color:var(--gold); font-size:1.18em; }
+  .compass-dial{
+    position:relative; width:min(56vw,42vh,340px); aspect-ratio:1; flex:none;
+    border-radius:50%; border:5px solid #c98a1b;
+    background:radial-gradient(circle at 50% 42%, #fdf6e0, #f3e2ae 78%);
+    box-shadow:0 16px 38px rgba(0,0,0,.5), inset 0 0 0 6px rgba(138,90,0,.25);
+    touch-action:none; user-select:none; cursor:grab;
+  }
+  .compass-dial:active{ cursor:grabbing; }
+  .compass-dir{
+    position:absolute; transform:translate(-50%,-50%); font-weight:900;
+    font-size:clamp(15px,2.6vh,22px); color:#5b4a1e; pointer-events:none;
+  }
+  .compass-dir.north{ color:#c81e3a; }
+  .compass-target-mark{
+    position:absolute; left:50%; top:50%; width:0; height:0; pointer-events:none;
+  }
+  .compass-target-mark i{
+    position:absolute; left:-17px; top:calc(-1 * min(28vw,21vh,170px) + 4px);
+    width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    background:var(--gold); color:#241a00; font-style:normal; font-weight:900; font-size:19px;
+    border:3px solid #b45309; box-shadow:0 0 20px rgba(255,201,60,.9);
+    animation:keyPulse 1s ease-in-out infinite;
+  }
+  .compass-needle{ position:absolute; left:50%; top:50%; width:0; height:0; pointer-events:none; }
+  .compass-needle .n-half,.compass-needle .s-half{
+    position:absolute; left:-13px; width:26px; height:min(24vw,18vh,146px);
+    clip-path:polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .compass-needle .n-half{ bottom:0; background:linear-gradient(180deg,#ff5d6e,#c81e3a); }
+  .compass-needle .s-half{ top:0; background:linear-gradient(0deg,#7cc0ff,#1565d8); transform:rotate(180deg); }
+  .compass-pin{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 40% 35%,#ffe082,var(--gold-deep));
+    border:3px solid #8a5a00; pointer-events:none; z-index:3;
+  }
+  .compass-magnet{
+    position:absolute; width:clamp(44px,8vh,62px); height:clamp(44px,8vh,62px);
+    transform:translate(-50%,-50%); pointer-events:none; z-index:4;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));
+  }
+  .compass-magnet svg{ width:100%; height:100%; }
+  .compass-hold{ flex:none; width:min(90%,340px); height:16px; border-radius:99px; background:rgba(0,0,0,.4); border:1.5px solid var(--line); overflow:hidden; }
+  .compass-hold i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#2ee59d,#a7f3c9); }
+  .compass-btns{ flex:none; display:flex; gap:14px; }
+  .compass-btn{
+    min-width:clamp(76px,14vw,110px); min-height:54px; border-radius:16px;
+    border:2.5px solid color-mix(in srgb, var(--team) 65%, #2b3560);
+    background:linear-gradient(180deg,#263162,#182146); color:var(--ink);
+    font-size:clamp(17px,2.4vw,22px); font-weight:900;
+    touch-action:none; user-select:none;
+  }
+  .compass-btn:active:not(:disabled){ transform:scale(.94); border-color:var(--gold); }
+  .compass-btn:disabled{ opacity:.4; }
+
+  /* coil mini-game */
+  .coil-stage{ display:flex; flex-direction:column; align-items:center; gap:clamp(8px,1.8vh,16px); flex:1; justify-content:center; width:100%; min-height:0; }
+  .coil-nail{
+    position:relative; width:min(92%,420px); height:clamp(64px,13vh,104px); flex:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .coil-core{
+    position:absolute; left:6%; right:6%; top:50%; height:34%; transform:translateY(-50%);
+    border-radius:99px; background:linear-gradient(180deg,#c7d2e8,#7d90ad 55%,#54657f);
+    border:2.5px solid #3a4a63;
+  }
+  .coil-loops{ position:absolute; left:14%; right:14%; top:6%; bottom:6%; display:flex; gap:2px; }
+  .coil-loops i{
+    flex:1; border-radius:99px; border:4px solid rgba(224,123,36,.16);
+    transition:border-color .12s, box-shadow .12s;
+  }
+  .coil-loops i.on{ border-color:#e07b24; box-shadow:0 0 10px rgba(255,150,40,.55); }
+  .coil-clips{ flex:none; display:flex; gap:clamp(8px,2vw,18px); min-height:clamp(40px,8vh,60px); align-items:center; }
+  .coil-clip{ width:clamp(34px,6.5vh,50px); height:clamp(34px,6.5vh,50px); color:#525d8c; transition:all .25s; }
+  .coil-clip svg{ width:100%; height:100%; }
+  .coil-clip.got{ color:var(--gold); transform:translateY(-8px) rotate(-10deg) scale(1.14); filter:drop-shadow(0 0 12px rgba(255,201,60,.85)); }
+  .coil-count{ flex:none; font-weight:900; font-size:clamp(17px,2.6vw,25px); font-variant-numeric:tabular-nums; }
+  .coil-count b{ color:var(--gold); font-size:1.25em; }
+  .coil-btn{
+    flex:none; width:min(92%,420px); min-height:clamp(66px,12vh,92px); border-radius:22px;
+    border:none; color:#241a00; font-size:clamp(24px,4vw,36px); font-weight:900; letter-spacing:.1em;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep));
+    box-shadow:0 8px 0 #b45309, 0 18px 36px rgba(245,158,11,.4);
+    touch-action:manipulation; user-select:none;
+  }
+  .coil-btn:active:not(:disabled){ transform:translateY(5px); box-shadow:0 3px 0 #b45309; }
+  .coil-btn:disabled{ opacity:.45; }
+  .item-btn.just-drawn{ animation:itemIn .45s ease; border-color:var(--gold); }
+
+  @media (max-width:760px) and (orientation:portrait){
+    .bet-bar{ gap:6px; }
+    .bet-btn{ min-height:34px; padding:4px 12px; font-size:13.5px; }
+    .bet-hint{ font-size:11.5px; }
+    #miniGame{ padding:6px; }
+    .mini-sheet{ padding:9px 10px; gap:7px; border-radius:18px; }
+    .mini-head{ gap:8px; }
+    .mini-how{ min-width:0; flex-basis:100%; order:3; font-size:13px; }
+    .mini-clock{ min-width:66px; padding:2px 10px; }
+    .mini-arena{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:8px; }
+    .mini-side{ padding:7px 10px; gap:5px; border-radius:16px; }
+    .compass-dial{ width:min(44vw,24vh,220px); }
+    .compass-target-mark i{ top:calc(-1 * min(22vw,12vh,110px) + 2px); width:28px; height:28px; font-size:16px; left:-14px; }
+    .compass-needle .n-half,.compass-needle .s-half{ height:min(18vw,10vh,92px); }
+    .compass-btn{ min-height:44px; min-width:84px; font-size:16px; }
+    .compass-target{ font-size:15px; }
+    .wire-node{ width:52px; height:52px; font-size:12px; border-width:3px; }
+    .wire-bulb .bulb-globe{ width:44px; height:44px; }
+    .coil-btn{ min-height:56px; font-size:23px; }
+    .coil-nail{ height:54px; }
+    .progress-row{ font-size:13px; margin-bottom:7px; }
+  }
+  @media (max-height:700px) and (orientation:landscape){
+    .bet-btn{ min-height:34px; padding:4px 13px; font-size:14px; }
+    .mini-how{ font-size:14px; }
+    .compass-dial{ width:min(40vw,38vh,300px); }
+    .compass-btn{ min-height:44px; }
+    .coil-btn{ min-height:58px; }
+  }
+
   @media (max-width:760px) and (orientation:portrait){
     .c-ult-desc{ display:none; }
     #startScreen .char-card svg{ width:44px; height:44px; }
     #startScreen .big-btn{ min-height:50px; padding:11px 46px; font-size:22px; }
+  }
+
+  /* ---------- start screen fit + locked card readability ---------- */
+  .char-card{ min-width:0; }
+  .char-card .c-name,.char-card .c-move{ overflow-wrap:anywhere; }
+  .char-card .c-lock{ background:rgba(8,11,30,.88); }
+  #startScreen .sheet{ padding-top:12px; padding-bottom:14px; }
+  #startScreen h1.title{ font-size:clamp(28px,4.4vw,40px); }
+  #startScreen .subtitle{ margin-bottom:9px; font-size:clamp(13px,2vw,16px); }
+  #startScreen .pick-wrap{ margin-bottom:9px; }
+  #startScreen .pick-side{ padding:9px 12px 11px; }
+  #startScreen .pick-head{ margin-bottom:7px; }
+  #startScreen .char-card{ padding:6px 8px 6px; }
+  #startScreen .char-card svg{ width:clamp(36px,4.8vh,44px); height:clamp(36px,4.8vh,44px); }
+  #startScreen .char-card .c-name{ font-size:clamp(14px,1.7vw,17px); }
+  #startScreen .char-card .c-level{ margin-top:2px; padding:0 9px; font-size:12px; }
+  #startScreen .char-card .c-move{ font-size:clamp(11.5px,1.3vw,13.5px); margin-top:1px; line-height:1.3; }
+  #startScreen .rules{ grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:8px; }
+  #startScreen .rule b{ font-size:14px; line-height:1.35; }
+  #startScreen .rule{ padding:7px 12px; gap:3px; }
+  #startScreen .rule svg{ font-size:19px; }
+  #startScreen .rule b{ font-size:15px; }
+  #startScreen .rule span{ font-size:12px; line-height:1.38; }
+  #startScreen .progress-row{ margin-bottom:7px; font-size:13.5px; }
+  #startScreen .start-hint{ margin-bottom:8px; font-size:13.5px; }
+  #startScreen .big-btn{ min-height:50px; padding:10px 50px; font-size:24px; }
+  @media (max-width:760px) and (orientation:portrait){
+    /* bet bar must not squeeze the 4 options off the panel */
+    .keys-row{ display:none; }
+    .bet-hint{ display:none; }
+    .bet-btn{ min-height:29px; padding:3px 12px; font-size:13px; }
+    .bet-bar{ gap:0; }
+    #startScreen .char-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+    #startScreen .char-card{ padding:5px 3px; }
+    #startScreen .char-card svg{ width:36px; height:36px; }
+    #startScreen .char-card .c-name{ font-size:12px; }
+    #startScreen .char-card .c-level{ font-size:10.5px; padding:0 5px; }
+    #startScreen .char-card .c-move{ font-size:10.5px; }
+    #startScreen .char-card .c-move:nth-of-type(3){ display:none; }
+    #startScreen .pick-side{ padding:7px 8px 8px; }
+    #startScreen .progress-row{ font-size:12.5px; gap:7px; }
+    .reset-progress{ min-height:32px; font-size:12px; padding:3px 10px; }
   }
 </style>
 </head>
@@ -1033,17 +1343,22 @@
     <div class="rules">
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>
-        <div><b>答對攻擊・答錯扣血鎖定</b><span>選擇題答對打對手 -12 HP，連續答對冒火、3 連擊起 -18；配對一組 -3 HP。答錯自己 -10 HP 並鎖定 3 秒，對方趁鎖定答對就搶走攻擊、你的這題作廢換新題；每題最多答 2 次，2 次都錯也換新題，亂點沒用！</span></div>
+        <div><b>答對攻擊・答錯扣血鎖定・可賭分</b><span>選擇題答對打對手 -12 HP（3 連擊起 -18），配對一組 -3 HP。答錯自己 -10 HP 並鎖定 3 秒，對方趁鎖定答對就搶攻換題；每題最多答 2 次，亂點沒用！答題前可按「賭分」押 50 分：第一答答對多拿 100 分，答錯扣 50 分，落後就靠它逆轉。</span></div>
+      </div>
+      <div class="rule">
+        <svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>
+        <div><b>連擊抽道具・集能量放絕招</b><span>連續答對頭像冒火，連對 2 題抽 1 張道具卡（冰凍、護盾、雙倍傷害、偷看），開局與過第 5 關也各抽 1 張。答對集能量，集滿 5 格按「絕招」放角色大招，護盾連絕招也擋得住。</span></div>
+      </div>
+      <div class="rule">
+        <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
+        <div><b>操作小遊戲穿插競速</b><span>兩邊合計每答對 2 關，就跳出 15 秒操作小遊戲，左右同時操作：接電線點亮燈泡、拖磁鐵讓指北針指到目標方向、連點繞線圈吸迴紋針，三種輪替。先完成（或時間到進度高）的贏，額外打對手 -15 HP！</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
-        <div><b>集能量放絕招・抽道具</b><span>答對集 1 格能量（配對一關共 1 格），集滿 5 格按「絕招」放角色大招。開局與過完第 5 關各抽 1 張道具：冰凍、護盾、雙倍傷害、偷看，點了就用。</span></div>
-      </div>
-      <div class="rule">
-        <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
-        <div><b>兩種獲勝方式</b><span>闖 10 關（第 3、6、9 關配對題）集鑰匙解密碼：把對手 HP 180 打到歸零 KO，或拼出 10 字密碼先開門，都能獲勝！護盾能擋下一次攻擊，連絕招也擋得住。</span></div>
+        <div><b>獲勝方式・角色養成解鎖</b><span>闖 10 關（第 3、6、9 關配對題）集鑰匙拼 10 字密碼開門，或把對手 HP 180 打到歸零 KO，都能獲勝。贏的角色得經驗升級、絕招變強；升到 Lv.2 解鎖指北針船長，Lv.3 解鎖電磁鐵機器人，進度存在這台裝置。</span></div>
       </div>
     </div>
+    <div class="progress-row" id="progressRow"></div>
     <p class="start-hint" id="startHint">紅組和藍組都選好角色後，就能開始 PK（兩組可以選同一隻）</p>
     <button class="big-btn" id="startBtn" type="button" disabled>開始 PK</button>
   </div>
@@ -1058,8 +1373,22 @@
     <div class="win-char" id="winChar" aria-hidden="true"></div>
     <h2 class="win-name" id="winName">紅組獲勝！</h2>
     <p class="win-sub" id="winSub"></p>
+    <div class="progress-box" id="progressBox"></div>
     <div class="result" id="resultBox"></div>
     <button class="big-btn" id="againBtn" type="button">再玩一次</button>
+  </div>
+</div>
+<!-- mini-game overlay: both sides play at once -->
+<div class="overlay" id="miniGame" hidden>
+  <div class="mini-sheet">
+    <div class="mini-head">
+      <span class="mini-tag">操作小遊戲</span>
+      <div class="mini-title" id="miniTitle">接電線點亮燈泡</div>
+      <div class="mini-how" id="miniHow"></div>
+      <div class="mini-clock" id="miniClock"><small>剩餘秒數</small><span id="miniClockNum">15</span></div>
+    </div>
+    <div class="mini-timebar"><i id="miniTimeFill"></i></div>
+    <div class="mini-arena" id="miniArena"></div>
   </div>
 </div>
 <canvas id="confetti" hidden></canvas>
@@ -1266,10 +1595,10 @@
   var WRONG_LOCK_MS = 3000; // 答錯鎖定作答的時間
   var MAX_ATTEMPTS = 2;     // 每題選擇題最多作答次數，2 次都錯換新題
   var CHARACTERS = [
-    { id:"magnet",  name:"磁鐵俠",       move:"磁力衝擊波", ult:"磁力風暴", ultDesc:"對手 -30 HP",               fx:"#ff4d6e", kind:"orb"  },
-    { id:"mouse",   name:"閃電鼠",       move:"十萬伏特",   ult:"雷霆萬鈞", ultDesc:"對手 -22 HP＋冰凍 2 秒",     fx:"#ffd83d", kind:"bolt" },
-    { id:"compass", name:"指北針船長",   move:"磁針飛鏢",   ult:"磁場混亂", ultDesc:"對手 -10 HP＋選項洗牌鎖定 3 秒", fx:"#2ee6c8", kind:"dart" },
-    { id:"robot",   name:"電磁鐵機器人", move:"電磁砲",     ult:"電磁砲",   ultDesc:"對手 -26 HP＋自己獲得護盾",   fx:"#b18cff", kind:"cannon" }
+    { id:"magnet",  name:"磁鐵俠",       move:"磁力衝擊波", ult:"磁力風暴", ultDesc:"對手 -30 HP",               ultDmg:30, fx:"#ff4d6e", kind:"orb"  },
+    { id:"mouse",   name:"閃電鼠",       move:"十萬伏特",   ult:"雷霆萬鈞", ultDesc:"對手 -22 HP＋冰凍 2 秒",     ultDmg:22, fx:"#ffd83d", kind:"bolt" },
+    { id:"compass", name:"指北針船長",   move:"磁針飛鏢",   ult:"磁場混亂", ultDesc:"對手 -10 HP＋選項洗牌鎖定 3 秒", ultDmg:10, fx:"#2ee6c8", kind:"dart" },
+    { id:"robot",   name:"電磁鐵機器人", move:"電磁砲",     ult:"電磁砲",   ultDesc:"對手 -26 HP＋自己獲得護盾",   ultDmg:26, fx:"#b18cff", kind:"cannon" }
   ];
   var ITEMS = [
     { id:"freeze", name:"冰凍",     full:"冰凍（對手 3 秒不能作答）", icon:"snow"   },
@@ -1279,6 +1608,64 @@
   ];
   function charSVG(id){ return '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#char-' + id + '"/></svg>'; }
   var picks = { red:null, blue:null };
+  /* ---------- character progression (saved on this device) ---------- */
+  var PROGRESS_KEY = "em-pk-progress-v1";
+  var LEVEL_XP = [0, 40, 110, 220, 380]; /* Lv.1..Lv.5 thresholds */
+  function freshProgress(){
+    var chars = {};
+    CHARACTERS.forEach(function(ch){ chars[ch.id] = { xp:0, wins:0 }; });
+    return { wins:0, games:0, chars:chars };
+  }
+  function loadProgress(){
+    var base = freshProgress();
+    try {
+      var raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return base;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return base;
+      base.wins = Math.max(0, data.wins | 0);
+      base.games = Math.max(0, data.games | 0);
+      CHARACTERS.forEach(function(ch){
+        var c = data.chars && data.chars[ch.id];
+        if (c){
+          base.chars[ch.id].xp = Math.max(0, c.xp | 0);
+          base.chars[ch.id].wins = Math.max(0, c.wins | 0);
+        }
+      });
+      return base;
+    } catch (e){ return base; }
+  }
+  var progress = loadProgress();
+  function saveProgress(){
+    try { window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e){}
+  }
+  function charXP(id){ return (progress.chars[id] && progress.chars[id].xp) || 0; }
+  function charLevel(id){
+    var xp = charXP(id), lv = 1;
+    for (var i = 0; i < LEVEL_XP.length; i++) if (xp >= LEVEL_XP[i]) lv = i + 1;
+    return lv;
+  }
+  function maxCharLevel(){
+    var m = 1;
+    CHARACTERS.forEach(function(ch){ m = Math.max(m, charLevel(ch.id)); });
+    return m;
+  }
+  function isUnlocked(ch){
+    if (ch.id === "compass") return maxCharLevel() >= 2 || progress.wins >= 1;
+    if (ch.id === "robot") return maxCharLevel() >= 3 || progress.wins >= 3;
+    return true;
+  }
+  function unlockHint(ch){
+    if (ch.id === "compass") return "任一角色升到 Lv.2 解鎖";
+    if (ch.id === "robot") return "任一角色升到 Lv.3 解鎖";
+    return "";
+  }
+  function unlockedCount(){
+    return CHARACTERS.filter(isUnlocked).length;
+  }
+  function ultBonus(side){ return side && side.char ? (charLevel(side.char.id) - 1) * 3 : 0; }
+  function ultDamage(side){ return (side.char.ultDmg || 20) + ultBonus(side); }
+
 
   /* ---------- sound (WebAudio, all synthesized — no audio files) ---------- */
   var audioCtx = null, masterGain = null, noiseBuf = null, muted = false;
@@ -1558,13 +1945,64 @@
       tone(660, 0.34, "sine", 0, 0.09, pan, 990);
     }
   };
+
+  /* mini-game / bet / progression sounds */
+  sfx.bet = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [1319, 1568, 2093].forEach(function(f, i){ tone(f * m, 0.14, "triangle", i * 0.06, 0.15, pan); });
+    noiseHit(0.12, 0.02, 0.06, pan, 6000, 2.4, "bandpass", 8200);
+  };
+  sfx.betWin = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [1047, 1319, 1568, 2093].forEach(function(f, i){ tone(f * m, 0.22, "triangle", i * 0.08, 0.17, pan); });
+    noiseHit(0.3, 0.05, 0.08, pan, 5200, 2, "bandpass", 8000);
+  };
+  sfx.miniStart = function(){
+    [523, 659, 784, 1047].forEach(function(f, i){ tone(f, 0.2, "square", i * 0.09, 0.08, 0); tone(f * 2, 0.2, "sine", i * 0.09, 0.1, 0); });
+    noiseHit(0.4, 0, 0.09, 0, 900, 0.7, "bandpass", 3600);
+  };
+  sfx.miniTick = function(urgent){
+    tone(urgent ? 1175 : 880, 0.12, "square", 0, 0.08, 0);
+  };
+  sfx.connect = function(side, step){
+    var pan = panOf(side), m = pitchOf(side) * (1 + (step || 0) * 0.12);
+    tone(784 * m, 0.16, "triangle", 0, 0.18, pan);
+    tone(1175 * m, 0.22, "triangle", 0.07, 0.18, pan);
+    noiseHit(0.14, 0, 0.08, pan, 4200, 1.6, "highpass");
+  };
+  sfx.coil = function(side, step){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(step || 0, 25) * 0.022);
+    noiseHit(0.045, 0, 0.09, pan, 2400, 1.2, "highpass");
+    tone(660 * m, 0.09, "triangle", 0, 0.13, pan, 880 * m);
+  };
+  sfx.clip = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(1568 * m, 0.18, "sine", 0, 0.16, pan);
+    tone(2093 * m, 0.26, "sine", 0.07, 0.14, pan);
+    noiseHit(0.1, 0, 0.07, pan, 6400, 3, "bandpass");
+  };
+  sfx.compassHold = function(side){
+    var pan = panOf(side);
+    tone(1047 * pitchOf(side), 0.3, "sine", 0, 0.12, pan, 1568 * pitchOf(side));
+  };
+  sfx.miniWin = function(side){
+    var pan = panOf(side) * 0.6, m = pitchOf(side);
+    [784, 988, 1175, 1568].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.11, 0.19, pan); });
+    noiseHit(0.7, 0.1, 0.1, 0, 1200, 0.5, "bandpass", 2200);
+    thump(0, 0.2, pan, 140, 55);
+  };
+  sfx.levelUp = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    [523, 659, 784, 1047, 1319, 1568].forEach(function(f, i){ tone(f * m, 0.3, "triangle", i * 0.1, 0.17, pan); });
+    noiseHit(0.5, 0.1, 0.08, pan, 4800, 2, "bandpass", 7600);
+  };
   /* unlock audio on the very first interaction (browser autoplay rule),
      and give every enabled button a short tactile click */
   document.addEventListener("pointerdown", function(ev){
     ensureAudio();
     var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
     if (!btn || btn.disabled || btn.id === "muteBtn") return;
-    var host = btn.closest(".panel, .pick-side");
+    var host = btn.closest(".panel, .pick-side, .mini-side");
     var side = host ? (host.classList.contains("blue") ? "blue" : "red") : null;
     sfx.click(side);
   }, true);
@@ -1656,7 +2094,13 @@
       '<span class="lock-count">3</span>');
     lockBanner.setAttribute("role", "status");
     var options = el("div", "options");
-    quiz.appendChild(question); quiz.appendChild(lockBanner); quiz.appendChild(options);
+    var betBar = el("div", "bet-bar");
+    var betBtn = el("button", "bet-btn", "賭分 50 分");
+    betBtn.type = "button";
+    betBtn.setAttribute("aria-pressed", "false");
+    var betHint = el("span", "bet-hint", "答題前押注：第一答答對 <b>+100 分</b>，答錯 <b>-50 分</b>");
+    betBar.appendChild(betBtn); betBar.appendChild(betHint);
+    quiz.appendChild(question); quiz.appendChild(lockBanner); quiz.appendChild(betBar); quiz.appendChild(options);
     play.appendChild(quiz);
 
     var match = el("div", "match");
@@ -1695,7 +2139,7 @@
       panel:p, level:level, lvLabel:$(".lv-label", level), lvNum:$(".lv-num", level),
       timeVal:$(".s-val", timeStat), scoreStat:scoreStat, scoreVal:$(".s-val", scoreStat),
       keyEls:keyEls, lock:lock, pwLabel:pwLabel, slotEls:slotEls,
-      question:question, options:options, match:match, cards:cards,
+      question:question, options:options, match:match, cards:cards, betBtn:betBtn, betHint:betHint,
       lockBanner:lockBanner, lockMsg:$(".lock-msg", lockBanner), lockCount:$(".lock-count", lockBanner),
       backBtn:backBtn, clearBtn:clearBtn, hintBtn:hintBtn, toast:toast,
       fighter:fighter, avatar:avatar, fChar:$(".f-char", fInfo), fMove:$(".f-move", fInfo),
@@ -1707,6 +2151,7 @@
       freezeCount:$(".fz-count", freezeOverlay)
     };
     ultBtn.addEventListener("click", function(){ castUlt(side); });
+    betBtn.addEventListener("click", function(){ toggleBet(side); });
 
     backBtn.addEventListener("click", function(){ undoCard(side); });
     clearBtn.addEventListener("click", function(){ clearCards(side); });
@@ -1715,6 +2160,12 @@
 
   /* ---------- game state ---------- */
   var running = false, gameOver = false;
+  var BET_STAKE = 50, BET_PRIZE = 100, MINI_DAMAGE = 15, MINI_SECONDS = 15;
+  var mini = null;            /* active mini-game state, or null */
+  var miniPending = false;    /* milestone reached, waiting to open */
+  var clearedTotal = 0;       /* stages cleared by both sides combined */
+  var nextMiniAt = 2;         /* every 2 combined clears -> mini-game */
+  var miniTypeIdx = 0;        /* rotates wire -> compass -> coil */
   var raceStart = 0, frozenMs = 0, timerId = null, gameGen = 0;
   function opponent(side){ return sides[0] === side ? sides[1] : sides[0]; }
 
@@ -1752,11 +2203,14 @@
     side.usedMc.push(bi);
     var fresh = makeMcStage(bi);
     side.stages[side.level] = fresh;
+    side.bet = false; /* question replaced: stake cancelled, no loss */
     renderQuestion(side);
     return fresh;
   }
   function setupGame(){
     gameGen++;
+    cancelMini();
+    miniPending = false; clearedTotal = 0; nextMiniAt = 2;
     $("#fxLayer").innerHTML = "";
     $("#ultFx").innerHTML = "";
     var drawnMc = drawFresh(BANK.length, 7, lastMcDraw);
@@ -1778,6 +2232,8 @@
       side.shield = false;
       side.doubleNext = false;
       side.freezeUntil = 0;
+      side.bet = false;
+      side.miniWins = 0;
       side.penaltyUntil = 0;
       side.penaltyStealable = false;
       if (side.penaltyTimer){ clearInterval(side.penaltyTimer); side.penaltyTimer = null; }
@@ -1826,8 +2282,8 @@
     side.el.avatar.innerHTML = charSVG(side.char.id);
     side.el.avatar.appendChild(side.el.shieldBadge);
     side.el.avatar.appendChild(side.el.doubleBadge);
-    side.el.fChar.textContent = side.char.name;
-    side.el.fMove.textContent = "招式：" + side.char.move;
+    side.el.fChar.textContent = side.char.name + " Lv." + charLevel(side.char.id);
+    side.el.fMove.textContent = "招式：" + side.char.move + (ultBonus(side) ? "・絕招+" + ultBonus(side) : "");
     renderHP(side); renderCombo(side); renderStatus(side);
   }
   function renderStatus(side){
@@ -1844,8 +2300,8 @@
       side.el.pipEls[i].classList.toggle("full", v >= 1);
     });
     var ready = energy >= 5;
-    side.el.ultBtn.classList.toggle("ready", ready && running && !gameOver);
-    side.el.ultBtn.disabled = !ready || !running || gameOver || isFrozen(side);
+    side.el.ultBtn.classList.toggle("ready", ready && running && !gameOver && !mini);
+    side.el.ultBtn.disabled = !ready || !running || gameOver || isFrozen(side) || !!mini;
     side.el.ultName.textContent = side.char ? side.char.ult : "";
     side.el.ultBtn.setAttribute("aria-label",
       side.name + "絕招" + (side.char ? "「" + side.char.ult + "」" + side.char.ultDesc : "") +
@@ -1859,13 +2315,14 @@
       b.type = "button";
       b.title = item.full;
       b.setAttribute("aria-label", side.name + "使用道具：" + item.full);
-      b.disabled = !running || gameOver || isFrozen(side);
+      b.disabled = !running || gameOver || isFrozen(side) || !!mini;
       b.addEventListener("click", function(){ useItem(side, idx); });
       box.appendChild(b);
     });
     for (var e = (side.items || []).length; e < 2; e++){
       box.appendChild(el("span", "item-empty", "道具格"));
     }
+    if (side.el.betBtn) renderBet(side);
   }
   function gainEnergy(side, amt){
     var before = side.energy || 0;
@@ -1886,6 +2343,8 @@
     var item = ITEMS[Math.floor(Math.random() * ITEMS.length)];
     side.items.push(item);
     renderAction(side);
+    var drawnBtn = side.el.itemsBox.children[side.items.length - 1];
+    if (drawnBtn && drawnBtn.classList) drawnBtn.classList.add("just-drawn");
     if (announce){
       sfx.item(side);
       var gen = gameGen;
@@ -2007,6 +2466,32 @@
       b.addEventListener("click", function(){ answer(side, b, optText); });
       side.el.options.appendChild(b);
     });
+    renderBet(side);
+  }
+  function renderBet(side){
+    var q = side.stages && side.stages[side.level];
+    var canBet = running && !gameOver && !mini && side.phase === "quiz" &&
+      q && q.type === "mc" && (q.attempts || 0) === 0 &&
+      !side.locked && !isFrozen(side) && !isPenaltyLocked(side);
+    side.el.betBtn.disabled = !canBet;
+    side.el.betBtn.classList.toggle("on", !!side.bet);
+    side.el.betBtn.setAttribute("aria-pressed", String(!!side.bet));
+    side.el.betBtn.textContent = side.bet ? "已押 50 分！答對 +100" : "賭分 50 分";
+    side.el.betBtn.setAttribute("aria-label",
+      side.name + (side.bet ? "已押注 50 分，第一答答對多拿 100 分，答錯扣 50 分，點按取消押注"
+                            : "押注 50 分，第一答答對多拿 100 分，答錯扣 50 分"));
+    side.el.betHint.innerHTML = side.bet
+      ? "已押注！第一答答對 <b>+100 分</b>，答錯 <b>-50 分</b>（再點一次取消）"
+      : "答題前押注：第一答答對 <b>+100 分</b>，答錯 <b>-50 分</b>";
+  }
+  function toggleBet(side){
+    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    var q = side.stages[side.level];
+    if (!q || q.type !== "mc" || (q.attempts || 0) > 0) return;
+    side.bet = !side.bet;
+    if (side.bet) sfx.bet(side); else sfx.tap(side);
+    renderBet(side);
+    if (side.bet) showToast(side, "押注 50 分！第一答答對多拿 <b>100 分</b>", 1600);
   }
   function renderMatch(side, stage){
     var box = side.el.match;
@@ -2066,14 +2551,14 @@
     });
   }
   function tapMatchLeft(side, stage, pairIdx){
-    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     stage.selectedLeft = stage.selectedLeft === pairIdx ? null : pairIdx;
     syncMatchSelection(side, stage);
     sfx.tap(side);
   }
   function tapMatchRight(side, stage, pairIdx){
-    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     if (side.stages[side.level] !== stage || stage.matched[pairIdx]) return;
     if (stage.selectedLeft === null){
       showToast(side, "先點左邊的詞卡！", 1200);
@@ -2124,6 +2609,7 @@
     renderPassword(side, justIdx);
     sfx.key(side);
     showToast(side, "配對完成！鑰匙 +1，解鎖密碼一字", 1600);
+    noteStageCleared(side);
     setTimeout(function(){
       side.locked = false;
       if (gameOver) return;
@@ -2351,7 +2837,7 @@
     }
   }
   function useItem(side, idx){
-    if (!running || gameOver || isFrozen(side)) return;
+    if (!running || gameOver || mini || isFrozen(side)) return;
     var item = (side.items || [])[idx];
     if (!item) return;
     if (item.id === "shield" && side.shield){ showToast(side, "已經有護盾了，先留著！", 1600); return; }
@@ -2449,7 +2935,7 @@
     setTimeout(function(){ fx.remove(); }, 1250);
   }
   function castUlt(side){
-    if (!running || gameOver || isFrozen(side)) return;
+    if (!running || gameOver || mini || isFrozen(side)) return;
     if ((side.energy || 0) < 5) return;
     if (side.locked){ showToast(side, "鎖定中不能放絕招！", 1200); return; }
     side.energy = 0;
@@ -2462,19 +2948,19 @@
       if (gen !== gameGen || gameOver) return;
       var id = side.char.id;
       if (id === "magnet"){
-        applyDamage(opp, 30, side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false);
       } else if (id === "mouse"){
         freezeSide(opp, 2, "雷霆冰凍");
-        applyDamage(opp, 22, side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false);
       } else if (id === "compass"){
         shuffleOpponent(opp);
         freezeSide(opp, 3, "磁場混亂");
-        applyDamage(opp, 10, side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false);
         if (!gameOver) showToast(opp, "磁場混亂！選項被洗牌了！", 2200);
       } else if (id === "robot"){
         side.shield = true;
         renderStatus(side);
-        applyDamage(opp, 26, side.char.fx, false);
+        applyDamage(opp, ultDamage(side), side.char.fx, false);
         if (!gameOver) showToast(side, "電磁砲命中，自己獲得護盾！", 2200);
       }
     }, 560);
@@ -2500,6 +2986,7 @@
     void side.el.lockBanner.offsetWidth;
     side.el.lockBanner.classList.add("show");
     setOptionsEnabled(side);
+    renderBet(side);
     if (side.penaltyTimer) clearInterval(side.penaltyTimer);
     var gen = gameGen;
     side.penaltyTimer = setInterval(function(){
@@ -2522,6 +3009,7 @@
       b.classList.remove("wrong");
     });
     setOptionsEnabled(side);
+    renderBet(side);
     syncQuestionTag(side);
     if (running && !gameOver && !isFrozen(side)){
       var q = side.stages[side.level];
@@ -2556,7 +3044,7 @@
 
   /* ---------- quiz flow ---------- */
   function answer(side, btn, optText){
-    if (!running || gameOver || side.locked || isFrozen(side) || side.phase !== "quiz") return;
+    if (!running || gameOver || mini || side.locked || isFrozen(side) || side.phase !== "quiz") return;
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
     if ((q.attempts || 0) >= MAX_ATTEMPTS) return;
@@ -2568,19 +3056,39 @@
       var justIdx = side.level;
       side.level += 1;
       side.score += 100;
+      var betWon = !!side.bet && (q.attempts || 0) === 0;
+      if (betWon) side.score += BET_PRIZE;
+      side.bet = false;
       side.combo += 1;
       renderCombo(side);
       sfx.correct(side.combo, side);
       sfx.key(side);
       if (side.combo >= 2) sfx.flame(side, side.combo);
       gainEnergy(side, 1);
+      if (betWon){
+        sfx.betWin(side);
+        var bc = centerOf(side.el.avatar);
+        floatText(bc.x, bc.y - 92, "賭贏 +" + BET_PRIZE + " 分！", "", "#ffd83d", "clamp(20px,3vw,34px)");
+      }
       if (side.level === 5) drawItem(side, true);
+      if (side.combo >= 2 && side.combo % 2 === 0){
+        if (!drawItem(side, true)){
+          side.score += 50;
+          var gen3 = gameGen;
+          setTimeout(function(){
+            if (gen3 === gameGen && running && !gameOver)
+              showToast(side, side.combo + " 連擊獎勵：道具格滿了，改拿 <b>+50 分</b>", 2200);
+          }, 500);
+        }
+      }
       attack(side, side.combo >= 3 ? 18 : 12, false);
       /* 對方正被鎖定時答對＝搶走這次攻擊，對方這題作廢換新題 */
       tryStealAttack(side);
       renderScore(side, true);
       renderKeys(side, justIdx);
       renderPassword(side, justIdx);
+      renderBet(side);
+      noteStageCleared(side);
       var gen = gameGen;
       setTimeout(function(){
         if (gen !== gameGen) return;
@@ -2590,6 +3098,14 @@
         else { renderLevel(side); renderKeys(side); renderStage(side); }
       }, 300);
     } else {
+      var betLost = !!side.bet && (q.attempts || 0) === 0;
+      if (betLost){
+        side.score -= BET_STAKE;
+        side.bet = false;
+        renderScore(side, true);
+        var lc = centerOf(side.el.avatar);
+        floatText(lc.x, lc.y - 92, "賭輸 -" + BET_STAKE + " 分", "self", null, "clamp(19px,2.8vw,32px)");
+      }
       q.attempts = (q.attempts || 0) + 1;
       if (!q.tried) q.tried = [];
       q.tried.push(optText);
@@ -2638,7 +3154,7 @@
 
   /* ---------- door flow ---------- */
   function tapCard(side, card, btn){
-    if (!running || gameOver || isFrozen(side) || side.phase !== "door") return;
+    if (!running || gameOver || mini || isFrozen(side) || side.phase !== "door") return;
     var pos = side.cards.indexOf(card);
     if (side.entered.indexOf(pos) !== -1) return;
     var need = PASSWORD[side.entered.length];
@@ -2681,6 +3197,475 @@
     showToast(side, "提示：下一個字是 <b>「" + PASSWORD[pos] + "」</b>", 2600);
   }
 
+  /* ---------- operation mini-games (both sides at once, 15s race) ---------- */
+  var MINI_TYPES = ["wire", "compass", "coil"];
+  var MINI_INFO = {
+    wire:    { title:"接電線點亮燈泡",
+               how:"先點左邊一條<b>彩色電線</b>，再點右邊<b>同顏色接點</b>連起來。3 條都接好，燈泡就亮了，先亮的贏！" },
+    compass: { title:"指北針偏轉大挑戰",
+               how:"<b>拖曳磁鐵</b>繞著指北針轉（或按住左右轉按鈕），讓磁針紅色 N 極指到<b>金色目標方向</b>，穩穩保持住就贏！" },
+    coil:    { title:"電磁鐵吸迴紋針",
+               how:"<b>連點大按鈕</b>繞線圈，圈數越多磁力越強。繞滿 <b>25 圈</b>吸起 5 支迴紋針，先吸滿的贏！" }
+  };
+  var COMPASS_DIRS = [
+    { name:"北方", angle:0 }, { name:"東北方", angle:45 },
+    { name:"東方", angle:90 }, { name:"東南方", angle:135 },
+    { name:"南方", angle:180 }, { name:"西南方", angle:225 },
+    { name:"西方", angle:270 }, { name:"西北方", angle:315 }
+  ];
+  var WIRE_COLORS = [
+    { name:"紅線", color:"#ff4d5e" },
+    { name:"黃線", color:"#e8a400" },
+    { name:"藍線", color:"#3d9bff" }
+  ];
+  var COIL_TARGET = 25;
+
+  function noteStageCleared(side){
+    if (gameOver || !running) return;
+    clearedTotal += 1;
+    if (mini || miniPending) return;
+    if (clearedTotal < nextMiniAt) return;
+    if (sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; })){
+      nextMiniAt = clearedTotal + 2;
+      return;
+    }
+    miniPending = true;
+    nextMiniAt = clearedTotal + 2;
+    var gen = gameGen;
+    setTimeout(function(){
+      miniPending = false;
+      if (gen !== gameGen || gameOver || !running || mini) return;
+      if (sides.some(function(s){ return s.phase !== "quiz" || s.level >= 10; })) return;
+      startMini();
+    }, 780);
+  }
+
+  function cancelMini(){
+    if (mini && mini.timer){ clearInterval(mini.timer); }
+    mini = null;
+    var overlay = $("#miniGame");
+    if (overlay) overlay.hidden = true;
+    var arena = $("#miniArena");
+    if (arena) arena.innerHTML = "";
+  }
+
+  function miniProgressOf(st){
+    if (!mini) return 0;
+    if (st.done) return 1;
+    if (mini.type === "wire") return st.connected / 3;
+    if (mini.type === "coil") return Math.min(1, st.taps / COIL_TARGET);
+    if (mini.type === "compass"){
+      var diff = angleDiff(st.needleAngle, mini.target.angle);
+      return Math.min(0.99, st.hold + (1 - diff / 180) * 0.08);
+    }
+    return 0;
+  }
+  function angleDiff(a, b){
+    var d = Math.abs(((a - b) % 360 + 360) % 360);
+    return d > 180 ? 360 - d : d;
+  }
+  function updateMiniSide(st){
+    var pct = Math.round(miniProgressOf(st) * 100);
+    st.progressFill.style.width = pct + "%";
+    if (mini.type === "wire"){
+      st.statusEl.textContent = st.done ? "燈泡亮了！" : "已接好 " + st.connected + " / 3 條線";
+    } else if (mini.type === "coil"){
+      st.statusEl.textContent = st.done ? "吸滿 5 支！" :
+        "線圈 " + st.taps + " / " + COIL_TARGET + " 圈・迴紋針 " + Math.floor(st.taps / 5) + " / 5";
+      if (st.countEl) st.countEl.innerHTML =
+        "線圈 <b>" + st.taps + "</b> / " + COIL_TARGET + " 圈・吸起迴紋針 <b>" +
+        Math.floor(st.taps / 5) + "</b> / 5 支";
+    } else if (mini.type === "compass"){
+      var diff = Math.round(angleDiff(st.needleAngle, mini.target.angle));
+      st.statusEl.textContent = st.done ? "指對方向了！" :
+        (diff <= 14 ? "保持住！ " + Math.round(st.hold * 100) + "%" : "還差 " + diff + " 度");
+      if (st.holdFill) st.holdFill.style.width = Math.round(st.hold * 100) + "%";
+    }
+  }
+  function miniReady(st){
+    return mini && mini.go && !mini.resolved && !st.done && running && !gameOver;
+  }
+  function finishMiniSide(st){
+    if (!mini || mini.resolved || st.done) return;
+    st.done = true;
+    updateMiniSide(st);
+    resolveMini(st.side);
+  }
+
+  function startMini(){
+    var type = MINI_TYPES[miniTypeIdx % MINI_TYPES.length];
+    miniTypeIdx += 1;
+    var info = MINI_INFO[type];
+    mini = {
+      type:type, go:false, resolved:false, timer:null, lastTick:performance.now(),
+      endsAt:0, lastBeep:-1, states:{},
+      socketOrder:shuffle([0, 1, 2]),
+      target:COMPASS_DIRS[Math.floor(Math.random() * COMPASS_DIRS.length)]
+    };
+    mini.startAngle = (mini.target.angle + 150 + Math.floor(Math.random() * 61)) % 360;
+    $("#miniTitle").textContent = info.title;
+    $("#miniHow").innerHTML = info.how +
+      " 贏家額外打對手 <b>-" + MINI_DAMAGE + " HP</b>，限時 " + MINI_SECONDS + " 秒！";
+    $("#miniClockNum").textContent = MINI_SECONDS;
+    $("#miniClock").classList.remove("urgent");
+    $("#miniTimeFill").style.width = "100%";
+    var arena = $("#miniArena");
+    arena.innerHTML = "";
+    sides.forEach(function(side){
+      var box = el("section", "mini-side " + side.cls);
+      box.setAttribute("aria-label", side.name + "操作小遊戲區");
+      var head = el("div", "mini-side-head");
+      head.appendChild(el("span", "vs-chip " + (side.cls === "red" ? "r" : "b"),
+        side.name + "・" + side.char.name));
+      var status = el("span", "mini-status", "");
+      head.appendChild(status);
+      box.appendChild(head);
+      var bar = el("div", "mini-progress", "<i></i>");
+      box.appendChild(bar);
+      var play = el("div", "mini-play");
+      box.appendChild(play);
+      arena.appendChild(box);
+      var st = {
+        side:side, box:box, play:play, statusEl:status,
+        progressFill:bar.firstChild, done:false,
+        connected:0, selected:null, taps:0,
+        needleAngle:mini.startAngle, magnetAngle:mini.startAngle,
+        hold:0, turn:0, dragging:false, inZone:false
+      };
+      mini.states[side.id] = st;
+      if (type === "wire") buildWireMini(st);
+      else if (type === "compass") buildCompassMini(st);
+      else buildCoilMini(st);
+      updateMiniSide(st);
+    });
+    var ready = el("div", "mini-ready", "預備…");
+    arena.appendChild(ready);
+    mini.readyEl = ready;
+    $("#miniGame").hidden = false;
+    sides.forEach(function(side){ renderAction(side); renderBet(side); });
+    sfx.miniStart();
+    var thisMini = mini;
+    setTimeout(function(){
+      if (mini !== thisMini || mini.resolved) return;
+      mini.go = true;
+      mini.endsAt = performance.now() + MINI_SECONDS * 1000;
+      ready.textContent = "開始！";
+      sfx.go();
+      setTimeout(function(){ if (ready.parentNode) ready.remove(); }, 480);
+    }, 950);
+    mini.timer = setInterval(function(){
+      if (mini !== thisMini) return;
+      var now = performance.now();
+      var dt = now - mini.lastTick;
+      mini.lastTick = now;
+      /* pause the race clock and lock/freeze timers while the mini-game runs */
+      if (running && !gameOver){
+        raceStart += dt;
+        sides.forEach(function(s){
+          if ((s.freezeUntil || 0) > now) s.freezeUntil += dt;
+          if ((s.penaltyUntil || 0) > now) s.penaltyUntil += dt;
+        });
+      }
+      if (mini.type === "compass" && mini.go && !mini.resolved){
+        sides.forEach(function(s){ updateCompass(mini.states[s.id], dt / 1000); });
+      }
+      if (!mini.go || mini.resolved) return;
+      var remain = mini.endsAt - now;
+      var secs = Math.max(0, Math.ceil(remain / 1000));
+      $("#miniClockNum").textContent = secs;
+      $("#miniTimeFill").style.width =
+        Math.max(0, Math.min(100, remain / (MINI_SECONDS * 1000) * 100)) + "%";
+      $("#miniClock").classList.toggle("urgent", secs <= 3);
+      if (secs <= 3 && secs >= 1 && secs !== mini.lastBeep){
+        mini.lastBeep = secs;
+        sfx.miniTick(true);
+      }
+      if (remain <= 0){
+        var r = miniProgressOf(mini.states.red);
+        var b = miniProgressOf(mini.states.blue);
+        resolveMini(r === b ? null : (r > b ? sides[0] : sides[1]));
+      }
+    }, 50);
+  }
+
+  function resolveMini(winner){
+    if (!mini || mini.resolved) return;
+    mini.resolved = true;
+    mini.go = false;
+    var thisMini = mini;
+    var arena = $("#miniArena");
+    var banner;
+    if (winner){
+      winner.miniWins = (winner.miniWins || 0) + 1;
+      winner.score += 100;
+      renderScore(winner, true);
+      mini.states[winner.id].box.classList.add("won");
+      banner = el("div", "mini-banner",
+        winner.name + "贏了！" +
+        "<small>「" + winner.char.name + "」額外攻擊對手 -" + MINI_DAMAGE + " HP・+100 分</small>");
+      sfx.miniWin(winner);
+    } else {
+      sides.forEach(function(s){ s.score += 50; renderScore(s, true); });
+      banner = el("div", "mini-banner", "平手！<small>兩邊各 +50 分，繼續答題 PK</small>");
+      sfx.miniWin(null);
+    }
+    arena.appendChild(banner);
+    setTimeout(function(){
+      if (mini !== thisMini) return;
+      cancelMini();
+      sides.forEach(function(s){ renderAction(s); renderBet(s); });
+      if (winner && running && !gameOver){
+        gainEnergy(winner, 1);
+        showToast(winner, "操作小遊戲獲勝！額外攻擊 <b>-" + MINI_DAMAGE + " HP</b>", 2200);
+        showToast(opponent(winner), "對方贏了操作小遊戲，額外攻擊來了！", 2200);
+        var from = centerOf(winner.el.avatar);
+        floatText(from.x, from.y - 58, "小遊戲攻擊！", "", winner.char.fx, "clamp(20px,3vw,34px)");
+        sfx.shoot(winner);
+        applyDamage(opponent(winner), MINI_DAMAGE, winner.char.fx, false);
+      }
+    }, 1550);
+  }
+
+  /* --- mini 1: connect the wires, light the bulb --- */
+  function buildWireMini(st){
+    var stage = el("div", "wire-stage");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "wire-lines");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    stage.appendChild(svg);
+    var bulb = el("div", "wire-bulb",
+      '<div class="bulb-globe">' + icon("bolt") + "</div>燈泡");
+    stage.appendChild(bulb);
+    st.bulbEl = bulb;
+    var labL = el("span", "wire-col-label", "電池電線");
+    labL.style.left = "4%";
+    var labR = el("span", "wire-col-label", "燈泡接點");
+    labR.style.right = "4%";
+    stage.appendChild(labL); stage.appendChild(labR);
+    var ys = [42, 66, 88];
+    st.plugBtns = []; st.socketBtns = [];
+    WIRE_COLORS.forEach(function(w, i){
+      var plug = el("button", "wire-node", w.name);
+      plug.type = "button";
+      plug.style.left = "16%"; plug.style.top = ys[i] + "%";
+      plug.style.background = w.color;
+      plug.setAttribute("aria-label", st.side.name + "電線：" + w.name);
+      plug.addEventListener("click", function(){ tapWireNode(st, "plug", i, plug); });
+      stage.appendChild(plug);
+      st.plugBtns[i] = plug;
+    });
+    mini.socketOrder.forEach(function(colorIdx, pos){
+      var w = WIRE_COLORS[colorIdx];
+      var sock = el("button", "wire-node", "接點");
+      sock.type = "button";
+      sock.style.left = "84%"; sock.style.top = ys[pos] + "%";
+      sock.style.background = w.color;
+      sock.setAttribute("aria-label", st.side.name + "燈泡接點：" + w.name + "的接點");
+      sock.addEventListener("click", function(){ tapWireNode(st, "socket", colorIdx, sock); });
+      stage.appendChild(sock);
+      st.socketBtns[colorIdx] = sock;
+      sock.dataset.pos = pos;
+    });
+    st.wireSvg = svg;
+    st.wireYs = ys;
+    st.play.appendChild(stage);
+  }
+  function tapWireNode(st, kind, colorIdx, btn){
+    if (!miniReady(st) || btn.disabled) return;
+    if (!st.selected || st.selected.kind === kind){
+      if (st.selected) st.selected.btn.classList.remove("selected");
+      if (st.selected && st.selected.btn === btn){ st.selected = null; return; }
+      st.selected = { kind:kind, colorIdx:colorIdx, btn:btn };
+      btn.classList.add("selected");
+      sfx.tap(st.side);
+      return;
+    }
+    var first = st.selected;
+    st.selected = null;
+    first.btn.classList.remove("selected");
+    if (first.colorIdx === colorIdx){
+      var plugBtn = kind === "plug" ? btn : first.btn;
+      var sockBtn = kind === "socket" ? btn : first.btn;
+      [plugBtn, sockBtn].forEach(function(b){
+        b.classList.add("done");
+        b.disabled = true;
+        b.textContent = "✓";
+      });
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", 16);
+      line.setAttribute("y1", st.wireYs[colorIdx]);
+      line.setAttribute("x2", 84);
+      line.setAttribute("y2", st.wireYs[Number(sockBtn.dataset.pos)]);
+      line.setAttribute("stroke", WIRE_COLORS[colorIdx].color);
+      st.wireSvg.appendChild(line);
+      st.connected += 1;
+      sfx.connect(st.side, st.connected);
+      if (st.connected >= 3){
+        st.bulbEl.classList.add("lit");
+        st.bulbEl.lastChild.textContent = "燈泡亮了！";
+        updateMiniSide(st);
+        finishMiniSide(st);
+      } else {
+        updateMiniSide(st);
+      }
+    } else {
+      [first.btn, btn].forEach(function(b){
+        b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+        setTimeout(function(){ b.classList.remove("wrong"); }, 450);
+      });
+      sfx.wrong(st.side);
+      st.statusEl.textContent = "顏色不對，再試一次！";
+    }
+  }
+
+  /* --- mini 2: drag the magnet, deflect the compass needle --- */
+  function buildCompassMini(st){
+    var wrap = el("div", "compass-wrap");
+    wrap.appendChild(el("div", "compass-target",
+      "目標：磁針 N 極指向 <b>" + mini.target.name + "</b>"));
+    var dial = el("div", "compass-dial");
+    dial.setAttribute("role", "application");
+    dial.setAttribute("aria-label", st.side.name + "指北針，拖曳磁鐵讓磁針指向" + mini.target.name);
+    COMPASS_DIRS.forEach(function(d){
+      var lab = el("span", "compass-dir" + (d.angle === 0 ? " north" : ""),
+        d.angle % 90 === 0 ? d.name.charAt(0) : "・");
+      var rad = d.angle * Math.PI / 180;
+      lab.style.left = (50 + 40 * Math.sin(rad)) + "%";
+      lab.style.top = (50 - 40 * Math.cos(rad)) + "%";
+      dial.appendChild(lab);
+    });
+    var mark = el("div", "compass-target-mark", "<i>★</i>");
+    mark.style.transform = "rotate(" + mini.target.angle + "deg)";
+    dial.appendChild(mark);
+    var needle = el("div", "compass-needle",
+      '<span class="n-half"></span><span class="s-half"></span>');
+    dial.appendChild(needle);
+    dial.appendChild(el("div", "compass-pin"));
+    var magnet = el("div", "compass-magnet", icon("magnet"));
+    magnet.style.color = "#e8263c";
+    dial.appendChild(magnet);
+    wrap.appendChild(dial);
+    var hold = el("div", "compass-hold", "<i></i>");
+    wrap.appendChild(hold);
+    var btns = el("div", "compass-btns");
+    [["◀ 左轉", -1], ["右轉 ▶", 1]].forEach(function(pair){
+      var b = el("button", "compass-btn", pair[0]);
+      b.type = "button";
+      b.setAttribute("aria-label", st.side.name + "按住" + pair[0] + "移動磁鐵");
+      function on(ev){ ev.preventDefault(); if (!miniReady(st)) return; st.turn = pair[1];
+        st.magnetAngle = (st.magnetAngle + pair[1] * 18 + 360) % 360; }
+      function off(){ if (st.turn === pair[1]) st.turn = 0; }
+      b.addEventListener("pointerdown", on);
+      b.addEventListener("pointerup", off);
+      b.addEventListener("pointerleave", off);
+      b.addEventListener("pointercancel", off);
+      btns.appendChild(b);
+    });
+    wrap.appendChild(btns);
+    st.play.appendChild(wrap);
+    st.dialEl = dial; st.needleEl = needle; st.magnetEl = magnet;
+    st.holdFill = hold.firstChild;
+    function angleFromEvent(ev){
+      var r = dial.getBoundingClientRect();
+      var dx = ev.clientX - (r.left + r.width / 2);
+      var dy = ev.clientY - (r.top + r.height / 2);
+      return (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+    }
+    dial.addEventListener("pointerdown", function(ev){
+      if (!miniReady(st)) return;
+      ev.preventDefault();
+      st.dragging = true;
+      st.magnetAngle = angleFromEvent(ev);
+      if (dial.setPointerCapture){
+        try { dial.setPointerCapture(ev.pointerId); } catch (e){}
+      }
+    });
+    dial.addEventListener("pointermove", function(ev){
+      if (!st.dragging || !miniReady(st)) return;
+      ev.preventDefault();
+      st.magnetAngle = angleFromEvent(ev);
+    });
+    ["pointerup", "pointercancel"].forEach(function(name){
+      dial.addEventListener(name, function(){ st.dragging = false; });
+    });
+    positionCompass(st);
+  }
+  function positionCompass(st){
+    st.needleEl.style.transform = "rotate(" + st.needleAngle + "deg)";
+    var rad = st.magnetAngle * Math.PI / 180;
+    st.magnetEl.style.left = (50 + 47 * Math.sin(rad)) + "%";
+    st.magnetEl.style.top = (50 - 47 * Math.cos(rad)) + "%";
+    st.magnetEl.style.transform =
+      "translate(-50%,-50%) rotate(" + st.magnetAngle + "deg)";
+  }
+  function updateCompass(st, dt){
+    if (st.done) return;
+    if (st.turn) st.magnetAngle = (st.magnetAngle + st.turn * 150 * dt + 360) % 360;
+    var diff = ((st.magnetAngle - st.needleAngle + 540) % 360) - 180;
+    var step = Math.max(-280 * dt, Math.min(280 * dt, diff));
+    st.needleAngle = (st.needleAngle + step + 360) % 360;
+    positionCompass(st);
+    var targetDiff = angleDiff(st.needleAngle, mini.target.angle);
+    if (targetDiff <= 14){
+      if (!st.inZone){ st.inZone = true; sfx.compassHold(st.side); }
+      st.hold = Math.min(1, st.hold + dt / 1.2);
+    } else {
+      st.inZone = false;
+      st.hold = Math.max(0, st.hold - dt / 2.4);
+    }
+    updateMiniSide(st);
+    if (st.hold >= 1) finishMiniSide(st);
+  }
+
+  /* --- mini 3: tap to wind the coil, pick up paperclips --- */
+  function buildCoilMini(st){
+    var stage = el("div", "coil-stage");
+    var clips = el("div", "coil-clips");
+    st.clipEls = [];
+    for (var i = 0; i < 5; i++){
+      var clip = el("span", "coil-clip",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
+        '<path d="M17 8.5 8.6 16.9a4.2 4.2 0 0 1-6-6L11 2.6a5.6 5.6 0 0 1 8 8l-8.4 8.4a2.8 2.8 0 0 1-4-4L14 7.6"/></svg>');
+      clips.appendChild(clip);
+      st.clipEls.push(clip);
+    }
+    stage.appendChild(clips);
+    var nail = el("div", "coil-nail");
+    nail.appendChild(el("div", "coil-core"));
+    var loops = el("div", "coil-loops");
+    st.loopEls = [];
+    for (var j = 0; j < COIL_TARGET; j++){
+      var loop = el("i");
+      loops.appendChild(loop);
+      st.loopEls.push(loop);
+    }
+    nail.appendChild(loops);
+    stage.appendChild(nail);
+    var count = el("div", "coil-count", "");
+    stage.appendChild(count);
+    st.countEl = count;
+    var btn = el("button", "coil-btn", "連點繞線圈！");
+    btn.type = "button";
+    btn.setAttribute("aria-label", st.side.name + "連點繞線圈，繞滿 " + COIL_TARGET + " 圈吸起迴紋針");
+    btn.addEventListener("click", function(){ tapCoil(st); });
+    stage.appendChild(btn);
+    st.play.appendChild(stage);
+  }
+  function tapCoil(st){
+    if (!miniReady(st)) return;
+    st.taps = Math.min(COIL_TARGET, st.taps + 1);
+    st.loopEls[st.taps - 1].classList.add("on");
+    if (st.taps % 5 === 0){
+      st.clipEls[st.taps / 5 - 1].classList.add("got");
+      sfx.clip(st.side);
+    } else {
+      sfx.coil(st.side, st.taps);
+    }
+    updateMiniSide(st);
+    if (st.taps >= COIL_TARGET) finishMiniSide(st);
+  }
+
   /* ---------- timer / win ---------- */
   function startTimer(){
     stopTimer();
@@ -2711,6 +3696,8 @@
   function finishGame(side, method, loser){
     if (gameOver) return;
     gameOver = true;
+    miniPending = false;
+    cancelMini();
     if (method === "door") side.phase = "done";
     frozenMs = performance.now() - raceStart;
     side.finishMs = frozenMs;
@@ -2749,9 +3736,35 @@
       card.appendChild(el("div", "rc-row", "<span>分數</span><b>" + s.score + " 分</b>"));
       card.appendChild(el("div", "rc-row", "<span>剩餘 HP</span><b>" + Math.max(0, s.hp) + " / " + MAX_HP + "</b>"));
       card.appendChild(el("div", "rc-row", "<span>進度</span><b>" + progressText(s) + "</b>"));
+      card.appendChild(el("div", "rc-row", "<span>操作小遊戲</span><b>贏 " + (s.miniWins || 0) + " 場</b>"));
       box.appendChild(card);
     });
 
+    /* character progression: winner +40 XP, loser +15 XP, saved on this device */
+    var other = opponent(side);
+    var beforeLv = {}, beforeUnlocked = {};
+    CHARACTERS.forEach(function(ch){
+      beforeLv[ch.id] = charLevel(ch.id);
+      beforeUnlocked[ch.id] = isUnlocked(ch);
+    });
+    progress.games += 1;
+    progress.wins += 1;
+    progress.chars[side.char.id].xp += 40;
+    progress.chars[side.char.id].wins += 1;
+    progress.chars[other.char.id].xp += 15;
+    saveProgress();
+    var notes = [];
+    notes.push(side.name + "「" + side.char.name + "」<b>+40 經驗</b>（Lv." + charLevel(side.char.id) + "）");
+    notes.push(other.name + "「" + other.char.name + "」<b>+15 經驗</b>（Lv." + charLevel(other.char.id) + "）");
+    CHARACTERS.forEach(function(ch){
+      if (charLevel(ch.id) > beforeLv[ch.id])
+        notes.push("「" + ch.name + "」升級到 <b>Lv." + charLevel(ch.id) + "</b>，絕招傷害 +3！");
+      if (!beforeUnlocked[ch.id] && isUnlocked(ch))
+        notes.push("新角色解鎖：<b>「" + ch.name + "」</b>！下次選角就能用");
+    });
+    $("#progressBox").innerHTML = "角色養成：" + notes.join("・");
+    if (notes.length > 2) setTimeout(function(){ sfx.levelUp(side); }, 900);
+    refreshPickCards();
     var gen = gameGen;
     setTimeout(function(){
       if (gen !== gameGen) return;
@@ -2820,15 +3833,26 @@
   function buildPick(sideId){
     var wrap = $("#pick-" + sideId);
     var grid = $(".char-grid", wrap);
+    grid.innerHTML = "";
     CHARACTERS.forEach(function(ch, ci){
-      var b = el("button", "char-card",
+      var unlocked = isUnlocked(ch);
+      var lv = charLevel(ch.id);
+      var bonus = (lv - 1) * 3;
+      var ultText = ch.ultDesc.replace("-" + ch.ultDmg, "-" + (ch.ultDmg + bonus));
+      var b = el("button", "char-card" + (unlocked ? "" : " locked"),
         '<span class="check">✓</span>' + charSVG(ch.id) +
         '<span class="c-name">' + ch.name + '</span>' +
+        '<span class="c-level">Lv.' + lv + "・經驗 " + charXP(ch.id) + '</span>' +
         '<span class="c-move">招式：' + ch.move + '</span>' +
-        '<span class="c-move">絕招：' + ch.ult + '<span class="c-ult-desc">（' + ch.ultDesc + '）</span></span>');
+        '<span class="c-move">絕招：' + ch.ult + '<span class="c-ult-desc">（' + ultText + (bonus ? "，含升級加成" : "") + '）</span></span>' +
+        (unlocked ? "" : '<span class="c-lock"><span>' + icon("lock") + "尚未解鎖<br>" + unlockHint(ch) + "</span></span>"));
       b.type = "button";
-      b.setAttribute("aria-label", (sideId === "red" ? "紅組" : "藍組") + "選擇" + ch.name);
+      b.disabled = !unlocked;
+      if (picks[sideId] && picks[sideId].id === ch.id && unlocked) b.classList.add("selected");
+      b.setAttribute("aria-label", (sideId === "red" ? "紅組" : "藍組") +
+        (unlocked ? "選擇" + ch.name + "，等級 " + lv : ch.name + "尚未解鎖，" + unlockHint(ch)));
       b.addEventListener("click", function(){
+        if (!isUnlocked(ch)) return;
         ensureAudio();
         picks[sideId] = ch;
         Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove("selected"); });
@@ -2844,6 +3868,47 @@
       grid.appendChild(b);
     });
   }
+
+  function renderProgressRow(){
+    var row = $("#progressRow");
+    if (!row) return;
+    row.innerHTML = "";
+    row.appendChild(el("span", "",
+      "角色養成進度：總勝場 <b>" + progress.wins + "</b>・已打 <b>" + progress.games +
+      "</b> 場・已解鎖角色 <b>" + unlockedCount() + " / 4</b>（存在這台裝置）"));
+    var reset = el("button", "reset-progress", "清除養成進度");
+    reset.type = "button";
+    reset.addEventListener("click", function(){
+      if (!reset.classList.contains("arm")){
+        reset.classList.add("arm");
+        reset.textContent = "確定清除？再點一次";
+        setTimeout(function(){
+          reset.classList.remove("arm");
+          reset.textContent = "清除養成進度";
+        }, 2600);
+        return;
+      }
+      progress = freshProgress();
+      saveProgress();
+      sides.forEach(function(side){
+        if (picks[side.id] && !isUnlocked(picks[side.id])) picks[side.id] = null;
+      });
+      refreshPickCards();
+      setupGame();
+      sfx.wrong(null);
+    });
+    row.appendChild(reset);
+  }
+  function refreshPickCards(){
+    buildPick("red");
+    buildPick("blue");
+    sides.forEach(function(side){
+      var wrap = $("#pick-" + side.id);
+      $(".picked-name", wrap).textContent = picks[side.id] ? picks[side.id].name : "";
+    });
+    renderProgressRow();
+    updateStartBtn();
+  }
   function resetPicks(){
     picks.red = null; picks.blue = null;
     sides.forEach(function(side){
@@ -2856,6 +3921,8 @@
   }
   function backToSelect(){
     running = false; gameOver = true; stopTimer();
+    miniPending = false;
+    cancelMini();
     $("#victory").hidden = true;
     $("#countdown").hidden = true;
     resetPicks();
@@ -2910,6 +3977,7 @@
 
   buildPick("red");
   buildPick("blue");
+  renderProgressRow();
   updateStartBtn();
   setupGame();
 })();
