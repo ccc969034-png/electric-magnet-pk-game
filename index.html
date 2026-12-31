@@ -1191,6 +1191,172 @@
   }
   .shoot-legend b{ color:var(--gold); }
   .shoot-legend .lg-bomb{ color:#ff8a94; }
+  /* catch / memory / whack / rhythm / maze / fishing mini-games */
+  .mini-stage{ display:flex; flex-direction:column; gap:clamp(7px,1.6vh,13px); flex:1; width:100%; min-height:0; align-items:center; }
+  .catch-field,.fish-field{
+    position:relative; flex:1; width:100%; min-height:140px; border-radius:16px; overflow:hidden;
+    border:2px solid var(--line); touch-action:none; user-select:none;
+    background:linear-gradient(180deg,#17234e,#10162f);
+  }
+  .catch-item{
+    position:absolute; left:0; top:0; width:54px; height:54px; border-radius:50%; z-index:2;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05;
+    border:3px solid currentColor; pointer-events:none; will-change:transform;
+    box-shadow:0 8px 20px rgba(0,0,0,.5); animation:targetIn .2s ease;
+  }
+  .catch-item svg{ width:54%; height:54%; }
+  .catch-item .t-pts{ font-size:12px; font-weight:900; }
+  .catch-item.bulb{ color:#b45309; background:radial-gradient(circle at 40% 32%,#fffbe8,#ffe082 62%,#f5b81e); }
+  .catch-item.clip{ color:#1565d8; background:radial-gradient(circle at 40% 32%,#ffffff,#bcd9ff 65%,#7cc0ff); }
+  .catch-item.magnet{ color:#c81e3a; background:radial-gradient(circle at 40% 32%,#ffffff,#ffc2cb 62%,#ff8a94); }
+  .catch-item.bomb{ color:#2b2f3a; background:radial-gradient(circle at 40% 32%,#8b93a8,#454c61 62%,#232836); border-color:#ff4d5e; }
+  .catch-item.bomb .t-pts{ color:#ffb3ab; }
+  .catch-basket{
+    position:absolute; bottom:6px; width:104px; height:48px; z-index:3;
+    transform:translateX(-50%); pointer-events:none;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    font-weight:900; font-size:16px; color:#fff; letter-spacing:.06em;
+    background:linear-gradient(180deg,color-mix(in srgb, var(--team) 72%, white),var(--team-deep));
+    border:3px solid #fff; border-radius:10px 10px 26px 26px;
+    box-shadow:0 10px 24px rgba(0,0,0,.5);
+  }
+  .catch-basket svg{ width:24px; height:24px; }
+  .catch-basket.flash{ filter:brightness(1.45); }
+  .mini-move-btns{ flex:none; display:flex; gap:12px; width:100%; }
+  .mini-move-btn{
+    flex:1; min-height:58px; border-radius:18px; border:2.5px solid color-mix(in srgb, var(--team) 65%, #2b3560);
+    background:linear-gradient(180deg,#263162,#182146); color:var(--ink);
+    font-size:clamp(19px,2.8vw,25px); font-weight:900; touch-action:none; user-select:none;
+  }
+  .mini-move-btn:active{ transform:scale(.96); border-color:var(--gold); }
+  .mem-grid{
+    flex:1; min-height:0; width:min(100%,470px); display:grid;
+    grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; gap:clamp(7px,1.4vh,12px);
+  }
+  .mem-card{ position:relative; min-height:64px; border:none; background:none; padding:0; perspective:600px; touch-action:manipulation; user-select:none; }
+  .mem-inner{ position:absolute; inset:0; transform-style:preserve-3d; transition:transform .38s ease; }
+  .mem-card.open .mem-inner{ transform:rotateY(180deg); }
+  .mem-back,.mem-face{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    border-radius:16px; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    font-weight:900; font-size:clamp(14px,2vw,18px);
+  }
+  .mem-back{
+    color:var(--gold); border:3px solid color-mix(in srgb, var(--team) 70%, white);
+    background:repeating-linear-gradient(45deg,#232e63 0 14px,#1a2249 14px 28px);
+  }
+  .mem-back svg{ width:44%; height:44%; }
+  .mem-face{ transform:rotateY(180deg); background:linear-gradient(180deg,#fdf6e0,#f3e2ae); border:3px solid #c98a1b; }
+  .mem-face svg{ width:48%; height:48%; }
+  .mem-card.matched .mem-face{ background:linear-gradient(180deg,#d9ffe9,#8ff0bd); border-color:#12b76a; box-shadow:0 0 20px rgba(46,229,157,.75); }
+  .mem-card:active:not(:disabled){ transform:scale(.96); }
+  .whack-wrap{ position:relative; flex:1; min-height:0; width:min(100%,460px); display:flex; }
+  .whack-grid{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:clamp(7px,1.4vh,12px); }
+  .whack-hole{
+    position:relative; min-height:58px; border-radius:18px; overflow:hidden;
+    border:2.5px solid var(--line); touch-action:manipulation; user-select:none;
+    background:radial-gradient(72% 46% at 50% 82%, #05081a 58%, #1c2757 60%, #141b3a 100%);
+  }
+  .whack-hole:active{ border-color:var(--gold); }
+  .mole{
+    position:absolute; left:50%; bottom:7%; width:74px; height:74px; max-width:88%; max-height:92%;
+    transform:translate(-50%,118%) scale(.7); transition:transform .16s ease;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05;
+    border-radius:50% 50% 44% 44%; border:3px solid currentColor; pointer-events:none;
+    font-weight:900; font-size:13px; box-shadow:0 10px 22px rgba(0,0,0,.5);
+  }
+  .mole svg{ width:52%; height:52%; }
+  .whack-hole.up .mole{ transform:translate(-50%,0) scale(1); }
+  .mole.bolt{ color:#8a5a00; background:radial-gradient(circle at 40% 30%,#fffbe8,#ffd83d 65%,#f59e0b); }
+  .mole.bulb{ color:#b45309; background:radial-gradient(circle at 40% 32%,#fffbe8,#ffe082 62%,#f5b81e); }
+  .mole.battery{ color:#0e7490; background:radial-gradient(circle at 40% 32%,#ffffff,#a5f3fc 65%,#38bdf8); }
+  .mole.magnet{ color:#c81e3a; background:radial-gradient(circle at 40% 32%,#ffffff,#ffc2cb 62%,#ff8a94); }
+  .mole.bomb{ color:#2b2f3a; background:radial-gradient(circle at 40% 32%,#8b93a8,#454c61 62%,#232836); border-color:#ff4d5e; }
+  .mole.bomb .t-pts{ color:#ffb3ab; }
+  .rhythm-stage{ justify-content:center; }
+  .beat-pad{
+    position:relative; flex:none; width:min(52vw,32vh,238px); aspect-ratio:1; border-radius:50%;
+    border:5px dashed color-mix(in srgb, var(--team) 75%, white);
+    background:radial-gradient(circle at 50% 42%,#263162,#141b3a 76%);
+    color:var(--ink); touch-action:manipulation; user-select:none;
+    display:grid; place-items:center;
+  }
+  .beat-pad:active{ filter:brightness(1.3); }
+  .beat-ring{
+    position:absolute; inset:0; border-radius:50%; border:7px solid var(--gold);
+    box-shadow:0 0 26px rgba(255,201,60,.8); pointer-events:none; will-change:transform,opacity;
+  }
+  .beat-core{ display:flex; flex-direction:column; align-items:center; gap:2px; font-weight:900; font-size:clamp(19px,3vw,27px); pointer-events:none; }
+  .beat-core svg{ width:clamp(42px,8vh,64px); height:clamp(42px,8vh,64px); color:var(--gold); }
+  .beat-judge{
+    flex:none; min-height:1.35em; font-weight:900; font-size:clamp(21px,3.4vw,32px); color:var(--gold);
+    text-shadow:0 3px 0 rgba(0,0,0,.4);
+  }
+  .beat-judge.bad{ color:#ff8a94; }
+  .beat-judge.good{ color:#7dffc9; }
+  .maze-stage{ flex-direction:row; justify-content:center; align-items:center; gap:clamp(10px,2vw,22px); }
+  .maze-board{
+    position:relative; flex:none; align-self:center;
+    --bs:min(36vh,308px); width:var(--bs); height:var(--bs);
+    display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(7,1fr); gap:2px;
+    padding:5px; border-radius:14px; border:2.5px solid var(--line); background:#0a0f26;
+    touch-action:none; user-select:none;
+  }
+  .maze-cell{ border-radius:5px; background:#232e63; display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden; }
+  .maze-cell.wall{ background:linear-gradient(180deg,#4a587f,#2b3560); box-shadow:inset 0 -4px 0 rgba(0,0,0,.35); }
+  .maze-cell.key{ color:var(--gold); }
+  .maze-cell.key svg{ width:min(80%,30px); height:min(80%,30px); filter:drop-shadow(0 0 8px rgba(255,201,60,.9)); animation:keyPulse 1s ease-in-out infinite; }
+  .maze-cell.key.got svg{ display:none; }
+  .maze-cell.exit{ background:linear-gradient(180deg,#ffe082,var(--gold-deep)); color:#241a00; font-weight:900; font-size:clamp(11px,1.7vw,15px); }
+  .maze-cell.exit.open{ box-shadow:0 0 22px rgba(255,201,60,.95); }
+  .maze-player{
+    position:absolute; left:5px; top:5px; align-self:start; justify-self:start;
+    width:calc((100% - 22px) / 7); aspect-ratio:1; height:auto; z-index:3;
+    transition:transform .16s ease; pointer-events:none; display:grid; place-items:center;
+  }
+  .maze-player i{
+    width:86%; aspect-ratio:1; height:auto; border-radius:50%; display:grid; place-items:center; font-style:normal;
+    background:radial-gradient(circle at 38% 32%,#fff,color-mix(in srgb, var(--team) 65%, white) 45%,var(--team-deep));
+    border:2.5px solid #fff; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,.55);
+  }
+  .maze-player svg{ width:62%; height:62%; }
+  .maze-player.bump{ animation:shake .3s ease; }
+  .maze-side-col{ flex:none; display:flex; flex-direction:column; align-items:center; gap:9px; }
+  .maze-pad{ display:grid; grid-template-columns:repeat(3,54px); grid-template-rows:repeat(3,54px); gap:6px; }
+  .maze-btn{
+    border-radius:15px; border:2.5px solid color-mix(in srgb, var(--team) 65%, #2b3560);
+    background:linear-gradient(180deg,#263162,#182146); color:var(--ink);
+    font-size:24px; font-weight:900; touch-action:manipulation; user-select:none;
+  }
+  .maze-btn:active{ transform:scale(.93); border-color:var(--gold); background:linear-gradient(180deg,#ffe082,var(--gold)); color:#241a00; }
+  .maze-btn.up{ grid-column:2; grid-row:1; } .maze-btn.left{ grid-column:1; grid-row:2; }
+  .maze-btn.right{ grid-column:3; grid-row:2; } .maze-btn.down{ grid-column:2; grid-row:3; }
+  .maze-keys{ font-weight:900; font-size:clamp(15px,2.2vw,20px); color:var(--gold); }
+  .fish-field{
+    background:
+      radial-gradient(90px 30px at 22% 16%, rgba(255,255,255,.20), transparent 70%),
+      radial-gradient(120px 36px at 76% 10%, rgba(255,255,255,.14), transparent 70%),
+      linear-gradient(180deg,#1d6fb8 0%,#155e9e 30%,#0d4476 72%,#093258 100%);
+    cursor:pointer;
+  }
+  .fish-zone{
+    position:absolute; left:43%; right:43%; top:0; bottom:0; z-index:1; pointer-events:none;
+    background:rgba(255,201,60,.14); border-left:3px dashed rgba(255,224,130,.85); border-right:3px dashed rgba(255,224,130,.85);
+  }
+  .fish-hook{ position:absolute; left:50%; top:0; bottom:12%; z-index:2; border-left:3px dashed rgba(255,255,255,.75); pointer-events:none; }
+  .fish-bobber{
+    position:absolute; left:50%; top:9%; width:22px; height:22px; z-index:3; transform:translate(-50%,-50%);
+    border-radius:50%; background:linear-gradient(180deg,#ff5d6e 50%,#fff 50%); border:2.5px solid #7f1d2d; pointer-events:none;
+  }
+  .fish-item{
+    position:absolute; left:0; top:0; z-index:2; width:82px; pointer-events:none; will-change:transform;
+    display:flex; flex-direction:column; align-items:center; line-height:1.1;
+    font-weight:900; font-size:13px; color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.6);
+  }
+  .fish-item .fish-art{ width:100%; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  .fish-item.eel{ width:118px; }
+  .fish-item.boot{ width:62px; }
+  .fish-item.caught{ transition:transform .3s ease, opacity .3s ease; opacity:0; }
   @media (max-width:760px) and (orientation:portrait){
     .run-field{ min-height:86px; }
     .run-hero{ width:50px; height:50px; }
@@ -1225,6 +1391,22 @@
     .wire-bulb .bulb-globe{ width:44px; height:44px; }
     .coil-btn{ min-height:56px; font-size:23px; }
     .coil-nail{ height:54px; }
+    .catch-field,.fish-field{ min-height:96px; }
+    .catch-item{ width:46px; height:46px; }
+    .catch-basket{ width:92px; height:42px; font-size:14.5px; }
+    .mini-move-btn{ min-height:50px; }
+    .mem-card{ min-height:52px; }
+    .mem-back,.mem-face{ border-radius:12px; font-size:13px; }
+    .whack-hole{ min-height:48px; border-radius:13px; }
+    .mole{ width:58px; height:58px; font-size:11.5px; }
+    .beat-pad{ width:min(40vw,18vh,152px); }
+    .beat-judge{ font-size:20px; }
+    .maze-board{ --bs:min(47vw,25vh,210px); }
+    .maze-pad{ grid-template-columns:repeat(3,46px); grid-template-rows:repeat(3,46px); gap:5px; }
+    .maze-btn{ font-size:20px; border-radius:12px; }
+    .fish-item{ width:68px; font-size:11.5px; }
+    .fish-item.eel{ width:96px; }
+    .fish-item.boot{ width:52px; }
     .progress-row{ font-size:13px; margin-bottom:7px; }
   }
   @media (max-height:700px) and (orientation:landscape){
@@ -1233,6 +1415,10 @@
     .compass-dial{ width:min(40vw,38vh,300px); }
     .compass-btn{ min-height:44px; }
     .coil-btn{ min-height:58px; }
+    .beat-pad{ width:min(40vw,34vh,220px); }
+    .maze-board{ --bs:min(38vh,280px); }
+    .maze-pad{ grid-template-columns:repeat(3,48px); grid-template-rows:repeat(3,48px); }
+    .mini-move-btn{ min-height:48px; }
   }
 
   @media (max-width:760px) and (orientation:portrait){
@@ -2553,6 +2739,39 @@
     .match-col{ grid-template-rows:repeat(4,minmax(42px,1fr)); }
     .taunt-bubble{ font-size:14px; }
   }
+
+  /* ---------- perf: mini-game focus + low-end mode ---------- */
+  /* while a mini-game runs, stop painting everything behind the overlay:
+     weather particles, scene animation and the quiz board all freeze */
+  body.mini-open #sceneLayer, body.mini-open #weatherLayer,
+  body.mini-open #game, body.mini-open #topbar{ visibility:hidden; }
+  #miniGame{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(5,8,24,.94); }
+  .mini-sheet{ box-shadow:0 14px 36px rgba(0,0,0,.55); }
+  .mini-side{ box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  .mini-progress i{ width:100%; transform:scaleX(0); transform-origin:left center; transition:none; will-change:transform; }
+  .mini-timebar i{ transform-origin:left center; will-change:transform; }
+  .compass-hold i{ width:100%; transform:scaleX(0); transform-origin:left center; }
+  .catch-item,.fish-item,.mini-target,.run-hero,.run-obstacle,.rhythm-ring,.catch-basket{ will-change:transform; }
+  .perf-btn{
+    flex:none; border:1.5px solid var(--line); background:rgba(255,255,255,.07); color:var(--muted);
+    border-radius:999px; padding:5px 12px; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+  }
+  .perf-btn.on{ color:#141b3a; background:linear-gradient(180deg,#ffe082,#ffc93c); border-color:#fff3c4; }
+  /* low-end mode: no blur/glow/heavy shadows, fewer background particles */
+  body.perf-low #weatherLayer .wx-aurora, body.perf-low #weatherLayer .wx-rays,
+  body.perf-low #weatherLayer .wx-cloud{ display:none; }
+  body.perf-low .fighter.fire-1 .avatar::before, body.perf-low .fighter.fire-2 .avatar::before,
+  body.perf-low .fighter.fire-3 .avatar::before{ animation:none; }
+  body.perf-low[data-weather="wind"] .opt:not(:disabled){ animation:none; }
+  body.perf-low .overlay{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+  body.perf-low .mini-sheet, body.perf-low .mini-side, body.perf-low .mini-target,
+  body.perf-low .catch-item, body.perf-low .fish-item, body.perf-low .mole,
+  body.perf-low .mem-card, body.perf-low .rhythm-pad, body.perf-low .maze-board,
+  body.perf-low .catch-basket, body.perf-low .fish-rod-btn{ box-shadow:none !important; }
+  body.perf-low .mini-pop, body.perf-low .mini-banner, body.perf-low .mini-title{ text-shadow:none !important; }
+  body.perf-low .mini-side *, body.perf-low .mini-head *{ transition:none !important; }
+  body.perf-low .mem-card{ transition:none !important; }
+  body.perf-low .mole{ transition:transform .12s ease !important; }
 </style>
 </head>
 <body data-scene="lab" data-weather="sunny">
@@ -2956,7 +3175,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
-        <div><b>操作小遊戲穿插競速</b><span>每答對 2 關跳出 15 秒操作小遊戲，左右同時操作，贏的額外打對手。共 5 種輪替：接電線、逃跑跳躍、指北針、射擊目標、繞線圈。</span></div>
+        <div><b>操作小遊戲穿插競速</b><span>每答對 2 關跳出 15 秒操作小遊戲，左右同時操作，贏的額外打對手。共 11 種輪替：接電線、接球、逃跑跳躍、記憶翻牌、指北針、打地鼠、射擊目標、節奏敲擊、繞線圈、迷宮、釣電鰻。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
@@ -3000,6 +3219,7 @@
       <span class="mini-tag">操作小遊戲</span>
       <div class="mini-title" id="miniTitle">接電線點亮燈泡</div>
       <div class="mini-how" id="miniHow"></div>
+      <button type="button" class="perf-btn" id="perfBtn" title="卡頓時自動開啟，也可以手動切換">效能模式</button>
       <div class="mini-clock" id="miniClock"><small>剩餘秒數</small><span id="miniClockNum">15</span></div>
     </div>
     <div class="mini-timebar"><i id="miniTimeFill"></i></div>
@@ -3924,6 +4144,41 @@
     noiseHit(0.45, 0, 0.26, pan, 500, 0.7, "lowpass", 120);
     tone(160, 0.45, "sawtooth", 0, 0.16, pan, 60);
     thump(0, 0.3, pan, 170, 45);
+  };
+  sfx.flip = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    noiseHit(0.06, 0, 0.1, pan, 2000, 0.9, "bandpass", 3600);
+    tone(880 * m, 0.1, "triangle", 0.02, 0.12, pan, 1175 * m);
+  };
+  sfx.whack = function(side, pts){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(pts || 10, 30) * 0.01);
+    thump(0, 0.2, pan, 240, 90);
+    tone(1047 * m, 0.14, "triangle", 0.02, 0.17, pan);
+    tone(1568 * m, 0.18, "sine", 0.08, 0.14, pan);
+  };
+  sfx.beat = function(side){
+    thump(0, 0.16, panOf(side), 170, 62);
+    noiseHit(0.05, 0, 0.06, panOf(side), 3000, 1.4, "highpass");
+  };
+  sfx.beatHit = function(side, perfect, combo){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(combo || 0, 10) * 0.03);
+    tone((perfect ? 1319 : 988) * m, 0.16, "triangle", 0, 0.19, pan);
+    if (perfect) tone(1976 * m, 0.24, "sine", 0.06, 0.15, pan);
+    noiseHit(0.09, 0.01, 0.07, pan, 5600, 2, "bandpass");
+  };
+  sfx.step = function(side){
+    noiseHit(0.045, 0, 0.07, panOf(side), 1100, 1, "bandpass", 700);
+    tone(520 * pitchOf(side), 0.06, "sine", 0, 0.06, panOf(side));
+  };
+  sfx.splash = function(side){
+    var pan = panOf(side);
+    noiseHit(0.28, 0, 0.14, pan, 900, 0.7, "bandpass", 2400);
+    tone(700 * pitchOf(side), 0.2, "sine", 0.02, 0.07, pan, 380 * pitchOf(side));
+  };
+  sfx.fishCatch = function(side, pts){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(pts || 10, 30) * 0.012);
+    sfx.splash(side);
+    [784, 1047, 1319].forEach(function(f, i){ tone(f * m, 0.18, "triangle", 0.08 + i * 0.08, 0.17, pan); });
   };
   sfx.miniWin = function(side){
     var pan = panOf(side) * 0.6, m = pitchOf(side);
@@ -6377,6 +6632,30 @@
     { id:"wind",     name:"強風",     icon:"wind",    color:"#ffb066",
       short:"選項晃動", banner:"強風：選項被風吹得晃動，看清楚再點" }
   ];
+
+  /* ---------- perf mode: auto-detect jank, lighten effects ---------- */
+  var perfLow = false;
+  try {
+    perfLow = localStorage.getItem("pkPerfLow") === "1" ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      (navigator.deviceMemory && navigator.deviceMemory <= 2);
+  } catch (e) { /* storage unavailable */ }
+  function perfMul(){ return perfLow ? 1.3 : 1; }
+  function applyPerfMode(){
+    document.body.classList.toggle("perf-low", perfLow);
+    var btn = $("#perfBtn");
+    if (btn){
+      btn.classList.toggle("on", perfLow);
+      btn.textContent = perfLow ? "效能模式・開" : "效能模式";
+    }
+  }
+  function setPerfLow(on, remember){
+    if (perfLow === on){ applyPerfMode(); return; }
+    perfLow = on;
+    if (remember){ try { localStorage.setItem("pkPerfLow", on ? "1" : "0"); } catch (e) {} }
+    applyPerfMode();
+    if (typeof buildWeatherLayer === "function") buildWeatherLayer();
+  }
   var weather = WEATHERS[0];
   var weatherBag = [], nextWeatherAt = 5, weatherPending = false;
   var weatherBannerTimer = null, nextAmbientAt = 0;
@@ -6409,7 +6688,7 @@
         add("wx-flash");
         var bolt = add("wx-bolt", "left:13%");
         bolt.innerHTML = '<svg aria-hidden="true"><use href="#i-bolt"/></svg>';
-        for (var i = 0; i < 44; i++){
+        for (var i = 0; i < (perfLow ? 16 : 44); i++){
           add("wx-drop",
             "left:" + (Math.random() * 102) + "%;" +
             "animation-duration:" + (0.55 + Math.random() * 0.4) + "s;" +
@@ -6420,7 +6699,7 @@
     } else if (weather.id === "magnetic"){
       add("wx-aurora");
       if (!reduced){
-        for (var r = 0; r < 5; r++){
+        for (var r = 0; r < (perfLow ? 3 : 5); r++){
           var size = 90 + Math.random() * 110;
           add("wx-ring",
             "left:" + (8 + Math.random() * 84) + "%;top:" + (10 + Math.random() * 55) + "%;" +
@@ -6431,14 +6710,14 @@
       }
     } else if (weather.id === "cloudy"){
       add("wx-dim");
-      for (var c = 0; c < 4; c++){
+      for (var c = 0; c < (perfLow ? 2 : 4); c++){
         add("wx-cloud",
           "top:" + (1 + c * 4.5) + "%;width:" + (220 + Math.random() * 170) + "px;" +
           "animation-duration:" + (46 + Math.random() * 26) + "s;" +
           "animation-delay:-" + (Math.random() * 50) + "s");
       }
     } else if (weather.id === "wind" && !reduced){
-      for (var w = 0; w < 18; w++){
+      for (var w = 0; w < (perfLow ? 8 : 18); w++){
         add("wx-streak",
           "top:" + (5 + Math.random() * 88) + "%;width:" + (70 + Math.random() * 90) + "px;" +
           "animation-duration:" + (2.2 + Math.random() * 1.7) + "s;" +
@@ -6473,7 +6752,16 @@
     clearTimeout(weatherBannerTimer);
     var banner = $("#weatherBanner");
     if (banner) banner.classList.remove("show");
-    setWeather("sunny", false);
+    applyPerfMode();
+  (function(){ var pb = $("#perfBtn"); if (pb) pb.addEventListener("click", function(){ setPerfLow(!perfLow, true); }); })();
+  window.addEventListener("resize", function(){
+    if (!mini || !mini.states) return;
+    Object.keys(mini.states).forEach(function(k){
+      var st = mini.states[k];
+      st.fw = 0; st.fh = 0; st.basketW = 0; st.heroW = 0;
+    });
+  });
+  setWeather("sunny", false);
   }
   function pickNextWeather(){
     if (!weatherBag.length)
@@ -6817,18 +7105,31 @@
   });
 
   /* ---------- operation mini-games (both sides at once, 15s race) ---------- */
-  var MINI_TYPES = ["wire", "runner", "compass", "shooter", "coil"];
+  var MINI_TYPES = ["wire", "catch", "runner", "memory", "compass", "whack",
+                    "shooter", "rhythm", "coil", "maze", "fishing"];
   var MINI_INFO = {
     wire:    { title:"接電線點亮燈泡",
                how:"先點左邊一條<b>彩色電線</b>，再點右邊<b>同顏色接點</b>連起來。3 條都接好，燈泡就亮了，先亮的贏！" },
+    catch:   { title:"接球大挑戰・磁鐵籃接寶物",
+               how:"<b>拖曳磁鐵籃</b>（或按住左右大按鈕）接掉下來的<b>燈泡 +10、迴紋針 +15、磁鐵 +25</b>，小心<b>炸彈 -20</b> 不要接！15 秒分數高的贏！" },
     compass: { title:"指北針偏轉大挑戰",
                how:"<b>拖曳磁鐵</b>繞著指北針轉（或按住左右轉按鈕），讓磁針紅色 N 極指到<b>金色目標方向</b>，穩穩保持住就贏！" },
+    memory:  { title:"記憶翻牌・電磁配對",
+               how:"點卡片翻牌，找出<b>相同的電磁圖案</b>配成一對 <b>+25 分</b>，配錯扣 5 分。4 對全配好先完成，或 15 秒分數高的贏！" },
     coil:    { title:"電磁鐵吸迴紋針",
                how:"<b>連點大按鈕</b>繞線圈，圈數越多磁力越強。繞滿 <b>25 圈</b>吸起 5 支迴紋針，先吸滿的贏！" },
+    whack:   { title:"打地鼠・電磁目標冒出來",
+               how:"目標從洞裡冒出來就<b>快點它</b>：<b>閃電、燈泡、電池 +10，金磁鐵 +30</b>，小心<b>炸彈 -20</b> 不要打！15 秒分數高的贏！" },
     runner:  { title:"逃跑大作戰・跳躍閃躲",
                how:"角色自動往前跑，點<b>大跳躍鈕</b>（或點跑道）跳過<b>閃電、磁鐵、電線</b>障礙。撞到會減速，15 秒跑最遠的贏！" },
+    rhythm:  { title:"節奏敲擊・跟著節拍點圈",
+               how:"金色圈圈縮小到<b>剛好貼住大圓圈</b>時，點大圓圈！<b>完美 +30、剛好 +15</b>，太早或錯過不得分。15 秒分數高的贏！" },
     shooter: { title:"射擊大挑戰・打中目標",
-               how:"點射移動中的目標：<b>燈泡 +10、迴紋針 +15、磁鐵 +25</b>，小心<b>炸彈 -20</b> 不要打！15 秒分數高的贏！" }
+               how:"點射移動中的目標：<b>燈泡 +10、迴紋針 +15、磁鐵 +25</b>，小心<b>炸彈 -20</b> 不要打！15 秒分數高的贏！" },
+    maze:    { title:"電磁迷宮・收集鑰匙開門",
+               how:"用<b>方向大按鈕</b>（或在迷宮上滑動）走迷宮，收集 <b>3 把鑰匙</b>（每把 +30）再走到<b>出口</b>。先走出去的贏！" },
+    fishing: { title:"釣魚大挑戰・釣起電鰻",
+               how:"魚游進<b>金色釣魚區</b>時點<b>拉竿大按鈕</b>：<b>小魚 +10、大魚 +20、電鰻 +30</b>，小心釣到<b>破靴子 -10</b>！15 秒分數高的贏！" }
   };
   var COMPASS_DIRS = [
     { name:"北方", angle:0 }, { name:"東北方", angle:45 },
@@ -6882,8 +7183,9 @@
   }
 
   function cancelMini(){
-    if (mini && mini.timer){ clearInterval(mini.timer); }
+    if (mini && mini.rafId){ cancelAnimationFrame(mini.rafId); }
     mini = null;
+    document.body.classList.remove("mini-open");
     var overlay = $("#miniGame");
     if (overlay) overlay.hidden = true;
     var arena = $("#miniArena");
@@ -6901,39 +7203,81 @@
     }
     if (mini.type === "runner") return st.distance / 130;
     if (mini.type === "shooter") return (st.score + 60) / 360;
+    if (mini.type === "catch") return (st.score + 40) / 320;
+    if (mini.type === "memory") return st.pairs / 4 + st.score / 10000;
+    if (mini.type === "whack") return (st.score + 40) / 340;
+    if (mini.type === "rhythm") return st.score / 360;
+    if (mini.type === "maze") return st.keysGot / 3 * 0.85 + mazeCloseness(st) * 0.15;
+    if (mini.type === "fishing") return (st.score + 30) / 300;
     return 0;
   }
   function angleDiff(a, b){
     var d = Math.abs(((a - b) % 360 + 360) % 360);
     return d > 180 ? 360 - d : d;
   }
+  function setTextCached(st, key, elm, html, isHtml){
+    if (!elm || st[key] === html) return;
+    st[key] = html;
+    if (isHtml) elm.innerHTML = html; else elm.textContent = html;
+  }
   function updateMiniSide(st){
     var pct = Math.max(0, Math.min(100, Math.round(miniProgressOf(st) * 100)));
-    st.progressFill.style.width = pct + "%";
+    if (st._pct !== pct){
+      st._pct = pct;
+      st.progressFill.style.transform = "scaleX(" + (pct / 100) + ")";
+    }
     if (mini.type === "wire"){
-      st.statusEl.textContent = st.done ? "燈泡亮了！" : "已接好 " + st.connected + " / 3 條線";
+      setTextCached(st, "_status", st.statusEl, st.done ? "燈泡亮了！" : "已接好 " + st.connected + " / 3 條線");
     } else if (mini.type === "coil"){
-      st.statusEl.textContent = st.done ? "吸滿 5 支！" :
-        "線圈 " + st.taps + " / " + COIL_TARGET + " 圈・迴紋針 " + Math.floor(st.taps / 5) + " / 5";
-      if (st.countEl) st.countEl.innerHTML =
+      setTextCached(st, "_status", st.statusEl, st.done ? "吸滿 5 支！" :
+        "線圈 " + st.taps + " / " + COIL_TARGET + " 圈・迴紋針 " + Math.floor(st.taps / 5) + " / 5");
+      if (st.countEl) setTextCached(st, "_count", st.countEl,
         "線圈 <b>" + st.taps + "</b> / " + COIL_TARGET + " 圈・吸起迴紋針 <b>" +
-        Math.floor(st.taps / 5) + "</b> / 5 支";
+        Math.floor(st.taps / 5) + "</b> / 5 支", true);
     } else if (mini.type === "compass"){
       var diff = Math.round(angleDiff(st.needleAngle, mini.target.angle));
-      st.statusEl.textContent = st.done ? "指對方向了！" :
-        (diff <= 14 ? "保持住！ " + Math.round(st.hold * 100) + "%" : "還差 " + diff + " 度");
-      if (st.holdFill) st.holdFill.style.width = Math.round(st.hold * 100) + "%";
+      setTextCached(st, "_status", st.statusEl, st.done ? "指對方向了！" :
+        (diff <= 14 ? "保持住！ " + Math.round(st.hold * 100) + "%" : "還差 " + diff + " 度"));
+      if (st.holdFill) st.holdFill.style.transform = "scaleX(" + st.hold + ")";
     } else if (mini.type === "runner"){
       var slowed = performance.now() < (st.slowUntil || 0);
-      st.statusEl.textContent = "距離 " + Math.floor(st.distance) + " 公尺・撞到 " + st.crashes + " 次" +
-        (slowed ? "・減速中！" : "");
-      if (st.scoreEl) st.scoreEl.innerHTML =
+      setTextCached(st, "_status", st.statusEl, "距離 " + Math.floor(st.distance) + " 公尺・撞到 " + st.crashes + " 次" +
+        (slowed ? "・減速中！" : ""));
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
         "已跑 <b>" + Math.floor(st.distance) + "</b> 公尺" +
-        (slowed ? '<span class="slow-tag">撞到障礙，減速中！</span>' : "");
+        (slowed ? '<span class="slow-tag">撞到障礙，減速中！</span>' : ""), true);
     } else if (mini.type === "shooter"){
-      st.statusEl.textContent = "分數 " + st.score + "・命中 " + st.hits + "・炸彈 " + st.bombs;
-      if (st.scoreEl) st.scoreEl.innerHTML =
-        "分數 <b>" + st.score + "</b>・命中 " + st.hits + " 個";
+      setTextCached(st, "_status", st.statusEl, "分數 " + st.score + "・命中 " + st.hits + "・炸彈 " + st.bombs);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "分數 <b>" + st.score + "</b>・命中 " + st.hits + " 個", true);
+    } else if (mini.type === "catch"){
+      setTextCached(st, "_status", st.statusEl, "分數 " + st.score + "・接到 " + st.hits + "・炸彈 " + st.bombs);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "分數 <b>" + st.score + "</b>・接到寶物 " + st.hits + " 個", true);
+    } else if (mini.type === "memory"){
+      setTextCached(st, "_status", st.statusEl, st.done ? "全部配對完成！" :
+        "配對 " + st.pairs + " / 4・分數 " + st.score);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "已配對 <b>" + st.pairs + "</b> / 4 對・分數 <b>" + st.score + "</b>", true);
+    } else if (mini.type === "whack"){
+      setTextCached(st, "_status", st.statusEl, "分數 " + st.score + "・打中 " + st.hits + "・炸彈 " + st.bombs);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "分數 <b>" + st.score + "</b>・打中 " + st.hits + " 個", true);
+    } else if (mini.type === "rhythm"){
+      setTextCached(st, "_status", st.statusEl, "分數 " + st.score + "・連擊 " + st.combo);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "分數 <b>" + st.score + "</b>・連擊 <b>" + st.combo + "</b>・完美 " + st.perfects + " 次", true);
+    } else if (mini.type === "maze"){
+      setTextCached(st, "_status", st.statusEl, st.done ? "走出迷宮了！" :
+        "鑰匙 " + st.keysGot + " / 3・步數 " + st.steps);
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "鑰匙 <b>" + st.keysGot + "</b> / 3 把・分數 <b>" + st.score + "</b>" +
+        (st.keysGot >= 3 && !st.done ? "・快去出口！" : ""), true);
+      if (st.keysEl) setTextCached(st, "_keys", st.keysEl, "鑰匙 " + st.keysGot + " / 3");
+    } else if (mini.type === "fishing"){
+      setTextCached(st, "_status", st.statusEl, "分數 " + st.score + "・釣到 " + st.hits + " 條");
+      if (st.scoreEl) setTextCached(st, "_score", st.scoreEl,
+        "分數 <b>" + st.score + "</b>・釣到 " + st.hits + " 條魚", true);
     }
   }
   function miniReady(st){
@@ -6962,7 +7306,8 @@
       " 贏家額外打對手 <b>-" + MINI_DAMAGE + " HP</b>，限時 " + MINI_SECONDS + " 秒！";
     $("#miniClockNum").textContent = MINI_SECONDS;
     $("#miniClock").classList.remove("urgent");
-    $("#miniTimeFill").style.width = "100%";
+    $("#miniTimeFill").style.transform = "scaleX(1)";
+    document.body.classList.add("mini-open");
     var arena = $("#miniArena");
     arena.innerHTML = "";
     sides.forEach(function(side){
@@ -6987,13 +7332,25 @@
         hold:0, turn:0, dragging:false, inZone:false,
         score:0, hits:0, bombs:0, targets:[], spawnIn:0.1,
         distance:0, crashes:0, obstacles:[], jumpY:0, vy:0, grounded:true,
-        slowUntil:0, runSpawnIn:0.75, elapsed:0
+        slowUntil:0, runSpawnIn:0.75, elapsed:0,
+        items:[], basketX:0.5, moveDir:0,
+        pairs:0, flips:0, openCards:[], lockCards:false,
+        moles:[], moleIn:0.3,
+        beatT:0, beatInterval:1.05, beatJudged:false, combo:0, perfects:0,
+        mx:0, my:0, keysGot:0, keysSet:{}, steps:0,
+        fishes:[], pullCd:0
       };
       mini.states[side.id] = st;
       if (type === "wire") buildWireMini(st);
       else if (type === "compass") buildCompassMini(st);
       else if (type === "runner") buildRunnerMini(st);
       else if (type === "shooter") buildShooterMini(st);
+      else if (type === "catch") buildCatchMini(st);
+      else if (type === "memory") buildMemoryMini(st);
+      else if (type === "whack") buildWhackMini(st);
+      else if (type === "rhythm") buildRhythmMini(st);
+      else if (type === "maze") buildMazeMini(st);
+      else if (type === "fishing") buildFishingMini(st);
       else buildCoilMini(st);
       updateMiniSide(st);
     });
@@ -7012,11 +7369,27 @@
       sfx.go();
       setTimeout(function(){ if (ready.parentNode) ready.remove(); }, 480);
     }, 950);
-    mini.timer = setInterval(function(){
+    /* rAF loop, logic throttled to ~30fps; frame times feed the jank detector */
+    mini.lastStep = 0;
+    mini.frameCount = 0; mini.frameMs = 0; mini.longFrames = 0; mini.jankChecked = false;
+    mini.lastClockSec = -1; mini.lastClockAt = 0;
+    var miniFrame = function(ts){
       if (mini !== thisMini) return;
+      mini.rafId = requestAnimationFrame(miniFrame);
       var now = performance.now();
       var dt = now - mini.lastTick;
       mini.lastTick = now;
+      if (mini.go && !mini.resolved && dt > 0 && dt < 250){
+        mini.frameCount += 1;
+        mini.frameMs += dt;
+        if (dt > 50) mini.longFrames += 1;
+        if (!mini.jankChecked && mini.frameCount >= 90){
+          mini.jankChecked = true;
+          if (!perfLow && (mini.frameMs / mini.frameCount > 26 || mini.longFrames >= 8)){
+            setPerfLow(true, true);
+          }
+        }
+      }
       /* pause the race clock and lock/freeze timers while the mini-game runs */
       if (running && !gameOver){
         raceStart += dt;
@@ -7025,33 +7398,54 @@
           if ((s.penaltyUntil || 0) > now) s.penaltyUntil += dt;
         });
       }
+      if (ts - mini.lastStep < 33) return;
+      mini.lastStep = ts;
       if (mini.go && !mini.resolved){
-        var dtSec = Math.min(0.1, dt / 1000);
-        if (mini.type === "compass"){
-          sides.forEach(function(s){ updateCompass(mini.states[s.id], dtSec); });
-        } else if (mini.type === "runner"){
-          sides.forEach(function(s){ updateRunner(mini.states[s.id], dtSec); });
-        } else if (mini.type === "shooter"){
-          sides.forEach(function(s){ updateShooter(mini.states[s.id], dtSec); });
-        }
+        var dtSec = 0.033; /* throttled step: fixed dt keeps speeds stable */
+        var upd = mini.type === "compass" ? updateCompass :
+                  mini.type === "runner" ? updateRunner :
+                  mini.type === "shooter" ? updateShooter :
+                  mini.type === "catch" ? updateCatch :
+                  mini.type === "whack" ? updateWhack :
+                  mini.type === "rhythm" ? updateRhythm :
+                  mini.type === "fishing" ? updateFishing : null;
+        if (upd) sides.forEach(function(s){ upd(mini.states[s.id], dtSec); });
       }
       if (!mini.go || mini.resolved) return;
       var remain = mini.endsAt - now;
       var secs = Math.max(0, Math.ceil(remain / 1000));
-      $("#miniClockNum").textContent = secs;
-      $("#miniTimeFill").style.width =
-        Math.max(0, Math.min(100, remain / (MINI_SECONDS * 1000) * 100)) + "%";
-      $("#miniClock").classList.toggle("urgent", secs <= 3);
-      if (secs <= 3 && secs >= 1 && secs !== mini.lastBeep){
-        mini.lastBeep = secs;
-        sfx.miniTick(true);
+      if (secs !== mini.lastClockSec){
+        mini.lastClockSec = secs;
+        $("#miniClockNum").textContent = secs;
+        $("#miniClock").classList.toggle("urgent", secs <= 3);
+        if (secs <= 3 && secs >= 1 && secs !== mini.lastBeep){
+          mini.lastBeep = secs;
+          sfx.miniTick(true);
+        }
+      }
+      if (now - mini.lastClockAt >= 120){
+        mini.lastClockAt = now;
+        $("#miniTimeFill").style.transform =
+          "scaleX(" + Math.max(0, Math.min(1, remain / (MINI_SECONDS * 1000))) + ")";
       }
       if (remain <= 0){
         var r = miniProgressOf(mini.states.red);
         var b = miniProgressOf(mini.states.blue);
         resolveMini(r === b ? null : (r > b ? sides[0] : sides[1]));
       }
-    }, 50);
+    };
+    mini.rafId = requestAnimationFrame(miniFrame);
+    /* cache field sizes once layout settles; updates never read layout */
+    requestAnimationFrame(function(){
+      if (mini !== thisMini) return;
+      sides.forEach(function(s){
+        var st = mini.states[s.id];
+        if (st && st.fieldEl){
+          st.fw = st.fieldEl.clientWidth || 400;
+          st.fh = st.fieldEl.clientHeight || 260;
+        }
+      });
+    });
   }
 
   function resolveMini(winner){
@@ -7069,8 +7463,10 @@
       var winDetail = "";
       if (thisMini.type === "runner"){
         winDetail = "跑了 " + Math.floor(thisMini.states[winner.id].distance) + " 公尺・";
-      } else if (thisMini.type === "shooter"){
-        winDetail = "射擊 " + thisMini.states[winner.id].score + " 分・";
+      } else if (["shooter","catch","memory","whack","rhythm","maze","fishing"].indexOf(thisMini.type) >= 0){
+        var scoreLabels = { shooter:"射擊", catch:"接球", memory:"翻牌配對", whack:"打地鼠",
+                            rhythm:"節奏敲擊", maze:"迷宮", fishing:"釣魚" };
+        winDetail = scoreLabels[thisMini.type] + " " + thisMini.states[winner.id].score + " 分・";
       }
       banner = el("div", "mini-banner",
         winner.name + "贏了！" +
@@ -7189,7 +7585,7 @@
         setTimeout(function(){ b.classList.remove("wrong"); }, 450);
       });
       sfx.wrong(st.side);
-      st.statusEl.textContent = "顏色不對，再試一次！";
+      setTextCached(st, "_status", st.statusEl, "顏色不對，再試一次！");
     }
   }
 
@@ -7383,7 +7779,7 @@
     node.style.color = kind.color;
     node.setAttribute("aria-hidden", "true");
     st.fieldEl.appendChild(node);
-    var w = st.fieldEl.clientWidth || 400;
+    var w = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
     st.obstacles.push({ el:node, x:w + 30, hit:false, passed:false });
   }
   function updateRunner(st, dt){
@@ -7413,17 +7809,17 @@
     st.runSpawnIn -= dt;
     if (st.runSpawnIn <= 0){
       spawnObstacle(st);
-      st.runSpawnIn = Math.max(0.95, 1.55 - st.elapsed * 0.035) + Math.random() * 0.45;
+      st.runSpawnIn = (Math.max(1.0, 1.6 - st.elapsed * 0.035) + Math.random() * 0.45) * perfMul();
     }
-    var fieldW = st.fieldEl.clientWidth || 400;
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
     var heroX = fieldW * 0.11;
-    var heroW = st.heroEl.offsetWidth || 64;
+    var heroW = st.heroW || (st.heroW = st.heroEl.offsetWidth || 64);
     var obSpeed = fieldW * 0.44 * speedFactor;
     for (var i = st.obstacles.length - 1; i >= 0; i--){
       var ob = st.obstacles[i];
       ob.x -= obSpeed * dt;
       ob.el.style.transform = "translateX(" + ob.x + "px)";
-      var obW = ob.el.offsetWidth || 48;
+      var obW = ob.w || (ob.w = ob.el.offsetWidth || 48);
       if (!ob.hit && !ob.passed &&
           ob.x < heroX + heroW * 0.74 && ob.x + obW > heroX + heroW * 0.26 &&
           st.jumpY < 38){
@@ -7488,8 +7884,8 @@
     for (var i = 0; i < SHOOT_KINDS.length; i++){
       if (roll <= SHOOT_KINDS[i].weight){ spec = SHOOT_KINDS[i]; break; }
     }
-    var fieldW = st.fieldEl.clientWidth || 400;
-    var fieldH = st.fieldEl.clientHeight || 260;
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
     var size = spec.size;
     var btn = el("button", "shoot-target " + spec.kind,
       icon(spec.icon) + '<span class="t-pts">' +
@@ -7549,11 +7945,11 @@
     var aliveCount = 0;
     st.targets.forEach(function(t){ if (t.alive) aliveCount += 1; });
     if (st.spawnIn <= 0){
-      if (aliveCount < 4) spawnTarget(st);
-      st.spawnIn = Math.max(0.55, 0.88 - st.elapsed * 0.018);
+      if (aliveCount < 3) spawnTarget(st);
+      st.spawnIn = Math.max(0.6, 0.95 - st.elapsed * 0.018) * perfMul();
     }
-    var fieldW = st.fieldEl.clientWidth || 400;
-    var fieldH = st.fieldEl.clientHeight || 260;
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
     for (var i = st.targets.length - 1; i >= 0; i--){
       var t = st.targets[i];
       if (!t.alive){
@@ -7576,6 +7972,628 @@
       if (t.y < 2){ t.y = 2; t.vy = Math.abs(t.vy); }
       if (t.y > fieldH - t.size - 2){ t.y = fieldH - t.size - 2; t.vy = -Math.abs(t.vy); }
       t.el.style.transform = "translate(" + t.x + "px," + t.y + "px)";
+    }
+    updateMiniSide(st);
+  }
+
+  /* --- shared pop text for score mini-games --- */
+  function miniPop(field, x, y, text, bad){
+    /* reuse one pop element per field instead of creating DOM every hit */
+    var pop = field._pop;
+    if (!pop){
+      pop = el("span", "shoot-pop", "");
+      field._pop = pop;
+    }
+    pop.className = "shoot-pop" + (bad ? " bad" : "");
+    pop.textContent = text;
+    pop.style.left = x + "px";
+    pop.style.top = y + "px";
+    if (pop.parentNode !== field) field.appendChild(pop);
+    pop.style.animation = "none";
+    void pop.offsetWidth;
+    pop.style.animation = "";
+  }
+
+  /* --- mini 6: catch falling treasures with the magnet basket --- */
+  var CATCH_KINDS = [
+    { kind:"bulb",   icon:"bulb",   pts:10,  weight:0.42, label:"燈泡" },
+    { kind:"clip",   icon:"clip",   pts:15,  weight:0.72, label:"迴紋針" },
+    { kind:"magnet", icon:"magnet", pts:25,  weight:0.86, label:"磁鐵" },
+    { kind:"bomb",   icon:"bomb",   pts:-20, weight:1.0,  label:"炸彈" }
+  ];
+  function buildCatchMini(st){
+    var stage = el("div", "mini-stage");
+    var field = el("div", "catch-field");
+    field.setAttribute("role", "application");
+    field.setAttribute("aria-label", st.side.name + "接球區，拖曳磁鐵籃接燈泡、迴紋針與磁鐵，不要接炸彈");
+    var basket = el("div", "catch-basket", icon("magnet") + "磁鐵籃");
+    basket.style.left = "50%";
+    field.appendChild(basket);
+    stage.appendChild(field);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>燈泡 <b>+10</b></span><span>迴紋針 <b>+15</b></span>" +
+      "<span>磁鐵 <b>+25</b></span><span class=\"lg-bomb\">炸彈 -20 不要接！</span>"));
+    var btns = el("div", "mini-move-btns");
+    [["◀ 左移", -1], ["右移 ▶", 1]].forEach(function(pair){
+      var b = el("button", "mini-move-btn", pair[0]);
+      b.type = "button";
+      b.setAttribute("aria-label", st.side.name + "按住" + pair[0] + "磁鐵籃");
+      function on(ev){ ev.preventDefault(); if (!miniReady(st)) return; st.moveDir = pair[1]; }
+      function off(){ if (st.moveDir === pair[1]) st.moveDir = 0; }
+      b.addEventListener("pointerdown", on);
+      b.addEventListener("pointerup", off);
+      b.addEventListener("pointerleave", off);
+      b.addEventListener("pointercancel", off);
+      b.addEventListener("click", function(){
+        if (!miniReady(st)) return;
+        st.basketX = Math.max(0.08, Math.min(0.92, st.basketX + pair[1] * 0.14));
+      });
+      btns.appendChild(b);
+    });
+    stage.appendChild(btns);
+    st.play.appendChild(stage);
+    st.fieldEl = field; st.basketEl = basket; st.scoreEl = score;
+    st.spawnIn = 0.15;
+    function dragTo(ev){
+      var r = field.getBoundingClientRect();
+      if (r.width > 0) st.basketX = Math.max(0.08, Math.min(0.92, (ev.clientX - r.left) / r.width));
+    }
+    field.addEventListener("pointerdown", function(ev){
+      if (!miniReady(st)) return;
+      ev.preventDefault();
+      st.dragging = true;
+      dragTo(ev);
+      if (field.setPointerCapture){ try { field.setPointerCapture(ev.pointerId); } catch (e){} }
+    });
+    field.addEventListener("pointermove", function(ev){
+      if (!st.dragging || !miniReady(st)) return;
+      ev.preventDefault();
+      dragTo(ev);
+    });
+    ["pointerup", "pointercancel"].forEach(function(name){
+      field.addEventListener(name, function(){ st.dragging = false; });
+    });
+  }
+  function spawnCatchItem(st){
+    var roll = Math.random();
+    var spec = CATCH_KINDS[CATCH_KINDS.length - 1];
+    for (var i = 0; i < CATCH_KINDS.length; i++){
+      if (roll <= CATCH_KINDS[i].weight){ spec = CATCH_KINDS[i]; break; }
+    }
+    var node = el("div", "catch-item " + spec.kind,
+      icon(spec.icon) + '<span class="t-pts">' + (spec.pts > 0 ? "+" + spec.pts : spec.pts) + "</span>");
+    node.setAttribute("aria-hidden", "true");
+    st.fieldEl.appendChild(node);
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
+    st.items.push({
+      el:node, spec:spec, size:54,
+      x:(0.08 + Math.random() * 0.84) * fieldW, y:-34,
+      vy:fieldH * (0.34 + Math.random() * 0.15) * (1 + st.elapsed * 0.02)
+    });
+  }
+  function updateCatch(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    if (st.moveDir) st.basketX = Math.max(0.08, Math.min(0.92, st.basketX + st.moveDir * 0.9 * dt));
+    if (!st.basketW){ st.basketW = st.basketEl.offsetWidth || 104; st.basketEl.style.left = "0"; }
+    st.basketEl.style.transform = "translateX(" + (st.basketX * (st.fw || 400) - st.basketW / 2) + "px)";
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      spawnCatchItem(st);
+      st.spawnIn = Math.max(0.46, 0.74 - st.elapsed * 0.016) * perfMul();
+    }
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
+    var basketPx = st.basketX * fieldW;
+    var basketTop = fieldH - 56;
+    for (var i = st.items.length - 1; i >= 0; i--){
+      var it = st.items[i];
+      it.y += it.vy * dt;
+      it.el.style.transform = "translate(" + (it.x - it.size / 2) + "px," + it.y + "px)";
+      var caught = it.y + it.size >= basketTop && it.y < fieldH - 4 &&
+                   Math.abs(it.x - basketPx) < 62;
+      if (caught){
+        st.score += it.spec.pts;
+        if (it.spec.pts > 0){ st.hits += 1; sfx.shootHit(st.side, it.spec.pts); }
+        else { st.bombs += 1; sfx.bombHit(st.side); }
+        miniPop(st.fieldEl, it.x, basketTop - 8,
+          (it.spec.pts > 0 ? "+" : "") + it.spec.pts, it.spec.pts < 0);
+        st.basketEl.classList.add("flash");
+        setTimeout(function(){ if (st.basketEl) st.basketEl.classList.remove("flash"); }, 160);
+        it.el.remove();
+        st.items.splice(i, 1);
+      } else if (it.y > fieldH + 36){
+        it.el.remove();
+        st.items.splice(i, 1);
+      }
+    }
+    updateMiniSide(st);
+  }
+
+  /* --- mini 7: memory flip cards, match the electric patterns --- */
+  var MEMORY_CARDS = [
+    { icon:"bulb",    label:"燈泡",   color:"#b45309" },
+    { icon:"magnet",  label:"磁鐵",   color:"#c81e3a" },
+    { icon:"compass", label:"指北針", color:"#1565d8" },
+    { icon:"battery", label:"電池",   color:"#0e7490" }
+  ];
+  function buildMemoryMini(st){
+    var stage = el("div", "mini-stage");
+    var grid = el("div", "mem-grid");
+    grid.setAttribute("role", "application");
+    grid.setAttribute("aria-label", st.side.name + "記憶翻牌區，翻出相同的電磁圖案配對");
+    var deck = shuffle(MEMORY_CARDS.concat(MEMORY_CARDS));
+    deck.forEach(function(card, idx){
+      var btn = el("button", "mem-card",
+        '<span class="mem-inner">' +
+          '<span class="mem-back">' + icon("bolt") + "</span>" +
+          '<span class="mem-face" style="color:' + card.color + '">' +
+            icon(card.icon) + "<span>" + card.label + "</span></span>" +
+        "</span>");
+      btn.type = "button";
+      btn.setAttribute("aria-label", st.side.name + "翻牌第 " + (idx + 1) + " 張");
+      btn.addEventListener("click", function(){ tapMemoryCard(st, btn, card); });
+      grid.appendChild(btn);
+    });
+    stage.appendChild(grid);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>配對成功 <b>+25</b></span><span class=\"lg-bomb\">配錯 -5</span><span>共 4 對</span>"));
+    st.play.appendChild(stage);
+    st.scoreEl = score;
+  }
+  function tapMemoryCard(st, btn, card){
+    if (!miniReady(st) || st.lockCards) return;
+    if (btn.classList.contains("open") || btn.classList.contains("matched")) return;
+    btn.classList.add("open");
+    st.flips += 1;
+    sfx.flip(st.side);
+    st.openCards.push({ btn:btn, card:card });
+    if (st.openCards.length < 2){ updateMiniSide(st); return; }
+    var a = st.openCards[0], b = st.openCards[1];
+    st.openCards = [];
+    if (a.card.icon === b.card.icon){
+      a.btn.classList.add("matched");
+      b.btn.classList.add("matched");
+      st.pairs += 1;
+      st.score += 25;
+      sfx.connect(st.side, st.pairs);
+      updateMiniSide(st);
+      if (st.pairs >= 4) finishMiniSide(st);
+    } else {
+      st.lockCards = true;
+      st.score -= 5;
+      sfx.wrong(st.side);
+      updateMiniSide(st);
+      var thisMini = mini;
+      setTimeout(function(){
+        a.btn.classList.remove("open");
+        b.btn.classList.remove("open");
+        if (mini === thisMini) st.lockCards = false;
+      }, 680);
+    }
+  }
+
+  /* --- mini 8: whack-a-mole electric targets --- */
+  var WHACK_KINDS = [
+    { kind:"bolt",    icon:"bolt",    pts:10 },
+    { kind:"bulb",    icon:"bulb",    pts:10 },
+    { kind:"battery", icon:"battery", pts:10 }
+  ];
+  function buildWhackMini(st){
+    var stage = el("div", "mini-stage");
+    var wrap = el("div", "whack-wrap");
+    var grid = el("div", "whack-grid");
+    grid.setAttribute("role", "application");
+    grid.setAttribute("aria-label", st.side.name + "打地鼠區，目標冒出來快點，不要打炸彈");
+    st.moles = [];
+    for (var i = 0; i < 9; i++){
+      (function(idx){
+        var hole = el("button", "whack-hole", '<span class="mole"></span>');
+        hole.type = "button";
+        hole.setAttribute("aria-label", st.side.name + "地鼠洞 " + (idx + 1));
+        var mole = { hole:hole, el:hole.firstChild, active:false, pts:0, life:0 };
+        hole.addEventListener("pointerdown", function(ev){
+          ev.preventDefault();
+          tapMole(st, mole);
+        });
+        hole.addEventListener("click", function(){ tapMole(st, mole); });
+        grid.appendChild(hole);
+        st.moles.push(mole);
+      })(i);
+    }
+    wrap.appendChild(grid);
+    stage.appendChild(wrap);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>目標 <b>+10</b></span><span>金磁鐵 <b>+30</b></span>" +
+      "<span class=\"lg-bomb\">炸彈 -20 不要打！</span>"));
+    st.play.appendChild(stage);
+    st.fieldEl = wrap; st.scoreEl = score;
+    st.moleIn = 0.3;
+  }
+  function spawnMole(st){
+    var idle = st.moles.filter(function(m){ return !m.active; });
+    if (!idle.length) return;
+    var mole = idle[Math.floor(Math.random() * idle.length)];
+    var roll = Math.random();
+    var spec;
+    if (roll < 0.15) spec = { kind:"bomb", icon:"bomb", pts:-20 };
+    else if (roll < 0.27) spec = { kind:"magnet", icon:"magnet", pts:30 };
+    else spec = WHACK_KINDS[Math.floor(Math.random() * WHACK_KINDS.length)];
+    mole.active = true;
+    mole.pts = spec.pts;
+    mole.life = Math.max(0.62, 0.95 - st.elapsed * 0.02);
+    mole.el.className = "mole " + spec.kind;
+    mole.el.innerHTML = icon(spec.icon) +
+      '<span class="t-pts">' + (spec.pts > 0 ? "+" + spec.pts : spec.pts) + "</span>";
+    mole.hole.classList.add("up");
+  }
+  function tapMole(st, mole){
+    if (!miniReady(st) || !mole.active) return;
+    mole.active = false;
+    mole.hole.classList.remove("up");
+    st.score += mole.pts;
+    if (mole.pts > 0){ st.hits += 1; sfx.whack(st.side, mole.pts); }
+    else { st.bombs += 1; sfx.bombHit(st.side); }
+    miniPop(st.fieldEl,
+      mole.hole.offsetLeft + mole.hole.offsetWidth / 2,
+      mole.hole.offsetTop + mole.hole.offsetHeight / 2,
+      (mole.pts > 0 ? "+" : "") + mole.pts, mole.pts < 0);
+    updateMiniSide(st);
+  }
+  function updateWhack(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    st.moleIn -= dt;
+    if (st.moleIn <= 0){
+      spawnMole(st);
+      if (st.elapsed > 7 && Math.random() < (perfLow ? 0.25 : 0.45)) spawnMole(st);
+      st.moleIn = Math.max(0.4, 0.66 - st.elapsed * 0.014) * perfMul();
+    }
+    st.moles.forEach(function(mole){
+      if (!mole.active) return;
+      mole.life -= dt;
+      if (mole.life <= 0){
+        mole.active = false;
+        mole.hole.classList.remove("up");
+      }
+    });
+    updateMiniSide(st);
+  }
+
+  /* --- mini 9: rhythm tap, hit the ring on the beat --- */
+  function buildRhythmMini(st){
+    var stage = el("div", "mini-stage rhythm-stage");
+    var judge = el("div", "beat-judge", "金圈貼住大圓圈時點下去！");
+    stage.appendChild(judge);
+    var pad = el("button", "beat-pad",
+      '<span class="beat-ring"></span>' +
+      '<span class="beat-core">' + icon("bolt") + "<span>點我！</span></span>");
+    pad.type = "button";
+    pad.setAttribute("aria-label", st.side.name + "節奏敲擊，金色圈圈貼住大圓圈時點按");
+    pad.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      tapBeat(st);
+    });
+    pad.addEventListener("click", function(){ tapBeat(st); });
+    stage.appendChild(pad);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>完美 <b>+30</b></span><span>剛好 <b>+15</b></span><span>太早・錯過 0 分</span>"));
+    st.play.appendChild(stage);
+    st.padEl = pad; st.ringEl = pad.firstChild;
+    st.judgeEl = judge; st.scoreEl = score;
+    st.beatT = 0; st.beatJudged = false;
+  }
+  function setJudge(st, text, cls){
+    st.judgeEl.textContent = text;
+    st.judgeEl.className = "beat-judge" + (cls ? " " + cls : "");
+  }
+  function tapBeat(st){
+    if (!miniReady(st) || st.beatJudged) return;
+    st.beatJudged = true;
+    var phase = st.beatT / st.beatInterval;
+    if (phase >= 0.90){
+      st.combo += 1; st.perfects += 1; st.score += 30;
+      setJudge(st, "完美！+30", "");
+      sfx.beatHit(st.side, true, st.combo);
+    } else if (phase >= 0.74){
+      st.combo += 1; st.score += 15;
+      setJudge(st, "剛好！+15", "good");
+      sfx.beatHit(st.side, false, st.combo);
+    } else {
+      st.combo = 0;
+      setJudge(st, "太早了！等金圈貼住", "bad");
+      sfx.tap(st.side);
+    }
+    updateMiniSide(st);
+  }
+  function updateRhythm(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    st.beatT += dt;
+    if (st.beatT >= st.beatInterval){
+      st.beatT -= st.beatInterval;
+      if (!st.beatJudged){
+        st.combo = 0;
+        setJudge(st, "錯過節拍了！", "bad");
+      }
+      st.beatJudged = false;
+      sfx.beat(st.side);
+    }
+    var phase = st.beatT / st.beatInterval;
+    var scale = 1.62 - 0.62 * phase;
+    st.ringEl.style.transform = "scale(" + scale.toFixed(3) + ")";
+    st.ringEl.style.opacity = String(0.35 + 0.65 * phase);
+    updateMiniSide(st);
+  }
+
+  /* --- mini 10: maze, collect 3 keys and reach the exit --- */
+  var MAZE = [
+    "S..#K..",
+    "##.##.#",
+    "......#",
+    ".####.K",
+    ".#K..#.",
+    ".###.#.",
+    "......E"
+  ];
+  function mazeCloseness(st){
+    var targets = [];
+    for (var y = 0; y < 7; y++) for (var x = 0; x < 7; x++){
+      var c = MAZE[y].charAt(x);
+      if (c === "K" && !st.keysSet[x + "," + y]) targets.push([x, y]);
+      if (c === "E" && st.keysGot >= 3) targets.push([x, y]);
+    }
+    if (!targets.length) return 1;
+    var best = 99;
+    targets.forEach(function(t){
+      best = Math.min(best, Math.abs(t[0] - st.mx) + Math.abs(t[1] - st.my));
+    });
+    return Math.max(0, (12 - best) / 12);
+  }
+  function buildMazeMini(st){
+    var stage = el("div", "mini-stage maze-stage");
+    var board = el("div", "maze-board");
+    board.setAttribute("role", "application");
+    board.setAttribute("aria-label", st.side.name + "迷宮，用方向按鈕或滑動移動，收集 3 把鑰匙走到出口");
+    st.mazeCells = {};
+    for (var y = 0; y < 7; y++) for (var x = 0; x < 7; x++){
+      var c = MAZE[y].charAt(x);
+      var cell;
+      if (c === "#") cell = el("div", "maze-cell wall");
+      else if (c === "K") cell = el("div", "maze-cell key", icon("key"));
+      else if (c === "E") cell = el("div", "maze-cell exit", "出口");
+      else cell = el("div", "maze-cell");
+      board.appendChild(cell);
+      st.mazeCells[x + "," + y] = cell;
+    }
+    var player = el("div", "maze-player", "<i>" + icon("bolt") + "</i>");
+    board.appendChild(player);
+    stage.appendChild(board);
+    var col = el("div", "maze-side-col");
+    var keys = el("div", "maze-keys", "鑰匙 0 / 3");
+    col.appendChild(keys);
+    var pad = el("div", "maze-pad");
+    [["up", "▲", 0, -1, "上"], ["left", "◀", -1, 0, "左"],
+     ["right", "▶", 1, 0, "右"], ["down", "▼", 0, 1, "下"]].forEach(function(pair){
+      var b = el("button", "maze-btn " + pair[0], pair[1]);
+      b.type = "button";
+      b.setAttribute("aria-label", st.side.name + "往" + pair[4] + "走");
+      b.addEventListener("click", function(){ moveMaze(st, pair[2], pair[3]); });
+      pad.appendChild(b);
+    });
+    col.appendChild(pad);
+    var score = el("div", "run-score", "");
+    col.appendChild(score);
+    stage.appendChild(col);
+    st.play.appendChild(stage);
+    st.boardEl = board; st.playerEl = player;
+    st.keysEl = keys; st.scoreEl = score;
+    st.mx = 0; st.my = 0;
+    positionMazePlayer(st);
+    var startX = 0, startY = 0;
+    board.addEventListener("pointerdown", function(ev){
+      startX = ev.clientX; startY = ev.clientY;
+    });
+    board.addEventListener("pointerup", function(ev){
+      if (!miniReady(st)) return;
+      var dx = ev.clientX - startX, dy = ev.clientY - startY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      if (Math.abs(dx) > Math.abs(dy)) moveMaze(st, dx > 0 ? 1 : -1, 0);
+      else moveMaze(st, 0, dy > 0 ? 1 : -1);
+    });
+  }
+  function positionMazePlayer(st){
+    st.playerEl.style.transform =
+      "translate(calc(" + (st.mx * 100) + "% + " + (st.mx * 2) + "px)," +
+      "calc(" + (st.my * 100) + "% + " + (st.my * 2) + "px))";
+  }
+  function moveMaze(st, dx, dy){
+    if (!miniReady(st)) return;
+    var nx = st.mx + dx, ny = st.my + dy;
+    if (nx < 0 || ny < 0 || nx > 6 || ny > 6 || MAZE[ny].charAt(nx) === "#"){
+      st.playerEl.classList.remove("bump");
+      void st.playerEl.offsetWidth;
+      st.playerEl.classList.add("bump");
+      sfx.tap(st.side);
+      return;
+    }
+    st.mx = nx; st.my = ny; st.steps += 1;
+    positionMazePlayer(st);
+    sfx.step(st.side);
+    var c = MAZE[ny].charAt(nx);
+    if (c === "K" && !st.keysSet[nx + "," + ny]){
+      st.keysSet[nx + "," + ny] = true;
+      st.keysGot += 1;
+      st.score += 30;
+      st.mazeCells[nx + "," + ny].classList.add("got");
+      sfx.clip(st.side);
+      if (st.keysGot >= 3){
+        Object.keys(st.mazeCells).forEach(function(k){
+          if (st.mazeCells[k].classList.contains("exit"))
+            st.mazeCells[k].classList.add("open");
+        });
+      }
+    }
+    updateMiniSide(st);
+    if (c === "E"){
+      if (st.keysGot >= 3){
+        st.score += 50;
+        updateMiniSide(st);
+        finishMiniSide(st);
+      } else {
+        setTextCached(st, "_status", st.statusEl, "出口鎖著！還差 " + (3 - st.keysGot) + " 把鑰匙");
+        sfx.wrong(st.side);
+      }
+    }
+  }
+
+  /* --- mini 11: fishing, pull the rod when a fish is in the zone --- */
+  var FISH_KINDS = [
+    { kind:"fish",  pts:10,  weight:0.45, speed:1.0,  label:"小魚 +10",
+      color:"#38bdf8" },
+    { kind:"big",   pts:20,  weight:0.68, speed:0.8,  label:"大魚 +20",
+      color:"#f59e0b" },
+    { kind:"eel",   pts:30,  weight:0.83, speed:1.4,  label:"電鰻 +30",
+      color:"#2ee59d" },
+    { kind:"boot",  pts:-10, weight:1.0,  speed:0.9,  label:"破靴子 -10",
+      color:"#8a5a2b" }
+  ];
+  function fishArt(spec){
+    if (spec.kind === "eel"){
+      return '<svg viewBox="0 0 120 56" aria-hidden="true">' +
+        '<path d="M6 38 Q26 12 46 32 T86 30 Q100 24 110 30" fill="none" ' +
+        'stroke="#2ee59d" stroke-width="15" stroke-linecap="round"/>' +
+        '<circle cx="104" cy="28" r="3.5" fill="#04331d"/>' +
+        '<path d="M60 6 49 25h8l-7 17 19-23h-9l7-13Z" fill="#ffd83d"/></svg>';
+    }
+    if (spec.kind === "boot"){
+      return '<svg viewBox="0 0 60 60" aria-hidden="true">' +
+        '<path d="M18 5h20v27l16 8v10H18Z" fill="#8a5a2b"/>' +
+        '<rect x="13" y="48" width="43" height="7" rx="3" fill="#5b3a17"/></svg>';
+    }
+    return '<svg viewBox="0 0 100 56" aria-hidden="true">' +
+      '<path d="M93 28 Q67 5 38 12 L11 2 Q18 28 11 54 L38 44 Q67 51 93 28Z" fill="' + spec.color + '"/>' +
+      '<circle cx="77" cy="24" r="4.2" fill="#0a0f26"/>' +
+      '<path d="M58 13 Q67 28 58 43" stroke="rgba(255,255,255,.75)" stroke-width="3.5" fill="none"/></svg>';
+  }
+  function buildFishingMini(st){
+    var stage = el("div", "mini-stage");
+    var field = el("div", "fish-field");
+    field.setAttribute("role", "application");
+    field.setAttribute("aria-label", st.side.name + "釣魚區，魚游進金色區時點拉竿");
+    field.appendChild(el("div", "fish-zone"));
+    field.appendChild(el("div", "fish-hook"));
+    field.appendChild(el("div", "fish-bobber"));
+    stage.appendChild(field);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>小魚 <b>+10</b></span><span>大魚 <b>+20</b></span>" +
+      "<span>電鰻 <b>+30</b></span><span class=\"lg-bomb\">破靴子 -10</span>"));
+    var btn = el("button", "run-jump-btn", "拉竿！");
+    btn.type = "button";
+    btn.setAttribute("aria-label", st.side.name + "拉竿，魚在金色區時釣起它");
+    btn.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      pullRod(st);
+    });
+    btn.addEventListener("click", function(){ pullRod(st); });
+    stage.appendChild(btn);
+    st.play.appendChild(stage);
+    st.fieldEl = field; st.scoreEl = score; st.pullBtn = btn;
+    st.spawnIn = 0.2; st.pullCd = 0;
+    field.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      pullRod(st);
+    });
+  }
+  function spawnFish(st){
+    var roll = Math.random();
+    var spec = FISH_KINDS[FISH_KINDS.length - 1];
+    for (var i = 0; i < FISH_KINDS.length; i++){
+      if (roll <= FISH_KINDS[i].weight){ spec = FISH_KINDS[i]; break; }
+    }
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    var lanes = [0.30, 0.54, 0.78];
+    var node = el("div", "fish-item " + spec.kind,
+      '<span class="fish-art">' + fishArt(spec) + "</span><span>" + spec.label + "</span>");
+    node.setAttribute("aria-hidden", "true");
+    if (dir < 0) node.firstChild.style.transform = "scaleX(-1)";
+    st.fieldEl.appendChild(node);
+    st.fishes.push({
+      el:node, spec:spec, dir:dir,
+      x:dir > 0 ? -0.10 : 1.10,
+      y:lanes[Math.floor(Math.random() * lanes.length)],
+      vx:dir * (0.15 + Math.random() * 0.06) * spec.speed,
+      phase:Math.random() * 6.28
+    });
+  }
+  function pullRod(st){
+    if (!miniReady(st) || st.pullCd > 0) return;
+    st.pullCd = 0.65;
+    st.pullBtn.textContent = "收線中…";
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
+    var best = null, bestDist = 0.085;
+    st.fishes.forEach(function(f){
+      var d = Math.abs(f.x - 0.5);
+      if (d <= bestDist){ best = f; bestDist = d; }
+    });
+    if (best){
+      st.score += best.spec.pts;
+      if (best.spec.pts > 0){
+        st.hits += 1;
+        sfx.fishCatch(st.side, best.spec.pts);
+      } else {
+        sfx.splash(st.side);
+        sfx.wrong(st.side);
+      }
+      miniPop(st.fieldEl, fieldW / 2, best.y * fieldH - 14,
+        (best.spec.pts > 0 ? "+" : "") + best.spec.pts + " " + best.spec.label.split(" ")[0],
+        best.spec.pts < 0);
+      best.el.classList.add("caught");
+      var node = best.el;
+      setTimeout(function(){ if (node.parentNode) node.remove(); }, 320);
+      st.fishes.splice(st.fishes.indexOf(best), 1);
+    } else {
+      sfx.splash(st.side);
+      miniPop(st.fieldEl, fieldW / 2, fieldH * 0.3, "沒釣到", true);
+    }
+    updateMiniSide(st);
+  }
+  function updateFishing(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    if (st.pullCd > 0){
+      st.pullCd -= dt;
+      if (st.pullCd <= 0) st.pullBtn.textContent = "拉竿！";
+    }
+    st.spawnIn -= dt;
+    if (st.spawnIn <= 0){
+      if (st.fishes.length < (perfLow ? 3 : 4)) spawnFish(st);
+      st.spawnIn = Math.max(0.75, 1.1 - st.elapsed * 0.02) * perfMul();
+    }
+    var fieldW = st.fw || (st.fw = st.fieldEl.clientWidth || 400);
+    var fieldH = st.fh || (st.fh = st.fieldEl.clientHeight || 260);
+    for (var i = st.fishes.length - 1; i >= 0; i--){
+      var f = st.fishes[i];
+      f.x += f.vx * dt;
+      var bob = Math.sin(st.elapsed * 3 + f.phase) * 5;
+      f.el.style.transform = "translate(" + (f.x * fieldW - (f.w || (f.w = f.el.offsetWidth)) / 2) +
+        "px," + (f.y * fieldH - f.el.offsetHeight / 2 + bob) + "px)";
+      if (f.x < -0.18 || f.x > 1.18){
+        f.el.remove();
+        st.fishes.splice(i, 1);
+      }
     }
     updateMiniSide(st);
   }
