@@ -2120,7 +2120,7 @@
   @keyframes loseSway{ 50%{ transform:rotate(-3deg) translateY(3px); } }
   .fighter.victory-dance .avatar{ animation:victoryDance .72s ease-in-out infinite; }
 
-  /* ---------- weather system (both sides, topbar badge + full-field layer) ---------- */
+  /* ---------- weather system (both sides, topbar badge + rules only; no weather animation, static gradient background) ---------- */
   .weather-badge{
     flex:none; display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:999px;
     font-weight:900; font-size:clamp(12.5px,1.6vw,16px); letter-spacing:.04em; white-space:nowrap;
@@ -2139,43 +2139,6 @@
     opacity:0; transition:opacity .3s ease,transform .3s ease; white-space:nowrap; max-width:96vw;
   }
   #weatherBanner.show{ opacity:1; transform:translate(-50%,0); }
-  #weatherLayer{ position:fixed; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
-  #weatherLayer i{ position:absolute; display:block; }
-  .wx-drop{ top:-24px; width:2px; height:15px; border-radius:2px;
-    background:linear-gradient(180deg,transparent,rgba(165,220,255,.75)); animation:wxRain linear infinite; }
-  @keyframes wxRain{ to{ transform:translate(-9vh,114vh) rotate(12deg); } }
-  .wx-flash{ inset:0; background:#dcecff; opacity:0; animation:wxFlash 8.5s linear infinite; }
-  @keyframes wxFlash{ 0%,88%,92.5%,100%{ opacity:0; } 89.5%{ opacity:.20; } 90.5%{ opacity:.05; } 91.4%{ opacity:.16; } }
-  .wx-bolt{ top:4%; color:#ffe082; filter:drop-shadow(0 0 18px rgba(255,216,61,.95)); opacity:0; animation:wxBolt 8.5s linear infinite; }
-  .wx-bolt svg{ width:64px; height:64px; }
-  @keyframes wxBolt{ 0%,88%,93%,100%{ opacity:0; transform:translateY(-6px); } 89.5%,91.5%{ opacity:1; transform:none; } }
-  .wx-streak{ left:-18%; height:4px; border-radius:99px;
-    background:linear-gradient(90deg,transparent,rgba(255,220,160,.55),transparent); animation:wxWind linear infinite; }
-  @keyframes wxWind{ to{ transform:translateX(138vw); } }
-  .wx-ring{ border:3px solid rgba(177,140,255,.5); border-radius:50%; animation:wxRing 3.4s ease-out infinite; }
-  @keyframes wxRing{ 0%{ transform:scale(.35); opacity:.9; } 100%{ transform:scale(1.55); opacity:0; } }
-  .wx-aurora{ left:-10%; right:-10%; top:-6%; height:34vh; filter:blur(18px);
-    background:linear-gradient(100deg,transparent,rgba(46,230,160,.20),rgba(177,140,255,.26),rgba(61,155,255,.18),transparent);
-    animation:wxAurora 5s ease-in-out infinite alternate; }
-  @keyframes wxAurora{ from{ transform:translateX(-3%) skewX(-4deg); } to{ transform:translateX(3%) skewX(4deg); } }
-  .wx-cloud{ left:0; height:54px; border-radius:999px; background:rgba(190,200,230,.20); filter:blur(10px); animation:wxCloud linear infinite; }
-  @keyframes wxCloud{ from{ transform:translateX(-14vw); } to{ transform:translateX(114vw); } }
-  .wx-dim{ inset:0; background:linear-gradient(180deg,rgba(70,85,130,.20),transparent 42%); }
-  .wx-sun{ top:-70px; right:6%; width:190px; height:190px; border-radius:50%;
-    background:radial-gradient(circle,rgba(255,220,120,.55),rgba(255,180,60,.18) 55%,transparent 72%);
-    animation:wxSun 4s ease-in-out infinite alternate; }
-  @keyframes wxSun{ from{ transform:scale(1); } to{ transform:scale(1.12); } }
-  .wx-rays{ top:-160px; right:-40px; width:420px; height:420px; border-radius:50%; opacity:.65;
-    background:repeating-conic-gradient(from 0deg,rgba(255,220,120,.15) 0 8deg,transparent 8deg 24deg);
-    -webkit-mask:radial-gradient(circle,#000 0 58%,transparent 72%); mask:radial-gradient(circle,#000 0 58%,transparent 72%);
-    animation:turbineSpin 46s linear infinite; }
-  /* strong wind: options sway gently, still readable and tappable */
-  body[data-weather="wind"] .opt:not(:disabled){ animation:windSway 1.15s ease-in-out infinite alternate; }
-  body[data-weather="wind"] .opt:nth-child(2){ animation-duration:1.3s; animation-delay:.18s; }
-  body[data-weather="wind"] .opt:nth-child(3){ animation-duration:1.02s; animation-delay:.34s; }
-  body[data-weather="wind"] .opt:nth-child(4){ animation-duration:1.42s; animation-delay:.1s; }
-  body[data-weather="wind"] .opt.wrong{ animation:shake .45s ease; }
-  @keyframes windSway{ from{ transform:translate(-2px,1px) rotate(-.5deg); } to{ transform:translate(3px,-1px) rotate(.6deg); } }
   /* thunderstorm per-question countdown (gentle: timeout only swaps the question) */
   .q-timer{ display:none; align-items:center; gap:8px; flex:none; font-weight:900; font-size:13px; color:#ffe9a8; }
   .q-timer.show{ display:flex; }
@@ -2196,9 +2159,7 @@
     .win-bubble,.lose-bubble{ max-width:44vw; }
   }
   @media (prefers-reduced-motion: reduce){
-    .win-char,.lose-char,.fighter.victory-dance .avatar,
-    .wx-drop,.wx-flash,.wx-bolt,.wx-streak,.wx-ring,.wx-aurora,.wx-cloud,.wx-sun,.wx-rays{ animation:none; }
-    body[data-weather="wind"] .opt:not(:disabled){ animation:none; }
+    .win-char,.lose-char,.fighter.victory-dance .avatar{ animation:none; }
     .taunt-bubble{ transition:none; }
   }
 
@@ -2486,15 +2447,8 @@
   .match-card.left{ font-size:clamp(24px,min(2.7vw,4.6vh),34px); font-weight:900; }
   .door-title{ font-size:clamp(20px,2.4vw,28px); }
 
-  /* effects stay behind the words: softer weather, banners up top,
+  /* effects stay behind the words: banners up top,
      blackout dimmed less, popups moved off the options */
-  .wx-drop{ background:linear-gradient(180deg,transparent,rgba(165,220,255,.38)); }
-  @keyframes wxFlash{ 0%,88%,92.5%,100%{ opacity:0; } 89.5%{ opacity:.07; } 90.5%{ opacity:.02; } 91.4%{ opacity:.05; } }
-  .wx-cloud{ background:rgba(190,200,230,.11); }
-  .wx-dim{ background:linear-gradient(180deg,rgba(70,85,130,.10),transparent 42%); }
-  .wx-ring{ border-color:rgba(177,140,255,.28); }
-  .wx-streak{ background:linear-gradient(90deg,transparent,rgba(255,220,160,.28),transparent); }
-  .wx-aurora{ opacity:.55; }
   #weatherBanner{ top:52px; padding:6px 22px; font-size:clamp(15px,2.4vw,22px); }
   #sceneBanner{ top:52px; padding:7px 24px; font-size:clamp(17px,2.8vw,25px); }
   #blackout{ background:radial-gradient(460px 340px at 25% 55%,rgba(255,240,190,.20),transparent 72%),radial-gradient(460px 340px at 75% 55%,rgba(255,240,190,.20),transparent 72%),rgba(2,3,14,.40); }
@@ -2742,8 +2696,8 @@
 
   /* ---------- perf: mini-game focus + low-end mode ---------- */
   /* while a mini-game runs, stop painting everything behind the overlay:
-     weather particles, scene animation and the quiz board all freeze */
-  body.mini-open #sceneLayer, body.mini-open #weatherLayer,
+     scene animation and the quiz board all freeze */
+  body.mini-open #sceneLayer,
   body.mini-open #game, body.mini-open #topbar{ visibility:hidden; }
   #miniGame{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(5,8,24,.94); }
   .mini-sheet{ box-shadow:0 14px 36px rgba(0,0,0,.55); }
@@ -2757,12 +2711,9 @@
     border-radius:999px; padding:5px 12px; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
   }
   .perf-btn.on{ color:#141b3a; background:linear-gradient(180deg,#ffe082,#ffc93c); border-color:#fff3c4; }
-  /* low-end mode: no blur/glow/heavy shadows, fewer background particles */
-  body.perf-low #weatherLayer .wx-aurora, body.perf-low #weatherLayer .wx-rays,
-  body.perf-low #weatherLayer .wx-cloud{ display:none; }
+  /* low-end mode: no blur/glow/heavy shadows */
   body.perf-low .fighter.fire-1 .avatar::before, body.perf-low .fighter.fire-2 .avatar::before,
   body.perf-low .fighter.fire-3 .avatar::before{ animation:none; }
-  body.perf-low[data-weather="wind"] .opt:not(:disabled){ animation:none; }
   body.perf-low .overlay{ backdrop-filter:none; -webkit-backdrop-filter:none; }
   body.perf-low .mini-sheet, body.perf-low .mini-side, body.perf-low .mini-target,
   body.perf-low .catch-item, body.perf-low .fish-item, body.perf-low .mole,
@@ -2801,7 +2752,6 @@
     <i class="stars"></i><i class="earth-curve"></i><i class="planet"></i><i class="orbit"></i>
   </div>
 </div>
-<div id="weatherLayer" aria-hidden="true"></div>
 <div id="sceneBanner" aria-hidden="true"></div>
 <div id="weatherBanner" aria-hidden="true"></div>
 <div id="blackout" aria-hidden="true"></div>
@@ -6630,7 +6580,7 @@
     { id:"cloudy",   name:"陰天省電", icon:"cloud",   color:"#aebadd",
       short:"攻擊-3・答對回血+4", banner:"陰天省電：雙方攻擊-3，答對回血+4" },
     { id:"wind",     name:"強風",     icon:"wind",    color:"#ffb066",
-      short:"選項晃動", banner:"強風：選項被風吹得晃動，看清楚再點" }
+      short:"攻擊+2", banner:"強風：雙方攻擊+2，順風出擊" }
   ];
 
   /* ---------- perf mode: auto-detect jank, lighten effects ---------- */
@@ -6654,7 +6604,6 @@
     perfLow = on;
     if (remember){ try { localStorage.setItem("pkPerfLow", on ? "1" : "0"); } catch (e) {} }
     applyPerfMode();
-    if (typeof buildWeatherLayer === "function") buildWeatherLayer();
   }
   var weather = WEATHERS[0];
   var weatherBag = [], nextWeatherAt = 5, weatherPending = false;
@@ -6670,67 +6619,10 @@
     badge.title = "目前天氣：" + weather.banner + "（每隔幾關變化，雙方都受影響）";
     badge.setAttribute("aria-label", badge.title);
   }
-  function buildWeatherLayer(){
-    var layer = $("#weatherLayer");
-    if (!layer) return;
-    layer.innerHTML = "";
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function add(cls, css){
-      var n = el("i", cls);
-      if (css) n.style.cssText = css;
-      layer.appendChild(n);
-      return n;
-    }
-    if (weather.id === "sunny"){
-      add("wx-rays"); add("wx-sun");
-    } else if (weather.id === "thunder"){
-      if (!reduced){
-        add("wx-flash");
-        var bolt = add("wx-bolt", "left:13%");
-        bolt.innerHTML = '<svg aria-hidden="true"><use href="#i-bolt"/></svg>';
-        for (var i = 0; i < (perfLow ? 16 : 44); i++){
-          add("wx-drop",
-            "left:" + (Math.random() * 102) + "%;" +
-            "animation-duration:" + (0.55 + Math.random() * 0.4) + "s;" +
-            "animation-delay:-" + (Math.random() * 1.2) + "s;" +
-            "opacity:" + (0.35 + Math.random() * 0.45));
-        }
-      } else add("wx-dim");
-    } else if (weather.id === "magnetic"){
-      add("wx-aurora");
-      if (!reduced){
-        for (var r = 0; r < (perfLow ? 3 : 5); r++){
-          var size = 90 + Math.random() * 110;
-          add("wx-ring",
-            "left:" + (8 + Math.random() * 84) + "%;top:" + (10 + Math.random() * 55) + "%;" +
-            "width:" + size + "px;height:" + size + "px;" +
-            "margin:" + (-size / 2) + "px 0 0 " + (-size / 2) + "px;" +
-            "animation-delay:-" + (Math.random() * 3.4) + "s");
-        }
-      }
-    } else if (weather.id === "cloudy"){
-      add("wx-dim");
-      for (var c = 0; c < (perfLow ? 2 : 4); c++){
-        add("wx-cloud",
-          "top:" + (1 + c * 4.5) + "%;width:" + (220 + Math.random() * 170) + "px;" +
-          "animation-duration:" + (46 + Math.random() * 26) + "s;" +
-          "animation-delay:-" + (Math.random() * 50) + "s");
-      }
-    } else if (weather.id === "wind" && !reduced){
-      for (var w = 0; w < (perfLow ? 8 : 18); w++){
-        add("wx-streak",
-          "top:" + (5 + Math.random() * 88) + "%;width:" + (70 + Math.random() * 90) + "px;" +
-          "animation-duration:" + (2.2 + Math.random() * 1.7) + "s;" +
-          "animation-delay:-" + (Math.random() * 3.5) + "s;" +
-          "opacity:" + (0.4 + Math.random() * 0.6));
-      }
-    }
-  }
   function setWeather(id, announce){
     weather = weatherById(id);
     document.body.dataset.weather = weather.id;
     renderWeatherBadge();
-    buildWeatherLayer();
     nextAmbientAt = performance.now() + 6000 + Math.random() * 5000;
     sides.forEach(function(side){
       side.qTimerStage = null;
@@ -6803,6 +6695,7 @@
     if (isSelf || dmg <= 0) return dmg;
     if (weather.id === "thunder") return dmg + 4;
     if (weather.id === "cloudy") return Math.max(1, dmg - 3);
+    if (weather.id === "wind") return dmg + 2;
     return dmg;
   }
   function weatherSummonAmt(){ return weather.id === "magnetic" ? 2 : 1; }
