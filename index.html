@@ -2436,6 +2436,123 @@
     .item-btn,.item-empty{ font-size:13.5px; padding:4px 5px; gap:4px; }
     .bet-hint{ display:none; }
   }
+
+  /* ============================================================
+     OPTIONS NEVER COLLAPSE (fix: options squeezed into thin lines
+     on portrait phones). The question plate may shrink a little;
+     the 4 option buttons always keep a real, tappable height with
+     fully visible text. Portrait keeps a 2x2 grid at all times —
+     one-column mode is only for tall landscape panels.
+     ============================================================ */
+  .question{ display:block; flex:0 1 auto; }
+  .question .q-tag{ display:inline-block; vertical-align:.32em; margin-right:9px; }
+  .options{ flex:1 1 auto; min-height:112px; }
+  .opt{ min-height:52px; }
+  .panel.roomy2 .options{ grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,minmax(52px,1fr)); }
+  @media (orientation:landscape) and (min-height:680px){
+    .panel.roomy2 .options{ grid-template-columns:1fr; grid-template-rows:repeat(4,minmax(52px,1fr)); }
+  }
+  /* last resort for very long text: question + options step down one
+     size (still large) instead of clipping — set by fitQuizText */
+  .panel.q-small .question{ font-size:clamp(19px,min(2.3vw,3.6vh),26px); padding-top:7px; padding-bottom:7px; }
+  .panel.q-small .opt{ font-size:clamp(16.5px,min(1.85vw,3.2vh),22px); padding-top:5px; padding-bottom:5px; }
+  .panel.q-small .match-card{ font-size:clamp(17px,min(1.9vw,3.3vh),23px); }
+  .panel.q-small .match-card.left{ font-size:clamp(20px,min(2.3vw,4vh),28px); }
+
+  /* taunt bubble: compact, sits over the head row, never the name/HP */
+  .taunt-bubble{ max-width:min(300px,76%); padding:6px 11px; }
+
+  /* ---------- portrait phones: both halves fit question + 4 options ---------- */
+  @media (max-width:760px) and (orientation:portrait){
+    #topbar{ min-height:30px; padding:3px 8px 0; gap:5px; }
+    .icon-btn{ min-height:27px; padding:2px 7px; font-size:12px; }
+    #game{ gap:6px; padding:4px 6px 6px; }
+    .panel{ gap:3px; padding:5px 8px; border-radius:16px; }
+    .p-head{ gap:6px; }
+    .team-badge{ font-size:12.5px; padding:1px 10px 1px 6px; }
+    .level .lv-num{ font-size:14px; }
+    .fighter{ padding:2px 8px 2px 4px; gap:7px; border-radius:12px; }
+    .fighter .avatar{ width:30px; height:30px; border-radius:9px; }
+    .fighter .f-name{ font-size:13px; }
+    .hp-row{ margin-top:2px; gap:5px; }
+    .hp-bar{ height:8px; }
+    .hp-num{ font-size:12.5px; min-width:52px; }
+    .action-bar{ min-height:26px; gap:4px; }
+    .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:26px; font-size:12px; padding:2px 6px; border-radius:9px; }
+    .energy-box{ padding:2px 5px; gap:3px; border-radius:9px; }
+    .pip{ width:10px; height:9px; }
+    /* progress chrome yields in portrait battle; question+options win */
+    .panel:not(.in-door) .stats,
+    .panel .keys-row,
+    .panel:not(.in-door) .pw-row{ display:none; }
+    .play,.quiz,.match,.door{ gap:5px; }
+    .question{ font-size:17.5px; line-height:1.34; padding:7px 10px; border-radius:13px; border-width:2px; }
+    .question .q-tag{ font-size:11.5px; padding:2px 8px; margin-right:7px; }
+    .q-timer{ font-size:11.5px; }
+    .bet-bar{ gap:6px; }
+    .bet-btn{ min-height:24px; font-size:12.5px; padding:2px 12px; }
+    .bet-hint{ display:none; }
+    .options{ gap:6px; min-height:110px; }
+    .opt{ font-size:16px; line-height:1.3; padding:5px 8px; min-height:52px; border-radius:13px; border-width:2.5px; }
+    .panel.q-small .question{ font-size:15.5px; padding:6px 9px; }
+    .panel.q-small .opt{ font-size:14.5px; padding:4px 7px; }
+    .lock-banner{ padding:4px 8px; }
+    .lock-text b{ font-size:13px; } .lock-text span{ font-size:11.5px; }
+    .lock-count{ width:27px; height:27px; font-size:16px; }
+    /* match cards: same guarantee, four real rows */
+    .match-head{ gap:6px; flex-wrap:nowrap; }
+    .match-tag{ font-size:11.5px; padding:2px 9px; }
+    .match-title{ font-size:15.5px; white-space:nowrap; }
+    .match-hint{ display:none; }
+    .match-progress{ font-size:12.5px; padding:2px 10px; }
+    .match-board{ gap:7px; grid-template-columns:.78fr 1.42fr; }
+    .match-col{ gap:5px; grid-template-rows:repeat(4,minmax(42px,1fr)); }
+    .match-card{ font-size:15.5px; line-height:1.28; padding:4px 7px; min-height:42px; border-radius:12px; border-width:2.5px; }
+    .match-card.left{ font-size:18px; }
+    .panel.q-small .match-card{ font-size:14px; }
+    .panel.q-small .match-card.left{ font-size:16px; }
+    .panel.in-match .action-bar{ display:none; }
+    .taunt-bubble{ font-size:13px; max-width:74%; padding:5px 9px; border-width:2.5px; border-radius:13px; }
+    .toast{ font-size:13px; padding:6px 12px; }
+  }
+  /* short portrait (small phones / big browser chrome): squeeze chrome more */
+  @media (max-width:760px) and (orientation:portrait) and (max-height:700px){
+    .fighter .avatar{ width:26px; height:26px; }
+    .fighter .f-name{ font-size:12px; }
+    .action-bar{ min-height:23px; }
+    .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:23px; font-size:11px; }
+    .question{ font-size:16px; padding:6px 9px; }
+    .opt{ font-size:15px; min-height:48px; }
+    .options{ min-height:102px; }
+    .panel.q-small .question{ font-size:14.5px; }
+    .panel.q-small .opt{ font-size:13.5px; }
+    .match-card{ font-size:14px; min-height:38px; }
+    .match-card.left{ font-size:16px; }
+    .match-col{ grid-template-rows:repeat(4,minmax(38px,1fr)); }
+  }
+
+  /* ---------- landscape tablets / classroom: same guarantee ---------- */
+  @media (orientation:landscape) and (max-height:820px){
+    .panel .keys-row{ display:none; }
+    .options{ min-height:112px; }
+    .opt{ min-height:52px; }
+    .match-col{ grid-template-rows:repeat(4,minmax(46px,1fr)); }
+    .match-card{ min-height:46px; }
+  }
+  @media (orientation:landscape) and (max-height:640px){
+    .panel:not(.in-door) .stats{ display:none; }
+    .panel:not(.in-door) .pw-row{ display:none; }
+    .fighter .avatar{ width:36px; height:36px; }
+    .question{ font-size:clamp(19px,4vh,24px); padding:7px 12px; }
+    .opt{ font-size:clamp(16px,3.4vh,20px); min-height:48px; padding:5px 9px; }
+    .options{ min-height:102px; }
+    .panel.q-small .question{ font-size:clamp(17px,3.5vh,21px); }
+    .panel.q-small .opt{ font-size:clamp(14.5px,3vh,18px); }
+    .match-card{ font-size:clamp(16px,3.4vh,20px); min-height:42px; }
+    .match-card.left{ font-size:clamp(19px,4vh,24px); }
+    .match-col{ grid-template-rows:repeat(4,minmax(42px,1fr)); }
+    .taunt-bubble{ font-size:14px; }
+  }
 </style>
 </head>
 <body data-scene="lab" data-weather="sunny">
@@ -4556,20 +4673,26 @@
   function textClipped(elm){ return elm.scrollHeight > elm.clientHeight + 2 || elm.scrollWidth > elm.clientWidth + 2; }
   function fitQuizText(side){
     var panel = side.el.panel, opts = side.el.options.children;
-    panel.classList.remove("roomy", "roomy2");
+    panel.classList.remove("roomy", "roomy2", "q-small");
     if (!opts.length || !side.el.question.clientHeight) return;
     if (!Array.prototype.some.call(opts, textClipped)) return;
     panel.classList.add("roomy");
     if (!Array.prototype.some.call(opts, textClipped)) return;
     panel.classList.add("roomy2");
+    if (!Array.prototype.some.call(opts, textClipped)) return;
+    /* still clipped: step question/option text down one size (still
+       large) rather than letting buttons collapse or text clip */
+    panel.classList.add("q-small");
   }
   function fitMatchText(side){
     var panel = side.el.panel;
     var cards = side.el.match.querySelectorAll(".match-card");
-    panel.classList.remove("roomy", "roomy2");
+    panel.classList.remove("roomy", "roomy2", "q-small");
     if (!cards.length) return;
     if (!Array.prototype.some.call(cards, textClipped)) return;
     panel.classList.add("roomy");
+    if (!Array.prototype.some.call(cards, textClipped)) return;
+    panel.classList.add("q-small");
   }
   function refitSideText(side){
     var stage = side.stages && side.stages[side.level];
@@ -4912,6 +5035,19 @@
     var left = (ar.left - pr.left) + ar.width * 0.35;
     left = Math.max(8, Math.min(left, pr.width - bw - 8));
     var top = (fr.top - pr.top) - bh - 10;
+    /* narrow portrait panels: park the bubble at the top-right corner
+       so it never covers the character name or HP bar */
+    if (pr.width < 560){
+      left = Math.max(8, pr.width - bw - 8);
+      top = 5;
+      bubble.style.left = left + "px";
+      bubble.style.top = top + "px";
+      clearTimeout(tauntTimers[side.id]);
+      tauntTimers[side.id] = setTimeout(function(){
+        bubble.classList.remove("show");
+      }, 2300);
+      return;
+    }
     /* never let the bubble reach the play area where the question lives:
        clamp it over the head/fighter rows instead of dropping below */
     var playEl = panel.querySelector(".play");
