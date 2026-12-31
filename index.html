@@ -1098,6 +1098,113 @@
   .coil-btn:disabled{ opacity:.45; }
   .item-btn.just-drawn{ animation:itemIn .45s ease; border-color:var(--gold); }
 
+  /* runner mini-game（逃跑跳躍） */
+  .run-stage{ display:flex; flex-direction:column; gap:clamp(7px,1.6vh,13px); flex:1; width:100%; min-height:0; }
+  .run-field{
+    position:relative; flex:1; min-height:118px; border-radius:16px; overflow:hidden;
+    border:2px solid var(--line); touch-action:manipulation; user-select:none; cursor:pointer;
+    background:
+      radial-gradient(90px 34px at 18% 20%, rgba(255,255,255,.20), transparent 70%),
+      radial-gradient(120px 40px at 72% 13%, rgba(255,255,255,.14), transparent 70%),
+      radial-gradient(60px 24px at 48% 30%, rgba(255,255,255,.10), transparent 70%),
+      linear-gradient(180deg,#1b2a5e 0%,#16224c 62%,#10162f 100%);
+  }
+  .run-field.hit{ animation:shake .4s ease; box-shadow:inset 0 0 0 4px rgba(255,77,94,.85), inset 0 0 60px rgba(255,45,45,.45); }
+  .run-ground{
+    position:absolute; left:0; right:0; bottom:0; height:17%;
+    border-top:3px solid color-mix(in srgb, var(--team) 75%, white);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.34) 0 34px, transparent 34px 68px) 0 38%/68px 6px repeat-x,
+      linear-gradient(180deg,#2a3565,#141b3a);
+  }
+  .run-hero{
+    position:absolute; left:11%; bottom:15%; width:clamp(54px,10.5vh,88px); height:clamp(54px,10.5vh,88px);
+    pointer-events:none; will-change:transform; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));
+  }
+  .run-hero .char-art{ width:100%; height:100%; }
+  .run-ob{
+    position:absolute; bottom:15%; width:clamp(42px,8vh,60px); height:clamp(42px,8vh,60px);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    pointer-events:none; will-change:transform; text-align:center;
+  }
+  .run-ob svg{ width:78%; height:78%; filter:drop-shadow(0 0 10px currentColor); }
+  .run-ob .ob-label{
+    font-size:11px; font-weight:900; line-height:1.25; color:#fff; letter-spacing:.06em;
+    background:rgba(6,9,26,.72); padding:0 7px; border-radius:99px; margin-top:1px; white-space:nowrap;
+  }
+  .run-ob.cleared{ opacity:.35; filter:grayscale(.7); }
+  .run-score,.shoot-score{
+    flex:none; text-align:center; font-weight:900; font-size:clamp(17px,2.6vw,25px); font-variant-numeric:tabular-nums;
+  }
+  .run-score b,.shoot-score b{ color:var(--gold); font-size:1.28em; }
+  .run-score .slow-tag{ color:#ff8a94; font-size:.72em; margin-left:8px; }
+  .run-jump-btn{
+    flex:none; width:100%; min-height:clamp(62px,11.5vh,90px); border-radius:22px;
+    border:none; color:#241a00; font-size:clamp(24px,4vw,36px); font-weight:900; letter-spacing:.12em;
+    background:linear-gradient(180deg,#ffe082,var(--gold) 55%,var(--gold-deep));
+    box-shadow:0 8px 0 #b45309, 0 18px 36px rgba(245,158,11,.4);
+    touch-action:manipulation; user-select:none;
+  }
+  .run-jump-btn:active{ transform:translateY(5px); box-shadow:0 3px 0 #b45309; }
+
+  /* shooter mini-game（射擊目標） */
+  .shoot-stage{ display:flex; flex-direction:column; gap:clamp(7px,1.6vh,13px); flex:1; width:100%; min-height:0; }
+  .shoot-field{
+    position:relative; flex:1; min-height:150px; border-radius:16px; overflow:hidden;
+    border:2px solid var(--line); touch-action:manipulation; user-select:none; cursor:crosshair;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 56px, rgba(255,255,255,.07) 57px 58px, transparent 59px),
+      radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(255,255,255,.05) 111px 112px, transparent 113px),
+      linear-gradient(180deg,#17234e,#10162f);
+  }
+  .shoot-target{
+    position:absolute; left:0; top:0; border-radius:50%; z-index:2;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    border:3px solid currentColor; padding:2px; line-height:1.1;
+    touch-action:manipulation; user-select:none; will-change:transform;
+    box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, currentColor 55%, transparent);
+    animation:targetIn .22s ease;
+  }
+  @keyframes targetIn{ from{ scale:.4; opacity:0; } }
+  .shoot-target svg{ width:56%; height:56%; pointer-events:none; }
+  .shoot-target .t-pts{ font-size:12.5px; font-weight:900; pointer-events:none; }
+  .shoot-target.bulb{ color:#b45309; background:radial-gradient(circle at 40% 32%,#fffbe8,#ffe082 62%,#f5b81e); }
+  .shoot-target.clip{ color:#1565d8; background:radial-gradient(circle at 40% 32%,#ffffff,#bcd9ff 65%,#7cc0ff); }
+  .shoot-target.magnet{ color:#c81e3a; background:radial-gradient(circle at 40% 32%,#ffffff,#ffc2cb 62%,#ff8a94); }
+  .shoot-target.bomb{ color:#2b2f3a; background:radial-gradient(circle at 40% 32%,#8b93a8,#454c61 62%,#232836); border-color:#ff4d5e; animation:targetIn .22s ease, bombPulse .5s ease-in-out infinite alternate; }
+  .shoot-target.bomb .t-pts{ color:#ffb3ab; }
+  @keyframes bombPulse{ from{ box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 10px rgba(255,77,94,.5); } to{ box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 30px rgba(255,77,94,.95); } }
+  .shoot-target.popped{ animation:targetPop .22s ease forwards; pointer-events:none; }
+  @keyframes targetPop{ 40%{ scale:1.3; } 100%{ scale:.2; opacity:0; } }
+  .shoot-target.expired{ opacity:0; transition:opacity .25s; pointer-events:none; }
+  .shoot-pop{
+    position:absolute; z-index:4; transform:translate(-50%,-50%); pointer-events:none;
+    font-size:clamp(20px,3.2vw,30px); font-weight:900; color:var(--gold);
+    text-shadow:0 3px 0 rgba(0,0,0,.45), 0 0 18px rgba(255,180,0,.8);
+    animation:shootPopFloat .8s ease-out forwards; white-space:nowrap;
+  }
+  .shoot-pop.bad{ color:#ff8a94; }
+  @keyframes shootPopFloat{ 0%{ opacity:0; margin-top:10px; } 20%{ opacity:1; } 100%{ opacity:0; margin-top:-52px; } }
+  .shoot-legend{
+    flex:none; display:flex; justify-content:center; gap:clamp(8px,2vw,20px); flex-wrap:wrap;
+    font-weight:800; font-size:clamp(12.5px,1.7vw,15.5px); color:var(--muted);
+  }
+  .shoot-legend b{ color:var(--gold); }
+  .shoot-legend .lg-bomb{ color:#ff8a94; }
+  @media (max-width:760px) and (orientation:portrait){
+    .run-field{ min-height:86px; }
+    .run-hero{ width:50px; height:50px; }
+    .run-ob{ width:40px; height:40px; }
+    .run-jump-btn{ min-height:54px; font-size:23px; }
+    .run-score,.shoot-score{ font-size:16px; }
+    .shoot-field{ min-height:110px; }
+    .shoot-target .t-pts{ font-size:11px; }
+    .shoot-legend{ font-size:11.5px; gap:7px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .shoot-target.bomb{ animation:none; }
+  }
+
   @media (max-width:760px) and (orientation:portrait){
     .bet-bar{ gap:6px; }
     .bet-btn{ min-height:34px; padding:4px 12px; font-size:13.5px; }
@@ -2257,6 +2364,25 @@
         <path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M2.5 12.5h14a3 3 0 1 1-3 3M4 17h6"/>
       </g>
     </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a6.2 6.2 0 0 1 3.6 11.3c-.7.5-1.05 1.05-1.15 2.1h-4.9c-.1-1.05-.45-1.6-1.15-2.1A6.2 6.2 0 0 1 12 2.8Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.2 19h5.6M10.2 21.6h3.6M10.4 12.6 12 10l1.6 2.6"/>
+    </symbol>
+    <symbol id="i-bomb" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="14.5" r="7" fill="currentColor"/>
+      <circle cx="8" cy="11.8" r="2" fill="#fff" opacity=".45"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M14.8 8.6c.8-2 2.4-3.2 4.4-3.4"/>
+      <path fill="none" stroke="#ffd83d" stroke-width="2" stroke-linecap="round" d="M19.6 2.2v2.4M22 4.6h-2.4M21.4 2.6l-1.7 1.7"/>
+    </symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M17 8.5 8.6 16.9a4.2 4.2 0 0 1-6-6L11 2.6a5.6 5.6 0 0 1 8 8l-8.4 8.4a2.8 2.8 0 0 1-4-4L14 7.6"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>
+      </g>
+      <circle cx="12" cy="12" r="1.9" fill="currentColor"/>
+    </symbol>
     <!-- 磁鐵俠：紅白 U 形磁鐵 -->
     <symbol id="char-magnet" viewBox="0 0 120 120">
       <path d="M34 44 L14 104 Q40 94 46 78 L40 52 Z" fill="#27357a"/>
@@ -2506,7 +2632,7 @@
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg>
-        <div><b>操作小遊戲穿插競速</b><span>每答對 2 關跳出 15 秒操作小遊戲，左右同時操作，贏的額外打對手。</span></div>
+        <div><b>操作小遊戲穿插競速</b><span>每答對 2 關跳出 15 秒操作小遊戲，左右同時操作，贏的額外打對手。共 5 種輪替：接電線、逃跑跳躍、指北針、射擊目標、繞線圈。</span></div>
       </div>
       <div class="rule">
         <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
@@ -3443,6 +3569,37 @@
   sfx.compassHold = function(side){
     var pan = panOf(side);
     tone(1047 * pitchOf(side), 0.3, "sine", 0, 0.12, pan, 1568 * pitchOf(side));
+  };
+  sfx.jump = function(side){
+    var pan = panOf(side), m = pitchOf(side);
+    tone(420 * m, 0.22, "sine", 0, 0.16, pan, 980 * m);
+    noiseHit(0.1, 0, 0.05, pan, 1400, 1.2, "bandpass", 3000);
+  };
+  sfx.land = function(side){
+    thump(0, 0.1, panOf(side), 160, 80);
+  };
+  sfx.crash = function(side){
+    var pan = panOf(side);
+    noiseHit(0.28, 0, 0.2, pan, 700, 0.9, "lowpass", 240);
+    tone(220 * pitchOf(side), 0.32, "sawtooth", 0, 0.13, pan, 110);
+    thump(0, 0.22, pan, 150, 55);
+  };
+  sfx.shot = function(side){
+    var pan = panOf(side);
+    noiseHit(0.07, 0, 0.1, pan, 3200, 1.4, "bandpass", 900);
+    tone(1250 * pitchOf(side), 0.08, "square", 0, 0.05, pan, 520);
+  };
+  sfx.shootHit = function(side, pts){
+    var pan = panOf(side), m = pitchOf(side) * (1 + Math.min(pts || 10, 25) * 0.012);
+    tone(1047 * m, 0.14, "triangle", 0, 0.18, pan);
+    tone(1568 * m, 0.2, "triangle", 0.06, 0.18, pan);
+    noiseHit(0.1, 0, 0.07, pan, 5200, 2, "bandpass");
+  };
+  sfx.bombHit = function(side){
+    var pan = panOf(side);
+    noiseHit(0.45, 0, 0.26, pan, 500, 0.7, "lowpass", 120);
+    tone(160, 0.45, "sawtooth", 0, 0.16, pan, 60);
+    thump(0, 0.3, pan, 170, 45);
   };
   sfx.miniWin = function(side){
     var pan = panOf(side) * 0.6, m = pitchOf(side);
@@ -6280,14 +6437,18 @@
   });
 
   /* ---------- operation mini-games (both sides at once, 15s race) ---------- */
-  var MINI_TYPES = ["wire", "compass", "coil"];
+  var MINI_TYPES = ["wire", "runner", "compass", "shooter", "coil"];
   var MINI_INFO = {
     wire:    { title:"接電線點亮燈泡",
                how:"先點左邊一條<b>彩色電線</b>，再點右邊<b>同顏色接點</b>連起來。3 條都接好，燈泡就亮了，先亮的贏！" },
     compass: { title:"指北針偏轉大挑戰",
                how:"<b>拖曳磁鐵</b>繞著指北針轉（或按住左右轉按鈕），讓磁針紅色 N 極指到<b>金色目標方向</b>，穩穩保持住就贏！" },
     coil:    { title:"電磁鐵吸迴紋針",
-               how:"<b>連點大按鈕</b>繞線圈，圈數越多磁力越強。繞滿 <b>25 圈</b>吸起 5 支迴紋針，先吸滿的贏！" }
+               how:"<b>連點大按鈕</b>繞線圈，圈數越多磁力越強。繞滿 <b>25 圈</b>吸起 5 支迴紋針，先吸滿的贏！" },
+    runner:  { title:"逃跑大作戰・跳躍閃躲",
+               how:"角色自動往前跑，點<b>大跳躍鈕</b>（或點跑道）跳過<b>閃電、磁鐵、電線</b>障礙。撞到會減速，15 秒跑最遠的贏！" },
+    shooter: { title:"射擊大挑戰・打中目標",
+               how:"點射移動中的目標：<b>燈泡 +10、迴紋針 +15、磁鐵 +25</b>，小心<b>炸彈 -20</b> 不要打！15 秒分數高的贏！" }
   };
   var COMPASS_DIRS = [
     { name:"北方", angle:0 }, { name:"東北方", angle:45 },
@@ -6358,6 +6519,8 @@
       var diff = angleDiff(st.needleAngle, mini.target.angle);
       return Math.min(0.99, st.hold + (1 - diff / 180) * 0.08);
     }
+    if (mini.type === "runner") return st.distance / 130;
+    if (mini.type === "shooter") return (st.score + 60) / 360;
     return 0;
   }
   function angleDiff(a, b){
@@ -6365,7 +6528,7 @@
     return d > 180 ? 360 - d : d;
   }
   function updateMiniSide(st){
-    var pct = Math.round(miniProgressOf(st) * 100);
+    var pct = Math.max(0, Math.min(100, Math.round(miniProgressOf(st) * 100)));
     st.progressFill.style.width = pct + "%";
     if (mini.type === "wire"){
       st.statusEl.textContent = st.done ? "燈泡亮了！" : "已接好 " + st.connected + " / 3 條線";
@@ -6380,6 +6543,17 @@
       st.statusEl.textContent = st.done ? "指對方向了！" :
         (diff <= 14 ? "保持住！ " + Math.round(st.hold * 100) + "%" : "還差 " + diff + " 度");
       if (st.holdFill) st.holdFill.style.width = Math.round(st.hold * 100) + "%";
+    } else if (mini.type === "runner"){
+      var slowed = performance.now() < (st.slowUntil || 0);
+      st.statusEl.textContent = "距離 " + Math.floor(st.distance) + " 公尺・撞到 " + st.crashes + " 次" +
+        (slowed ? "・減速中！" : "");
+      if (st.scoreEl) st.scoreEl.innerHTML =
+        "已跑 <b>" + Math.floor(st.distance) + "</b> 公尺" +
+        (slowed ? '<span class="slow-tag">撞到障礙，減速中！</span>' : "");
+    } else if (mini.type === "shooter"){
+      st.statusEl.textContent = "分數 " + st.score + "・命中 " + st.hits + "・炸彈 " + st.bombs;
+      if (st.scoreEl) st.scoreEl.innerHTML =
+        "分數 <b>" + st.score + "</b>・命中 " + st.hits + " 個";
     }
   }
   function miniReady(st){
@@ -6430,11 +6604,16 @@
         progressFill:bar.firstChild, done:false,
         connected:0, selected:null, taps:0,
         needleAngle:mini.startAngle, magnetAngle:mini.startAngle,
-        hold:0, turn:0, dragging:false, inZone:false
+        hold:0, turn:0, dragging:false, inZone:false,
+        score:0, hits:0, bombs:0, targets:[], spawnIn:0.1,
+        distance:0, crashes:0, obstacles:[], jumpY:0, vy:0, grounded:true,
+        slowUntil:0, runSpawnIn:0.75, elapsed:0
       };
       mini.states[side.id] = st;
       if (type === "wire") buildWireMini(st);
       else if (type === "compass") buildCompassMini(st);
+      else if (type === "runner") buildRunnerMini(st);
+      else if (type === "shooter") buildShooterMini(st);
       else buildCoilMini(st);
       updateMiniSide(st);
     });
@@ -6466,8 +6645,15 @@
           if ((s.penaltyUntil || 0) > now) s.penaltyUntil += dt;
         });
       }
-      if (mini.type === "compass" && mini.go && !mini.resolved){
-        sides.forEach(function(s){ updateCompass(mini.states[s.id], dt / 1000); });
+      if (mini.go && !mini.resolved){
+        var dtSec = Math.min(0.1, dt / 1000);
+        if (mini.type === "compass"){
+          sides.forEach(function(s){ updateCompass(mini.states[s.id], dtSec); });
+        } else if (mini.type === "runner"){
+          sides.forEach(function(s){ updateRunner(mini.states[s.id], dtSec); });
+        } else if (mini.type === "shooter"){
+          sides.forEach(function(s){ updateShooter(mini.states[s.id], dtSec); });
+        }
       }
       if (!mini.go || mini.resolved) return;
       var remain = mini.endsAt - now;
@@ -6500,9 +6686,15 @@
       winner.score += 100;
       renderScore(winner, true);
       mini.states[winner.id].box.classList.add("won");
+      var winDetail = "";
+      if (thisMini.type === "runner"){
+        winDetail = "跑了 " + Math.floor(thisMini.states[winner.id].distance) + " 公尺・";
+      } else if (thisMini.type === "shooter"){
+        winDetail = "射擊 " + thisMini.states[winner.id].score + " 分・";
+      }
       banner = el("div", "mini-banner",
         winner.name + "贏了！" +
-        "<small>「" + winner.char.name + "」額外攻擊對手 -" + MINI_DAMAGE + " HP・+100 分</small>");
+        "<small>" + winDetail + "「" + winner.char.name + "」額外攻擊對手 -" + MINI_DAMAGE + " HP・+100 分</small>");
       sfx.miniWin(winner);
     } else {
       sides.forEach(function(s){ s.score += 50; renderScore(s, true); });
@@ -6766,6 +6958,246 @@
     }
     updateMiniSide(st);
     if (st.taps >= COIL_TARGET) finishMiniSide(st);
+  }
+
+
+  /* --- mini 4: runner — auto-run, tap to jump over obstacles --- */
+  var RUN_OBSTACLES = [
+    { icon:"bolt",   label:"閃電", color:"#ffd83d" },
+    { icon:"magnet", label:"磁鐵", color:"#ff5d6e" },
+    { icon:"plug",   label:"電線", color:"#37e6ff" }
+  ];
+  function buildRunnerMini(st){
+    var stage = el("div", "run-stage");
+    var field = el("div", "run-field");
+    field.setAttribute("role", "button");
+    field.setAttribute("aria-label", st.side.name + "跑道，點按跳躍閃躲障礙");
+    var ground = el("div", "run-ground");
+    field.appendChild(ground);
+    var hero = el("div", "run-hero", charArt(st.side.char.id, st.side.id));
+    field.appendChild(hero);
+    stage.appendChild(field);
+    var score = el("div", "run-score", "");
+    stage.appendChild(score);
+    var btn = el("button", "run-jump-btn", "跳躍！");
+    btn.type = "button";
+    btn.setAttribute("aria-label", st.side.name + "跳躍，閃躲閃電、磁鐵與電線障礙");
+    stage.appendChild(btn);
+    st.play.appendChild(stage);
+    st.fieldEl = field; st.groundEl = ground; st.heroEl = hero; st.scoreEl = score;
+    function jump(ev){
+      if (ev) ev.preventDefault();
+      if (!miniReady(st) || !st.grounded) return;
+      st.grounded = false;
+      st.vy = 640;
+      sfx.jump(st.side);
+    }
+    btn.addEventListener("pointerdown", jump);
+    btn.addEventListener("click", jump);
+    field.addEventListener("pointerdown", jump);
+  }
+  function spawnObstacle(st){
+    var kind = RUN_OBSTACLES[Math.floor(Math.random() * RUN_OBSTACLES.length)];
+    var node = el("div", "run-ob",
+      icon(kind.icon) + '<span class="ob-label">' + kind.label + "</span>");
+    node.style.color = kind.color;
+    node.setAttribute("aria-hidden", "true");
+    st.fieldEl.appendChild(node);
+    var w = st.fieldEl.clientWidth || 400;
+    st.obstacles.push({ el:node, x:w + 30, hit:false, passed:false });
+  }
+  function updateRunner(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    var now = performance.now();
+    var slowed = now < (st.slowUntil || 0);
+    var speedFactor = (slowed ? 0.42 : 1) * (1 + st.elapsed * 0.022);
+    st.distance += dt * 7.2 * speedFactor;
+    if (st.groundEl){
+      st.groundEl.style.backgroundPositionX = (-(st.distance * 16)) + "px, 0";
+    }
+    /* jump physics */
+    if (!st.grounded){
+      st.vy -= 1550 * dt;
+      st.jumpY += st.vy * dt;
+      if (st.jumpY <= 0){
+        st.jumpY = 0; st.vy = 0; st.grounded = true;
+        sfx.land(st.side);
+      }
+    }
+    var bob = st.grounded ? Math.abs(Math.sin(now / 85)) * 5 : 0;
+    var tilt = st.grounded ? Math.sin(now / 85) * 4 : Math.max(-14, Math.min(16, -st.vy / 45));
+    st.heroEl.style.transform =
+      "translateY(" + (-(st.jumpY + bob)) + "px) rotate(" + tilt + "deg)";
+    /* spawn + move obstacles */
+    st.runSpawnIn -= dt;
+    if (st.runSpawnIn <= 0){
+      spawnObstacle(st);
+      st.runSpawnIn = Math.max(0.95, 1.55 - st.elapsed * 0.035) + Math.random() * 0.45;
+    }
+    var fieldW = st.fieldEl.clientWidth || 400;
+    var heroX = fieldW * 0.11;
+    var heroW = st.heroEl.offsetWidth || 64;
+    var obSpeed = fieldW * 0.44 * speedFactor;
+    for (var i = st.obstacles.length - 1; i >= 0; i--){
+      var ob = st.obstacles[i];
+      ob.x -= obSpeed * dt;
+      ob.el.style.transform = "translateX(" + ob.x + "px)";
+      var obW = ob.el.offsetWidth || 48;
+      if (!ob.hit && !ob.passed &&
+          ob.x < heroX + heroW * 0.74 && ob.x + obW > heroX + heroW * 0.26 &&
+          st.jumpY < 38){
+        ob.hit = true;
+        ob.el.classList.add("cleared");
+        st.crashes += 1;
+        st.slowUntil = now + 1150;
+        sfx.crash(st.side);
+        st.fieldEl.classList.remove("hit");
+        void st.fieldEl.offsetWidth;
+        st.fieldEl.classList.add("hit");
+        setTimeout(function(){ if (st.fieldEl) st.fieldEl.classList.remove("hit"); }, 420);
+      }
+      if (!ob.passed && ob.x + obW < heroX){
+        ob.passed = true;
+        if (!ob.hit) ob.el.classList.add("cleared");
+      }
+      if (ob.x < -90){
+        ob.el.remove();
+        st.obstacles.splice(i, 1);
+      }
+    }
+    updateMiniSide(st);
+  }
+
+  /* --- mini 5: shooter — tap moving targets, avoid bombs --- */
+  var SHOOT_KINDS = [
+    { kind:"bulb",   icon:"bulb",   pts:10,  size:70, weight:0.40, speed:1.0, label:"燈泡" },
+    { kind:"clip",   icon:"clip",   pts:15,  size:60, weight:0.70, speed:1.25, label:"迴紋針" },
+    { kind:"magnet", icon:"magnet", pts:25,  size:56, weight:0.88, speed:1.5, label:"磁鐵" },
+    { kind:"bomb",   icon:"bomb",   pts:-20, size:64, weight:1.0,  speed:1.1, label:"炸彈" }
+  ];
+  function buildShooterMini(st){
+    var stage = el("div", "shoot-stage");
+    var field = el("div", "shoot-field");
+    field.setAttribute("role", "application");
+    field.setAttribute("aria-label", st.side.name + "射擊區，點射燈泡、迴紋針與磁鐵，不要打炸彈");
+    stage.appendChild(field);
+    var score = el("div", "shoot-score", "");
+    stage.appendChild(score);
+    stage.appendChild(el("div", "shoot-legend",
+      "<span>燈泡 <b>+10</b></span><span>迴紋針 <b>+15</b></span>" +
+      "<span>磁鐵 <b>+25</b></span><span class=\"lg-bomb\">炸彈 -20 不要打！</span>"));
+    st.play.appendChild(stage);
+    st.fieldEl = field; st.scoreEl = score;
+    field.addEventListener("pointerdown", function(ev){
+      if (!miniReady(st)) return;
+      if (ev.target !== field) return;
+      sfx.shot(st.side);
+      var r = field.getBoundingClientRect();
+      var pop = el("span", "shoot-pop", "沒打中");
+      pop.style.left = (ev.clientX - r.left) + "px";
+      pop.style.top = (ev.clientY - r.top) + "px";
+      pop.style.fontSize = "15px";
+      field.appendChild(pop);
+      setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 820);
+    });
+  }
+  function spawnTarget(st){
+    var roll = Math.random();
+    var spec = SHOOT_KINDS[SHOOT_KINDS.length - 1];
+    for (var i = 0; i < SHOOT_KINDS.length; i++){
+      if (roll <= SHOOT_KINDS[i].weight){ spec = SHOOT_KINDS[i]; break; }
+    }
+    var fieldW = st.fieldEl.clientWidth || 400;
+    var fieldH = st.fieldEl.clientHeight || 260;
+    var size = spec.size;
+    var btn = el("button", "shoot-target " + spec.kind,
+      icon(spec.icon) + '<span class="t-pts">' +
+      (spec.pts > 0 ? "+" + spec.pts : spec.pts) + "</span>");
+    btn.type = "button";
+    btn.style.width = size + "px";
+    btn.style.height = size + "px";
+    btn.setAttribute("aria-label", st.side.name + "射擊目標：" + spec.label +
+      (spec.pts > 0 ? "，打中得 " + spec.pts + " 分" : "，打中扣 " + (-spec.pts) + " 分"));
+    var t = {
+      el:btn, spec:spec, size:size, alive:true,
+      x:8 + Math.random() * Math.max(10, fieldW - size - 16),
+      y:8 + Math.random() * Math.max(10, fieldH - size - 16),
+      vx:(Math.random() < 0.5 ? -1 : 1) * (34 + Math.random() * 62) * spec.speed,
+      vy:(Math.random() < 0.5 ? -1 : 1) * (26 + Math.random() * 52) * spec.speed,
+      life:2.7 + Math.random() * 0.9
+    };
+    btn.style.transform = "translate(" + t.x + "px," + t.y + "px)";
+    btn.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      tapTarget(st, t);
+    });
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      tapTarget(st, t);
+    });
+    st.fieldEl.appendChild(btn);
+    st.targets.push(t);
+  }
+  function tapTarget(st, t){
+    if (!miniReady(st) || !t.alive) return;
+    t.alive = false;
+    st.score += t.spec.pts;
+    if (t.spec.pts > 0){
+      st.hits += 1;
+      sfx.shot(st.side);
+      sfx.shootHit(st.side, t.spec.pts);
+    } else {
+      st.bombs += 1;
+      sfx.bombHit(st.side);
+    }
+    var pop = el("span", "shoot-pop" + (t.spec.pts > 0 ? "" : " bad"),
+      (t.spec.pts > 0 ? "+" : "") + t.spec.pts);
+    pop.style.left = (t.x + t.size / 2) + "px";
+    pop.style.top = (t.y + t.size / 2) + "px";
+    st.fieldEl.appendChild(pop);
+    setTimeout(function(){ if (pop.parentNode) pop.remove(); }, 820);
+    t.el.classList.add("popped");
+    setTimeout(function(){ if (t.el.parentNode) t.el.remove(); }, 230);
+    updateMiniSide(st);
+  }
+  function updateShooter(st, dt){
+    if (st.done) return;
+    st.elapsed += dt;
+    st.spawnIn -= dt;
+    var aliveCount = 0;
+    st.targets.forEach(function(t){ if (t.alive) aliveCount += 1; });
+    if (st.spawnIn <= 0){
+      if (aliveCount < 4) spawnTarget(st);
+      st.spawnIn = Math.max(0.55, 0.88 - st.elapsed * 0.018);
+    }
+    var fieldW = st.fieldEl.clientWidth || 400;
+    var fieldH = st.fieldEl.clientHeight || 260;
+    for (var i = st.targets.length - 1; i >= 0; i--){
+      var t = st.targets[i];
+      if (!t.alive){
+        if (!t.el.parentNode) st.targets.splice(i, 1);
+        continue;
+      }
+      t.life -= dt;
+      if (t.life <= 0){
+        t.alive = false;
+        t.el.classList.add("expired");
+        (function(node){
+          setTimeout(function(){ if (node.parentNode) node.remove(); }, 260);
+        })(t.el);
+        continue;
+      }
+      t.x += t.vx * dt;
+      t.y += t.vy * dt;
+      if (t.x < 2){ t.x = 2; t.vx = Math.abs(t.vx); }
+      if (t.x > fieldW - t.size - 2){ t.x = fieldW - t.size - 2; t.vx = -Math.abs(t.vx); }
+      if (t.y < 2){ t.y = 2; t.vy = Math.abs(t.vy); }
+      if (t.y > fieldH - t.size - 2){ t.y = fieldH - t.size - 2; t.vy = -Math.abs(t.vy); }
+      t.el.style.transform = "translate(" + t.x + "px," + t.y + "px)";
+    }
+    updateMiniSide(st);
   }
 
   /* ---------- timer / win ---------- */
