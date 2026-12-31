@@ -2229,6 +2229,213 @@
     .guard-btn.show{ animation:none; }
     .card-pop{ transition:none; }
   }
+
+  /* ============================================================
+     READABILITY OVERHAUL: question text always big and uncovered.
+     Chrome rows shrink, the play area takes the rest; the question
+     plate never shrinks and sits on an opaque dark background.
+     ============================================================ */
+  .panel{ gap:6px; padding:10px 14px; }
+  .team-badge{ font-size:clamp(16px,1.9vw,21px); padding:3px 15px 3px 9px; }
+  .level .lv-num{ font-size:clamp(18px,2.2vw,25px); }
+  .fighter{ padding:4px 12px 4px 6px; gap:10px; }
+  .fighter .avatar{ width:clamp(44px,7vh,58px); height:clamp(44px,7vh,58px); }
+  .fighter .f-name{ font-size:clamp(16px,1.8vw,20px); }
+  .collection-mini{ display:none; }
+  .hp-bar{ height:13px; }
+  .action-bar{ min-height:36px; }
+  .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:36px; }
+  .energy-box{ padding:4px 8px; }
+  .stats{ gap:8px; }
+  .stat{ padding:2px 12px 3px; border-radius:12px; }
+  .stat .s-val{ font-size:clamp(17px,2vw,22px); }
+  .key{ padding:1px 0 6px; }
+  .key svg{ font-size:clamp(17px,2vw,22px); }
+  .keys-row .lock svg{ font-size:clamp(19px,2.2vw,24px); }
+  .pw-slot{ height:clamp(24px,4vh,34px); font-size:clamp(15px,1.9vw,20px); border-radius:9px; }
+
+  .play,.quiz,.match,.door{ gap:9px; }
+  .question{
+    flex:none; align-items:flex-start;
+    font-size:clamp(23px,min(2.7vw,4.2vh),34px); line-height:1.42; letter-spacing:.015em;
+    color:#ffffff; background:rgba(3,7,22,.78);
+    border:2.5px solid color-mix(in srgb, var(--team) 75%, #ffffff 10%);
+    border-radius:16px; padding:10px 15px;
+    box-shadow:0 6px 18px rgba(0,0,0,.45);
+    overflow-wrap:break-word;
+  }
+  .question .q-tag{ font-size:max(13px,.46em); margin-top:.34em; padding:3px 11px; }
+  .options{ flex:1; min-height:0; height:auto; gap:clamp(8px,1.4vh,14px); }
+  .opt{
+    font-size:clamp(19px,min(2.05vw,3.6vh),26px); font-weight:800; line-height:1.35;
+    padding:9px 13px; border-width:3px; border-radius:16px;
+    background:linear-gradient(180deg,#232f63,#161f45); color:#ffffff;
+    overflow-wrap:break-word;
+  }
+  .bet-bar{ gap:10px; }
+  .bet-btn{ min-height:38px; font-size:clamp(15px,1.7vw,18px); padding:5px 18px; }
+  .bet-hint{ font-size:14px; }
+  .panel.locked .bet-bar{ display:none; }
+  .lock-text b{ font-size:clamp(15px,1.8vw,19px); }
+  .lock-text span{ font-size:clamp(13px,1.5vw,15.5px); }
+  .q-timer{ font-size:14.5px; }
+
+  /* match: hide progress chrome so the cards get the whole height */
+  .panel.in-match .stats,.panel.in-match .keys-row,.panel.in-match .pw-row{ display:none; }
+  .panel.in-door .stats,.panel.in-door .keys-row{ display:none; }
+  .match-head{ gap:9px; }
+  .match-tag{ font-size:15px; padding:4px 14px; }
+  .match-title{ font-size:clamp(20px,2.3vw,27px); }
+  .match-hint{ font-size:clamp(14px,1.6vw,17px); color:#c3cbF2; }
+  .match-progress{ font-size:clamp(15px,1.8vw,19px); padding:4px 16px; }
+  .match-board{ grid-template-columns:.85fr 1.45fr; grid-template-rows:minmax(0,1fr); align-content:stretch; gap:clamp(10px,2vw,24px); }
+  .match-col{ gap:clamp(8px,1.4vh,14px); min-height:0; height:100%; }
+  .quiz,.match,.door{ min-height:0; }
+  .match-card{
+    font-size:clamp(20px,min(2.2vw,3.8vh),27px); font-weight:800; line-height:1.35;
+    padding:8px 13px; border-width:3px; border-radius:16px; color:#ffffff;
+    background:linear-gradient(180deg,#232f63,#161f45);
+    overflow-wrap:break-word;
+  }
+  .match-card.left{ font-size:clamp(24px,min(2.7vw,4.6vh),34px); font-weight:900; }
+  .door-title{ font-size:clamp(20px,2.4vw,28px); }
+
+  /* effects stay behind the words: softer weather, banners up top,
+     blackout dimmed less, popups moved off the options */
+  .wx-drop{ background:linear-gradient(180deg,transparent,rgba(165,220,255,.38)); }
+  @keyframes wxFlash{ 0%,88%,92.5%,100%{ opacity:0; } 89.5%{ opacity:.07; } 90.5%{ opacity:.02; } 91.4%{ opacity:.05; } }
+  .wx-cloud{ background:rgba(190,200,230,.11); }
+  .wx-dim{ background:linear-gradient(180deg,rgba(70,85,130,.10),transparent 42%); }
+  .wx-ring{ border-color:rgba(177,140,255,.28); }
+  .wx-streak{ background:linear-gradient(90deg,transparent,rgba(255,220,160,.28),transparent); }
+  .wx-aurora{ opacity:.55; }
+  #weatherBanner{ top:52px; padding:6px 22px; font-size:clamp(15px,2.4vw,22px); }
+  #sceneBanner{ top:52px; padding:7px 24px; font-size:clamp(17px,2.8vw,25px); }
+  #blackout{ background:radial-gradient(460px 340px at 25% 55%,rgba(255,240,190,.20),transparent 72%),radial-gradient(460px 340px at 75% 55%,rgba(255,240,190,.20),transparent 72%),rgba(2,3,14,.40); }
+  @keyframes ultFlash{ 0%,18%,42%{ opacity:.38; } 10%,30%,60%,100%{ opacity:0; } }
+  .freeze-overlay{ background:linear-gradient(180deg,rgba(125,220,255,.20),rgba(40,110,220,.26)); backdrop-filter:blur(.5px) saturate(.85); }
+  .card-pop{ left:auto; right:10px; bottom:auto; top:8px; width:min(240px,68%); }
+  .toast{ bottom:auto; top:8px; transform:translate(-50%,-14px); font-size:clamp(15px,1.8vw,19px); }
+  .toast.show{ transform:translate(-50%,0); }
+  .mini-how{ font-size:clamp(15px,2vw,19px); color:#c3cbf2; }
+  .compass-target{ font-size:clamp(18px,2.6vw,25px); }
+
+  /* short landscape (classroom screens / small laptops) */
+  @media (max-height:700px) and (orientation:landscape){
+    .panel{ gap:5px; padding:8px 13px; }
+    .team-badge{ font-size:16px; }
+    .level .lv-num{ font-size:18px; }
+    .fighter .avatar{ width:42px; height:42px; }
+    .fighter .f-name{ font-size:16px; }
+    .action-bar{ min-height:33px; }
+    .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:33px; }
+    .stat .s-val{ font-size:17px; }
+    .keys-row{ display:none; }
+    .pw-slot{ height:24px; font-size:15px; }
+    .play,.quiz,.match,.door{ gap:7px; }
+    .question{ font-size:clamp(21px,min(2.6vw,4.6vh),28px); padding:8px 13px; }
+    .opt{ font-size:clamp(17.5px,min(2vw,3.9vh),23px); padding:6px 11px; }
+    .bet-btn{ min-height:33px; font-size:15px; }
+    .match-card{ font-size:clamp(18.5px,min(2.1vw,4vh),24px); }
+    .match-card.left{ font-size:clamp(22px,min(2.6vw,4.8vh),30px); }
+    .match-title{ font-size:21px; }
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    .stats{ display:none; }
+    .fighter .avatar{ width:36px; height:36px; }
+    .question{ font-size:clamp(19px,4.4vh,24px); }
+    .opt{ font-size:clamp(16px,3.8vh,20px); }
+    .match-card{ font-size:clamp(17px,4vh,21px); }
+    .match-card.left{ font-size:clamp(20px,4.8vh,26px); }
+  }
+
+  /* portrait phones / tablets: panels stack, text stays large */
+  @media (max-width:760px) and (orientation:portrait){
+    .panel{ gap:4px; padding:7px 10px; }
+    .team-badge{ font-size:14.5px; padding:2px 12px 2px 8px; }
+    .level .lv-num{ font-size:15.5px; }
+    .fighter{ padding:3px 9px 3px 5px; gap:8px; }
+    .fighter .avatar{ width:36px; height:36px; }
+    .fighter .f-name{ font-size:14.5px; }
+    .hp-bar{ height:9px; }
+    .hp-num{ font-size:13px; min-width:56px; }
+    .action-bar{ min-height:30px; gap:5px; }
+    .ult-btn,.summon-btn,.item-btn,.item-empty{ min-height:30px; }
+    .stat{ padding:1px 10px 2px; }
+    .stat .s-val{ font-size:15px; }
+    .keys-row{ display:none; }
+    .panel:not(.in-door) .pw-row{ display:none; }
+    .pw-slot{ height:22px; font-size:14px; }
+    .play,.quiz,.match,.door{ gap:6px; }
+    .question{ font-size:19.5px; line-height:1.38; padding:8px 12px; border-radius:14px; }
+    .question .q-tag{ font-size:12.5px; }
+    .options{ flex:1; min-height:0; height:auto; gap:6px; }
+    .opt{ font-size:17px; line-height:1.32; padding:6px 9px; border-radius:14px; }
+    .bet-btn{ min-height:30px; font-size:14px; padding:3px 14px; }
+    .lock-banner{ padding:5px 9px; }
+    .lock-text b{ font-size:14px; }
+    .lock-text span{ font-size:12.5px; }
+    .match-head{ gap:6px; flex-wrap:nowrap; }
+    .match-tag{ font-size:12.5px; padding:3px 10px; }
+    .match-title{ font-size:17px; white-space:nowrap; }
+    .match-hint{ display:none; }
+    .match-progress{ font-size:13.5px; padding:3px 11px; }
+    .match-board{ grid-template-columns:.8fr 1.45fr; gap:8px; }
+    .match-col{ gap:6px; }
+    .match-card{ font-size:17.5px; line-height:1.32; padding:5px 8px; border-radius:13px; }
+    .match-card.left{ font-size:20px; }
+    .card-pop{ width:min(220px,72%); }
+    #weatherBanner{ top:40px; }
+    #sceneBanner{ top:40px; }
+  }
+  @media (max-width:760px) and (orientation:portrait) and (max-height:720px){
+    .fighter .avatar{ width:31px; height:31px; }
+    .question{ font-size:18px; }
+    .opt{ font-size:16px; }
+    .match-card{ font-size:16.5px; }
+    .match-card.left{ font-size:19px; }
+  }
+  @media (max-width:760px) and (orientation:portrait) and (max-height:620px){
+    .stats{ display:none; }
+    .question{ font-size:17px; padding:7px 10px; }
+    .opt{ font-size:15px; }
+    .match-card{ font-size:15.5px; }
+    .match-card.left{ font-size:18px; }
+  }
+
+  /* landscape tablets (1024x768 / 1180x820 / 1280x800): the main classroom
+     setup. Both panels side by side, question + options + match cards big,
+     nothing clipped, no scrolling. */
+  @media (orientation:landscape) and (max-height:820px){
+    .keys-row{ display:none; }
+    .pw-slot{ height:27px; }
+  }
+  @media (orientation:landscape) and (max-width:1300px){
+    .question{ font-size:clamp(23px,min(2.7vw,4.2vh),30px); }
+    .opt{ font-size:clamp(19px,min(2.05vw,3.6vh),24px); }
+    .match-card{ font-size:clamp(20px,min(2.2vw,3.8vh),25px); }
+    .match-card.left{ font-size:clamp(24px,min(2.7vw,4.6vh),31px); }
+    .match-hint{ display:none; }
+    .match-head{ flex-wrap:nowrap; }
+    .match-title{ white-space:nowrap; }
+  }
+  /* roomy mode for very long text: chrome rows yield, fonts stay full size */
+  .panel.roomy .stats,.panel.roomy .keys-row,.panel.roomy .pw-row{ display:none; }
+  .panel.roomy .question{ padding-top:7px; padding-bottom:7px; }
+  .panel.in-match.roomy .action-bar{ display:none; }
+  .panel.roomy2 .bet-bar{ display:none; }
+  .panel.roomy2 .options{ grid-template-columns:1fr; grid-template-rows:repeat(4,minmax(0,1fr)); }
+  .panel.roomy2 .opt{ padding-top:4px; padding-bottom:4px; }
+  @media (orientation:landscape) and (max-width:1100px){
+    #topbar .unit small{ display:none; }
+    .scene-badge,.weather-badge{ font-size:13px; padding:4px 10px; }
+    .fighter .f-move{ display:none; }
+    .energy-box{ padding:4px 6px; }
+    .pip{ width:12px; }
+    .ult-btn,.summon-btn{ padding:5px 9px; font-size:15px; }
+    .item-btn,.item-empty{ font-size:13.5px; padding:4px 5px; gap:4px; }
+    .bet-hint{ display:none; }
+  }
 </style>
 </head>
 <body data-scene="lab" data-weather="sunny">
@@ -4342,6 +4549,38 @@
     var tag = $(".q-tag", side.el.question);
     if (tag) tag.textContent = questionTagText(side, side.stages[side.level]);
   }
+  /* readability guarantee: font size NEVER shrinks. If a very long question
+     or option would clip, we reclaim space instead: first hide the progress
+     chrome (stats / keys / password row), then switch options to one big
+     row each. Text wraps at full size and stays fully visible. */
+  function textClipped(elm){ return elm.scrollHeight > elm.clientHeight + 2 || elm.scrollWidth > elm.clientWidth + 2; }
+  function fitQuizText(side){
+    var panel = side.el.panel, opts = side.el.options.children;
+    panel.classList.remove("roomy", "roomy2");
+    if (!opts.length || !side.el.question.clientHeight) return;
+    if (!Array.prototype.some.call(opts, textClipped)) return;
+    panel.classList.add("roomy");
+    if (!Array.prototype.some.call(opts, textClipped)) return;
+    panel.classList.add("roomy2");
+  }
+  function fitMatchText(side){
+    var panel = side.el.panel;
+    var cards = side.el.match.querySelectorAll(".match-card");
+    panel.classList.remove("roomy", "roomy2");
+    if (!cards.length) return;
+    if (!Array.prototype.some.call(cards, textClipped)) return;
+    panel.classList.add("roomy");
+  }
+  function refitSideText(side){
+    var stage = side.stages && side.stages[side.level];
+    if (!stage) return;
+    if (stage.type === "match") fitMatchText(side); else fitQuizText(side);
+  }
+  var refitTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(refitTimer);
+    refitTimer = setTimeout(function(){ sides.forEach(refitSideText); }, 120);
+  });
   function renderQuestion(side){
     var q = side.stages[side.level];
     if (!q || q.type !== "mc") return;
@@ -4365,6 +4604,7 @@
       side.el.options.appendChild(b);
     });
     renderBet(side);
+    requestAnimationFrame(function(){ fitQuizText(side); });
   }
   function renderBet(side){
     var q = side.stages && side.stages[side.level];
@@ -4440,6 +4680,7 @@
     board.appendChild(leftCol);
     board.appendChild(rightCol);
     box.appendChild(board);
+    requestAnimationFrame(function(){ fitMatchText(side); });
   }
   function syncMatchSelection(side, stage){
     Object.keys(stage.leftBtns).forEach(function(k){
@@ -4671,10 +4912,11 @@
     var left = (ar.left - pr.left) + ar.width * 0.35;
     left = Math.max(8, Math.min(left, pr.width - bw - 8));
     var top = (fr.top - pr.top) - bh - 10;
-    if (top < 6){
-      bubble.classList.add("below");
-      top = (fr.bottom - pr.top) + 10;
-    }
+    /* never let the bubble reach the play area where the question lives:
+       clamp it over the head/fighter rows instead of dropping below */
+    var playEl = panel.querySelector(".play");
+    var limit = playEl ? (playEl.getBoundingClientRect().top - pr.top) - bh - 6 : top;
+    top = Math.max(6, Math.min(top, limit));
     bubble.style.left = left + "px";
     bubble.style.top = top + "px";
     clearTimeout(tauntTimers[side.id]);
@@ -5725,6 +5967,7 @@
     side.el.lockBanner.classList.add("show");
     setOptionsEnabled(side);
     renderBet(side);
+    requestAnimationFrame(function(){ refitSideText(side); });
     if (side.penaltyTimer) clearInterval(side.penaltyTimer);
     var gen = gameGen;
     side.penaltyTimer = setInterval(function(){
@@ -5750,6 +5993,7 @@
     setOptionsEnabled(side);
     renderBet(side);
     syncQuestionTag(side);
+    requestAnimationFrame(function(){ refitSideText(side); });
     if (running && !gameOver && !isFrozen(side)){
       var q = side.stages[side.level];
       showToast(side, q && q.type === "mc" && q.attempts === 1
@@ -5890,7 +6134,7 @@
 
   function enterDoor(side){
     side.phase = "door";
-    side.el.panel.classList.remove("in-match");
+    side.el.panel.classList.remove("in-match", "roomy", "roomy2");
     side.el.panel.classList.add("in-door");
     side.el.lock.classList.add("open");
     side.el.lock.innerHTML = icon("unlock");
